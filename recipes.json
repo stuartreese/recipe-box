@@ -1,0 +1,713 @@
+[
+  {
+    "id": "w1",
+    "mealType": "Dinner",
+    "title": "Almond-Crusted Chicken Tenders",
+    "description": "No breading, fully Whole30 — the kid favorite of the bunch.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "1½ lb chicken tenders",
+      "1 cup almond flour",
+      "1 tsp garlic powder",
+      "1 tsp paprika",
+      "½ tsp onion powder",
+      "¾ tsp fine sea salt",
+      "¼ tsp black pepper",
+      "2 large eggs, beaten",
+      "2 tbsp avocado oil",
+      "½ cup Whole30 mayo",
+      "1 tbsp yellow mustard"
+    ],
+    "steps": [
+      "Preheat oven to 425°F. Line a sheet pan with parchment; a wire rack on top keeps the tenders crisp.",
+      "Mix almond flour, garlic powder, paprika, onion powder, salt, and pepper in one bowl. Beat the eggs in another.",
+      "Dip each piece of chicken in egg, then press into the almond flour mix to coat.",
+      "Space the tenders on the sheet and drizzle with avocado oil.",
+      "Bake 18 minutes, flipping halfway, until golden and 165°F inside.",
+      "Stir together mayo and mustard for a quick dip."
+    ],
+    "notes": "Whole30. Serve with roasted carrots or steamed green beans. Reheats well in the oven or air fryer."
+  },
+  {
+    "id": "w2",
+    "mealType": "Dinner",
+    "title": "Beef and Sweet Potato Taco Skillet",
+    "description": "One pan, mild taco flavor — scoop into lettuce cups or eat straight up.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "1 lb ground beef",
+      "2 sweet potatoes, diced small",
+      "1 small onion, diced",
+      "2 garlic cloves, minced",
+      "1½ tsp ground cumin",
+      "1 tsp mild chili powder",
+      "½ tsp smoked paprika",
+      "¾ tsp fine sea salt",
+      "2 tbsp avocado oil",
+      "1 lime, juiced",
+      "1 avocado, diced"
+    ],
+    "steps": [
+      "Cook sweet potatoes in avocado oil over medium heat, stirring, until fork-tender, about 10 minutes.",
+      "Push potatoes aside, add onion and garlic, cook until fragrant, about 3 minutes.",
+      "Add beef to the skillet, breaking it up, until no longer pink, about 8 minutes.",
+      "Stir in cumin, chili powder, smoked paprika, and salt. Cook 2 more minutes.",
+      "Remove from heat, squeeze lime over the top, and top with avocado."
+    ],
+    "notes": "Whole30. Keep the chili powder mild for the kids — adults can add hot sauce at the table."
+  },
+  {
+    "id": "w3",
+    "mealType": "Dinner",
+    "title": "Sheet Pan Sausage and Veggies",
+    "description": "Low-effort weeknight dinner, minimal cleanup.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "1½ lb Whole30 sausage links, sliced",
+      "1 lb baby potatoes, halved",
+      "2 cups broccoli florets",
+      "1 red bell pepper, sliced",
+      "3 tbsp avocado oil",
+      "1 tsp garlic powder",
+      "1 tsp dried Italian herbs",
+      "¾ tsp fine sea salt",
+      "¼ tsp black pepper"
+    ],
+    "steps": [
+      "Preheat oven to 425°F. Toss potatoes with 1 tbsp oil and a pinch of salt, roast 10 minutes.",
+      "Add sausage, broccoli, and pepper. Drizzle remaining oil, sprinkle garlic powder, herbs, salt, pepper. Toss together.",
+      "Roast 20 more minutes, stirring once, until sausage is browned and veggies are lightly charred.",
+      "Serve straight off the sheet pan; let cool slightly before serving to kids."
+    ],
+    "notes": "Whole30. Check the sausage label for added sugar — brands vary."
+  },
+  {
+    "id": "w4",
+    "mealType": "Dinner",
+    "title": "Creamy Dijon Chicken and Carrot Skillet",
+    "description": "Saucy and mellow, mustard tang kept mild — serve over cauliflower rice.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "1½ lb boneless chicken thighs, chunked",
+      "¾ tsp fine sea salt",
+      "¼ tsp black pepper",
+      "2 tbsp avocado oil",
+      "1 small onion, diced",
+      "2 garlic cloves, minced",
+      "1 cup carrots, sliced into coins",
+      "1 cup chicken broth",
+      "⅓ cup Whole30 mayo",
+      "2 tbsp dijon mustard",
+      "2 tbsp fresh lemon juice",
+      "2 tbsp fresh parsley, chopped"
+    ],
+    "steps": [
+      "Season the chicken with salt and pepper.",
+      "Brown the chicken in oil until cooked through, about 8 minutes. Remove and set aside.",
+      "Cook onion and carrots until softened, about 5 minutes, then garlic until fragrant.",
+      "Deglaze with chicken broth, scraping up browned bits, about 3 minutes.",
+      "Reduce heat, stir in mayo, dijon, and lemon juice until smooth.",
+      "Return chicken to the pan, simmer until carrots are tender, about 5 minutes.",
+      "Garnish with parsley before serving."
+    ],
+    "notes": "Whole30. Dial the dijon back to 1 tbsp in the pot if the kids are sensitive to tang — add extra at the table."
+  },
+  {
+    "id": "w5",
+    "mealType": "Dinner",
+    "title": "Sheet Pan Lemon Garlic Chicken",
+    "description": "With potatoes and green beans — mild, one pan, nothing to pick around.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "1½ lb boneless chicken thighs",
+      "1 lb baby potatoes, halved",
+      "2 cups green beans, trimmed",
+      "3 tbsp avocado oil",
+      "3 garlic cloves, minced",
+      "1 lemon, zested and juiced",
+      "1 tsp dried oregano",
+      "¾ tsp fine sea salt",
+      "¼ tsp black pepper",
+      "2 tbsp fresh parsley, chopped"
+    ],
+    "steps": [
+      "Preheat oven to 425°F. Whisk oil, garlic, lemon zest and juice, oregano, salt, and pepper.",
+      "Coat chicken and potatoes with about two-thirds of the marinade; spread on a sheet pan.",
+      "Roast 25 minutes, until potatoes are nearly tender and chicken starts to brown.",
+      "Add green beans tossed with the remaining marinade; roast 10 more minutes until chicken hits 165°F.",
+      "Garnish with parsley before serving."
+    ],
+    "notes": "Whole30. Cut potatoes small so they finish roasting alongside the chicken. Reheats well for lunch."
+  },
+  {
+    "id": "w6",
+    "mealType": "Side",
+    "title": "Sesame Cucumber Carrot Slaw",
+    "description": "Cool, crisp contrast to spicy shrimp.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "2 cucumbers, thinly sliced",
+      "2 carrots, julienned",
+      "2 green onions, thinly sliced",
+      "2 tbsp toasted sesame oil",
+      "2 tbsp rice vinegar",
+      "1 lime, juiced",
+      "1 tsp coconut aminos",
+      "1 tbsp toasted sesame seeds",
+      "¼ tsp fine sea salt"
+    ],
+    "steps": [
+      "Combine cucumbers, carrots, and green onions in a large bowl.",
+      "Whisk sesame oil, rice vinegar, lime juice, coconut aminos, and salt.",
+      "Toss with the dressing and garnish with sesame seeds before serving."
+    ],
+    "notes": "Whole30. Best made 15–20 minutes ahead so flavors meld — don't let it sit too long or the cucumbers get watery."
+  },
+  {
+    "id": "w7",
+    "mealType": "Side",
+    "title": "Garlic Cauliflower Rice",
+    "description": "Mild, starchy-feeling base that soaks up extra sauce.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "1 lb riced cauliflower",
+      "2 tbsp avocado oil",
+      "2 garlic cloves, minced",
+      "2 green onions, sliced",
+      "½ tsp fine sea salt",
+      "1 lime, juiced"
+    ],
+    "steps": [
+      "Sizzle garlic in oil over medium heat, about 1 minute.",
+      "Add cauliflower rice, stirring, until tender and excess moisture cooks off, about 5 minutes.",
+      "Season with salt, lime juice, and green onions."
+    ],
+    "notes": "Whole30. If using frozen riced cauliflower, no need to thaw — it cooks off the extra moisture in the pan."
+  },
+  {
+    "id": "r1",
+    "mealType": "Side",
+    "title": "Pan con Tomate & Spanish-Style Salad",
+    "description": "Rustic tomato bread and a manchego salad with sherry vinaigrette, no cooktop required.",
+    "serves": "Serves 4–6",
+    "ingredients": [
+      "1 baguette or rustic country bread",
+      "4 large ripe tomatoes, halved",
+      "2 garlic cloves, peeled",
+      "4 tbsp extra virgin olive oil",
+      "1 tsp flaky sea salt",
+      "6 cups mixed salad greens",
+      "4 oz manchego cheese, shaved",
+      "1/2 cup roasted red peppers, sliced",
+      "1/3 cup marcona almonds, roughly chopped",
+      "1/2 cup thinly sliced red onion",
+      "3 tbsp sherry vinegar",
+      "6 tbsp extra virgin olive oil (for vinaigrette)",
+      "1 tsp Dijon mustard",
+      "1/2 tsp salt and pepper"
+    ],
+    "steps": [
+      "Slice bread into thick pieces and toast or grill until golden and slightly crisp.",
+      "While warm, rub each slice with a cut garlic clove.",
+      "Grate the tomatoes on the large holes of a box grater into a bowl, discarding the skins.",
+      "Spoon tomato pulp onto each slice, drizzle with olive oil, sprinkle with flaky salt.",
+      "Whisk sherry vinegar, olive oil, Dijon, salt and pepper until emulsified.",
+      "Toss greens with vinaigrette, then top with manchego, roasted peppers, almonds, and red onion."
+    ],
+    "notes": "Grate the tomatoes and mix the vinaigrette ahead if you want, then just toast bread and assemble on-site."
+  },
+  {
+    "id": "r2",
+    "mealType": "Snack",
+    "title": "Classic Banana Bread",
+    "description": "Simple one-bowl banana bread, no nuts.",
+    "serves": "1 loaf",
+    "ingredients": [
+      "3 very ripe bananas, mashed",
+      "5 1/3 tbsp melted butter",
+      "3/4 cup sugar",
+      "1 large egg, beaten",
+      "1 tsp vanilla extract",
+      "1 tsp baking soda",
+      "1/2 tsp salt",
+      "180 g all-purpose flour"
+    ],
+    "steps": [
+      "Preheat oven to 350°F and grease a 9x5 inch loaf pan.",
+      "Mash bananas well in a large bowl.",
+      "Stir in melted butter, then sugar, egg, and vanilla.",
+      "Sprinkle in baking soda and salt, stir in.",
+      "Add flour and stir just until no dry streaks remain.",
+      "Pour into pan and bake 55-60 minutes, until a toothpick comes out clean.",
+      "Cool in pan 10 minutes, then turn out onto a rack to cool completely."
+    ],
+    "notes": "Overripe, spotty bananas give the best flavor. Keeps a few days at room temp, or freezes well sliced."
+  },
+  {
+    "id": "r3",
+    "mealType": "Side",
+    "title": "Watermelon, Corn & Cotija Salad",
+    "description": "Watermelon, grilled corn, and cotija with a chili-lime vinaigrette.",
+    "serves": "Serves 6",
+    "ingredients": [
+      "4 cups watermelon, cubed",
+      "2 ears corn on the cob, grilled and kernels removed",
+      "1 English cucumber, diced",
+      "1/3 cup red onion, thinly sliced",
+      "1/2 cup cotija cheese, crumbled",
+      "1/3 cup fresh mint, torn",
+      "1/4 cup fresh cilantro, chopped",
+      "3 limes, juiced",
+      "3 tbsp olive oil",
+      "1 tsp honey",
+      "1/2 tsp chili powder or tajin",
+      "1/2 tsp salt"
+    ],
+    "steps": [
+      "Combine watermelon, corn, cucumber, onion, cotija, mint, and cilantro in a large bowl.",
+      "Whisk lime juice, olive oil, honey, chili powder, and salt until combined.",
+      "Drizzle dressing over salad and toss gently just before serving."
+    ],
+    "notes": "Grilling the corn first adds smoky sweetness against the cold watermelon."
+  },
+  {
+    "id": "r4",
+    "mealType": "Dinner",
+    "title": "Smoked Char Siu Pork Tenderloin",
+    "description": "Sweet and savory smoked char siu pork tenderloin over rice.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "2 pork tenderloins",
+      "1/4 cup hoisin sauce",
+      "3 tbsp soy sauce",
+      "2 tbsp honey",
+      "1 tbsp Shaoxing wine or dry sherry",
+      "2 garlic cloves, minced",
+      "1 tsp five spice powder",
+      "1 tsp red food coloring (optional)",
+      "1 tsp sesame oil",
+      "2 green onions, sliced, for garnish",
+      "4 cups cooked rice, for serving"
+    ],
+    "steps": [
+      "Whisk together hoisin, soy sauce, honey, wine, garlic, five spice, food coloring, and sesame oil. Reserve 2 tbsp for glazing.",
+      "Marinate pork in remaining marinade, ideally overnight, at least 2 hours.",
+      "Preheat pellet smoker to 225°F.",
+      "Place pork directly on smoker grates.",
+      "Smoke until internal temp reaches 145°F, brushing with reserved glaze in the last 15 minutes.",
+      "Rest 5-10 minutes, slice against the grain, and serve over rice with green onions."
+    ],
+    "notes": "Marinate overnight if you have time, the flavor deepens a lot."
+  },
+  {
+    "id": "r5",
+    "mealType": "Dinner",
+    "title": "Lemon Orzo with Sausage and Broccoli",
+    "description": "Bright, one-pan lemon orzo with browned sausage and broccoli.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "1 lb Italian sausage links, casings removed or sliced",
+      "1 tbsp olive oil",
+      "1 1/2 cups orzo pasta",
+      "3 cups chicken broth",
+      "3 cups broccoli florets",
+      "1 lemon, zested and juiced",
+      "1/2 cup parmesan, grated",
+      "2 garlic cloves, minced",
+      "1/2 tsp salt and pepper",
+      "2 tbsp fresh parsley, chopped"
+    ],
+    "steps": [
+      "Heat olive oil in a large skillet, brown sausage about 6-8 minutes.",
+      "Add garlic, cook 30 seconds until fragrant.",
+      "Stir in orzo and broth, simmer about 8 minutes, stirring occasionally.",
+      "Add broccoli, cook 4-5 more minutes until orzo is tender and broccoli is bright green.",
+      "Remove from heat, stir in lemon zest, juice, parmesan, salt and pepper.",
+      "Top with parsley and serve immediately."
+    ],
+    "notes": "If sausage is fatty, drain a bit of rendered fat before adding garlic."
+  },
+  {
+    "id": "r6",
+    "mealType": "Dinner",
+    "title": "Smoked Beef Short Ribs",
+    "description": "Rich, fall-off-the-bone smoked beef short ribs.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "4 bone-in beef short ribs",
+      "2 tbsp yellow mustard, for binder",
+      "2 tbsp kosher salt",
+      "2 tbsp coarse black pepper",
+      "1 tbsp garlic powder",
+      "1 tbsp onion powder",
+      "1 cup beef broth"
+    ],
+    "steps": [
+      "Pat ribs dry, rub with mustard as a binder.",
+      "Combine salt, pepper, garlic powder, onion powder, coat ribs generously.",
+      "Preheat pellet smoker to 225°F.",
+      "Smoke bone-side down until internal temp reaches 165°F and bark forms, about 3-4 hours.",
+      "Wrap tightly in foil with beef broth, return to smoker.",
+      "Continue smoking until ribs probe tender, about 203°F internal, 2-4 more hours.",
+      "Rest wrapped 20-30 minutes before serving."
+    ],
+    "notes": "Plan for 6-8 hours total. Ribs are done when they probe tender, not just by time."
+  },
+  {
+    "id": "r7",
+    "mealType": "Dessert",
+    "title": "Fluffy Brownies",
+    "description": "Fluffy, cakey brownies with a shiny crackly top.",
+    "serves": "9 squares",
+    "ingredients": [
+      "1/2 cup unsalted butter, melted",
+      "1 cup granulated sugar",
+      "2 large eggs",
+      "1 tsp vanilla extract",
+      "1/3 cup unsweetened cocoa powder",
+      "1/2 cup all-purpose flour",
+      "1/4 tsp baking powder",
+      "1/4 tsp salt"
+    ],
+    "steps": [
+      "Preheat oven to 350°F, line an 8x8 inch pan with parchment.",
+      "Whisk melted butter and sugar together.",
+      "Add eggs and vanilla, whisk vigorously 1-2 minutes until light and fluffy.",
+      "Sift in cocoa, flour, baking powder, salt. Fold gently, don't overmix.",
+      "Pour into pan, spread evenly.",
+      "Bake about 25 minutes, until a toothpick has just a few moist crumbs.",
+      "Cool at least 15 minutes before slicing."
+    ],
+    "notes": "The extra egg and baking powder vs. a fudgy recipe give the lighter, cakier texture."
+  },
+  {
+    "id": "r8",
+    "mealType": "Side",
+    "title": "Classic Cornbread",
+    "description": "Classic Southern-style cornbread, golden and slightly crumbly.",
+    "serves": "Serves 8",
+    "ingredients": [
+      "1 cup cornmeal",
+      "1 cup all-purpose flour",
+      "1/4 cup sugar",
+      "1 tbsp baking powder",
+      "1/2 tsp salt",
+      "1 cup buttermilk",
+      "1/3 cup vegetable oil or melted butter",
+      "1 large egg"
+    ],
+    "steps": [
+      "Preheat oven to 400°F and grease a 9-inch round pan or cast iron skillet.",
+      "Whisk together cornmeal, flour, sugar, baking powder, and salt.",
+      "In a separate bowl, whisk together buttermilk, oil or butter, and egg.",
+      "Pour wet into dry and stir just until combined, a few lumps are fine.",
+      "Pour batter into the pan and spread evenly.",
+      "Bake about 20 minutes, until golden and a toothpick comes out clean.",
+      "Cool 10 minutes before slicing."
+    ],
+    "notes": "For a crispier crust, heat a well-oiled cast iron skillet in the oven while it preheats, then pour the batter into the hot skillet. Cut the sugar to 2 tablespoons for a more savory cornbread."
+  },
+  {
+    "id": "r9",
+    "mealType": "Dinner",
+    "title": "Braised Chicken Thighs",
+    "description": "Braised chicken thighs in a rich white wine and garlic pan sauce.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "8 bone-in, skin-on chicken thighs",
+      "1 tsp salt and pepper, for seasoning",
+      "2 tbsp olive oil",
+      "1 small onion, diced",
+      "4 garlic cloves, minced",
+      "3/4 cup dry white wine",
+      "1 1/2 cups chicken broth",
+      "1 fresh thyme sprig",
+      "1 bay leaf",
+      "2 tbsp fresh parsley, chopped, for garnish"
+    ],
+    "steps": [
+      "Pat chicken dry and season all over with salt and pepper.",
+      "Heat olive oil in a large oven-safe skillet or Dutch oven over medium-high. Sear skin-side down until golden, 6 to 7 minutes, then flip and sear 3 more minutes. Set aside.",
+      "Lower heat to medium, cook the onion until softened, about 3 minutes, then add garlic for 30 seconds.",
+      "Pour in the wine, scrape up the browned bits, and simmer 2 minutes.",
+      "Stir in broth, thyme, and bay leaf. Nestle the chicken back in skin-side up.",
+      "Preheat oven to 375°F. Cover and braise 35 to 40 minutes, until chicken reaches 165°F.",
+      "Remove bay leaf and thyme, adjust seasoning, garnish with parsley."
+    ],
+    "notes": "Searing skin-side down first is what builds the color and flavor, so don't skip it."
+  },
+  {
+    "id": "r10",
+    "mealType": "Side",
+    "title": "Strawberry Panzanella Salad",
+    "description": "Strawberry panzanella with crusty bread, burrata, and a balsamic vinaigrette.",
+    "serves": "Serves 6",
+    "ingredients": [
+      "4 cups crusty bread, torn into chunks",
+      "3 tbsp olive oil, divided",
+      "2 cups strawberries, hulled and halved",
+      "1 English cucumber, sliced",
+      "1/4 cup thinly sliced red onion",
+      "4 fresh basil leaves, torn",
+      "8 oz burrata or fresh mozzarella, torn",
+      "2 tbsp balsamic vinegar",
+      "1 tsp honey",
+      "1/4 tsp salt and pepper"
+    ],
+    "steps": [
+      "Preheat oven to 400°F. Toss bread with 1 tbsp olive oil and spread on a baking sheet.",
+      "Toast about 10 minutes until golden, stirring once. Let cool slightly.",
+      "Combine bread, strawberries, cucumber, red onion, and basil in a large bowl.",
+      "Whisk balsamic, remaining 2 tbsp olive oil, honey, salt, and pepper.",
+      "Drizzle over the salad, toss gently, and let sit about 10 minutes.",
+      "Top with torn burrata just before serving."
+    ],
+    "notes": "Sourdough or ciabatta works best. Day-old bread toasts up crisper."
+  },
+  {
+    "id": "r11",
+    "mealType": "Dinner",
+    "title": "Whole30 Garlic Herb Chicken with Roasted Root Vegetables",
+    "description": "Whole30 garlic herb chicken thighs with roasted carrots, parsnips, and onion.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "8 bone-in, skin-on chicken thighs",
+      "3 carrots, cut into chunks",
+      "3 parsnips, cut into chunks",
+      "1 red onion, cut into wedges",
+      "4 tbsp avocado oil, divided",
+      "5 garlic cloves, minced",
+      "1 tbsp fresh rosemary, chopped",
+      "1 tbsp fresh thyme, chopped",
+      "1 tsp salt",
+      "1/2 tsp black pepper",
+      "1 lemon, half juiced, half sliced"
+    ],
+    "steps": [
+      "Preheat oven to 425°F. Toss carrots, parsnips, and onion with 2 tbsp avocado oil, half the garlic, and a pinch of salt and pepper. Spread on a large baking sheet.",
+      "Pat chicken dry. Mix remaining garlic, rosemary, thyme, salt, pepper, and remaining oil into a paste and rub over the chicken.",
+      "Sear chicken skin-side down in an oven-safe skillet over medium-high heat until golden, 5 to 6 minutes.",
+      "Nestle the chicken among the vegetables, squeeze lemon juice over everything, and tuck in lemon slices.",
+      "Roast 30 to 35 minutes, until chicken reaches 165°F and vegetables are tender.",
+      "Rest 5 minutes before serving."
+    ],
+    "notes": "Whole30. Searing first is what gets the skin crispy. Swap in sweet potatoes or turnips if needed."
+  },
+  {
+    "id": "r12",
+    "mealType": "Side",
+    "title": "Citrus Butter Lettuce Salad",
+    "description": "Light, crisp Whole30 salad with butter lettuce, cucumber, orange, and fresh herbs in a citrus vinaigrette.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "2 heads butter lettuce, torn",
+      "1 English cucumber, thinly sliced",
+      "4 radishes, thinly sliced",
+      "2 oranges, peeled and cut into segments",
+      "1 ripe avocado, sliced",
+      "2 green onions, thinly sliced",
+      "1/4 cup fresh mint or basil, torn",
+      "3 tbsp olive oil",
+      "2 tbsp lemon juice",
+      "1 tbsp orange juice",
+      "1/2 tsp salt",
+      "1/4 tsp black pepper"
+    ],
+    "steps": [
+      "Whisk olive oil, lemon juice, orange juice, salt, and pepper.",
+      "Arrange lettuce, cucumber, radishes, orange segments, and green onions in a large bowl or platter.",
+      "Top with avocado and herbs.",
+      "Drizzle with the vinaigrette and toss very gently just before serving."
+    ],
+    "notes": "Whole30. Dress right before serving since butter lettuce wilts quickly. Squeeze the leftover orange membranes for the tablespoon of juice."
+  },
+  {
+    "id": "r13",
+    "mealType": "Side",
+    "title": "Lime-Cilantro Vinegar Slaw with Jalapeño",
+    "description": "Tangy, no-mayo slaw with lime, cilantro, and jalapeño, built for wings and baked beans.",
+    "serves": "Serves 6–8",
+    "ingredients": [
+      "6 cups shredded green cabbage",
+      "2 cups shredded red cabbage",
+      "2 carrots, shredded",
+      "4 green onions, thinly sliced",
+      "1/2 cup fresh cilantro, chopped",
+      "1 jalapeño, seeded and finely minced",
+      "1/2 cup apple cider vinegar",
+      "3 tbsp lime juice",
+      "3 tbsp olive oil",
+      "2 tbsp honey",
+      "1 tsp celery seed",
+      "1 tsp salt",
+      "1/2 tsp black pepper"
+    ],
+    "steps": [
+      "Whisk vinegar, lime juice, olive oil, honey, celery seed, salt, and pepper in a large bowl until the honey dissolves.",
+      "Add both cabbages, carrots, green onions, cilantro, and jalapeño and toss to coat.",
+      "Cover and chill at least 30 minutes, ideally 2 to 3 hours.",
+      "Stir, taste, and adjust with a pinch of salt or splash of vinegar. Serve cold."
+    ],
+    "notes": "Gets better as it sits. Leave the jalapeño seeds in for more heat. Bagged coleslaw mix saves time."
+  },
+  {
+    "id": "r14",
+    "mealType": "Dinner",
+    "title": "Mild Slow Cooker Beef Chili",
+    "description": "Mild, hearty slow cooker beef chili with sweet potato, light on tomato and no heat.",
+    "serves": "Serves 6",
+    "ingredients": [
+      "2 lb ground beef",
+      "1 tbsp avocado oil",
+      "1 yellow onion, diced",
+      "1 red bell pepper, diced",
+      "4 garlic cloves, minced",
+      "2 cups sweet potato, peeled and cut into small cubes",
+      "15 oz crushed tomatoes (1 can, no sugar added)",
+      "2 tbsp tomato paste",
+      "1 1/2 cups beef broth",
+      "2 tbsp mild chili powder",
+      "1 tbsp ground cumin",
+      "1 tsp smoked paprika",
+      "1 tsp dried oregano",
+      "1 1/2 tsp salt",
+      "1/2 tsp black pepper"
+    ],
+    "steps": [
+      "Heat avocado oil in a large skillet over medium-high. Brown the beef with the onion until no pink remains, 8 to 10 minutes. Drain excess fat.",
+      "Transfer beef and onion to the slow cooker. Add bell pepper, garlic, and sweet potato.",
+      "Stir in crushed tomatoes, tomato paste, broth, chili powder, cumin, smoked paprika, oregano, salt, and pepper.",
+      "Cover and cook on low 6 to 8 hours or high 4 hours, until the sweet potato is very tender.",
+      "Stir well, mashing a few sweet potato cubes against the side to thicken. Taste and adjust salt."
+    ],
+    "notes": "One can of tomatoes plus paste keeps it savory rather than tomato-forward. No beans, so it stays Whole30 friendly. Add a drained can of kidney or pinto beans in the last hour if you like."
+  },
+  {
+    "id": "r15",
+    "mealType": "Dinner",
+    "title": "Slow Cooker Chuck Roast with Root Vegetables",
+    "description": "Fall-apart slow cooker chuck roast with carrots, potatoes, and a savory herb gravy.",
+    "serves": "Serves 6",
+    "ingredients": [
+      "3.5 lb boneless chuck roast",
+      "1 1/2 tsp salt",
+      "1 tsp black pepper",
+      "1 tsp garlic powder",
+      "2 tbsp avocado oil",
+      "1 large yellow onion, cut into wedges",
+      "4 carrots, cut into 2-inch chunks",
+      "1.5 lb baby potatoes, halved",
+      "4 garlic cloves, smashed",
+      "2 cups beef broth",
+      "2 tbsp tomato paste",
+      "1 tbsp balsamic vinegar",
+      "4 fresh thyme sprigs",
+      "2 bay leaves"
+    ],
+    "steps": [
+      "Pat the roast dry and rub with salt, pepper, and garlic powder.",
+      "Sear in hot avocado oil in a large skillet, 3 to 4 minutes per side, until deeply browned.",
+      "Put onion, carrots, potatoes, and garlic in the slow cooker and set the roast on top.",
+      "Whisk broth, tomato paste, and balsamic. Pour around the roast and tuck in thyme and bay leaves.",
+      "Cover and cook on low 8 to 9 hours, until the roast shreds easily.",
+      "Remove bay leaves and thyme stems. Rest 10 minutes, then shred or slice and serve with the vegetables and juices."
+    ],
+    "notes": "Don't skip the sear. For thicker gravy, simmer the juices in a saucepan about 10 minutes after resting. Leftovers make great sandwiches or hash."
+  },
+  {
+    "id": "r16",
+    "mealType": "Dinner",
+    "title": "Slow Cooker Zuppa Toscana",
+    "description": "Cozy mild Italian sausage soup with potatoes, kale, and cream. Easy dump-and-go slow cooker dinner.",
+    "serves": "Serves 6",
+    "ingredients": [
+      "1 lb mild Italian sausage",
+      "1 large yellow onion, diced",
+      "4 garlic cloves, minced",
+      "2 lb Yukon gold or russet potatoes, sliced 1/4 inch thick",
+      "6 cups chicken broth",
+      "1 tsp Italian seasoning",
+      "1 tsp salt",
+      "1/2 tsp black pepper",
+      "5 oz baby kale or spinach (about 4 packed cups)",
+      "1 cup heavy cream",
+      "Grated Parmesan, for serving"
+    ],
+    "steps": [
+      "Brown the sausage in a large skillet over medium-high heat, breaking it up, 6 to 8 minutes. Drain most of the fat.",
+      "Add the sausage, onion, garlic, and potatoes to the slow cooker. Pour in the broth and add the Italian seasoning, salt, and pepper.",
+      "Cover and cook on low 6 to 7 hours (or high 3 to 4 hours), until the potatoes are tender.",
+      "Stir in the kale and cream. Cover and cook 15 to 20 minutes more until the greens wilt.",
+      "Taste and adjust salt. Serve hot with Parmesan and crusty bread."
+    ],
+    "notes": "Use mild sausage to keep it kid-friendly. For a thicker broth, mash a few potato slices against the side of the pot. Whole30 version: swap the cream for full-fat canned coconut milk and skip the Parmesan and bread."
+  },
+  {
+    "id": "r17",
+    "mealType": "Dinner",
+    "title": "Chicken Fried Rice",
+    "description": "Better-than-takeout chicken fried rice with egg, peas and carrots, and green onion. Best with day-old rice.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "4 cups cooked, cold jasmine rice (about 1 1/2 cups dry)",
+      "1 lb boneless skinless chicken breast or thighs, diced small",
+      "3 eggs, beaten",
+      "1 1/2 cups frozen peas and carrots",
+      "4 green onions, sliced, whites and greens separated",
+      "3 garlic cloves, minced",
+      "1 tbsp fresh grated ginger",
+      "3 tbsp avocado oil, divided",
+      "3 tbsp soy sauce",
+      "1 tbsp oyster sauce",
+      "1 tbsp toasted sesame oil",
+      "1/2 tsp white or black pepper"
+    ],
+    "steps": [
+      "Cook the rice ahead and chill it, ideally the day before, or spread it on a sheet pan and refrigerate at least 1 hour. Break up any clumps.",
+      "Season the chicken lightly with salt and pepper. Heat 1 tbsp avocado oil in a large skillet or wok over high heat and cook the chicken until golden and cooked through, 5 to 6 minutes. Remove to a plate.",
+      "Add 1 tbsp oil and scramble the eggs until just set. Break them into small pieces and move to the plate with the chicken.",
+      "Add the remaining oil, then the peas and carrots, green onion whites, garlic, and ginger. Stir-fry 2 minutes.",
+      "Add the rice and press it into the pan. Let it sit 1 minute to crisp, then stir. Repeat 3 to 4 minutes.",
+      "Stir in soy sauce, oyster sauce, sesame oil, and pepper. Return the chicken and eggs, toss until heated through, and finish with the green onion tops."
+    ],
+    "notes": "Cold, dry rice is the key to non-mushy fried rice. Use high heat and don't crowd the pan; cook in two batches for a double recipe. Whole30 version: use coconut aminos instead of soy and oyster sauce, and cauliflower rice or compliant rice substitute. Great for using up leftover roast or veggies."
+  },
+  {
+    "id": "r18",
+    "mealType": "Dinner",
+    "title": "Flavorful Mild Chicken Tortilla Soup",
+    "description": "Rich, smoky, and savory tortilla soup with no heat. Simmered on the stove in about 45 minutes.",
+    "serves": "Serves 6",
+    "ingredients": [
+      "1.5 lb boneless skinless chicken thighs or breasts",
+      "2 tbsp avocado oil",
+      "1 large yellow onion, diced",
+      "1 red bell pepper, diced",
+      "5 garlic cloves, minced",
+      "2 tbsp tomato paste",
+      "1 tbsp mild chili powder",
+      "2 tsp ground cumin",
+      "1 tsp smoked paprika",
+      "1 tsp dried oregano",
+      "1 1/2 tsp salt, plus more to taste",
+      "6 cups chicken broth",
+      "1 can (14.5 oz) fire-roasted diced tomatoes, not spicy",
+      "3 corn tortillas, torn into pieces",
+      "1 cup frozen or canned corn",
+      "3 tbsp fresh lime juice",
+      "1/2 cup chopped fresh cilantro",
+      "Tortilla strips, diced avocado, shredded Monterey Jack, and sour cream, for serving"
+    ],
+    "steps": [
+      "Pat the chicken dry and season with salt. Heat the oil in a large Dutch oven over medium-high heat and sear the chicken 3 to 4 minutes per side until browned. Remove to a plate. It doesn't need to cook through.",
+      "In the same pot, cook the onion and bell pepper over medium heat, scraping up the browned bits, until soft, 6 to 7 minutes. Add the garlic and cook 30 seconds.",
+      "Stir in the tomato paste, chili powder, cumin, paprika, oregano, and salt. Cook 1 to 2 minutes until the paste darkens and the spices smell toasty.",
+      "Pour in the broth and tomatoes. Add the torn tortillas and return the chicken to the pot. Bring to a boil, then reduce to a simmer.",
+      "Simmer partly covered 20 to 25 minutes, until the chicken is tender and the tortillas have broken down and thickened the soup.",
+      "Move the chicken to a bowl and shred it. For a smoother, richer soup, blend a couple of cups of the broth with an immersion blender or in a regular blender, then return it to the pot.",
+      "Stir the shredded chicken and corn back in and simmer 5 minutes. Turn off the heat and stir in the lime juice and cilantro. Add salt as needed.",
+      "Ladle into bowls and top with tortilla strips, avocado, cheese, and sour cream."
+    ],
+    "notes": "The flavor comes from searing the chicken, toasting the tomato paste and spices, and the corn tortillas that dissolve into the broth. The chili powder is a mild blend and there are no jalapenos, so it's not spicy. Fire-roasted tomatoes add smokiness without making it too tomatoey. Slow cooker: sear the chicken and saute the vegetables and spices first, then cook everything except the corn, lime, and cilantro on low 6 to 7 hours. Whole30: skip the tortillas and toppings, thicken with mashed avocado or blended cauliflower, and use compliant broth. Freezes well without the toppings."
+  }
+]
