@@ -145,6 +145,13 @@ button:focus-visible, .card:focus-visible, .tab:focus-visible { outline: 2px sol
 .panel ol.steps-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 9px; }
 .panel ol.steps-list li > span.step-text { flex: 1 1 auto; min-width: 180px; }
 
+.h3-hint { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--ink-soft); font-size: 12px; }
+.qty {
+  font: inherit; color: var(--brick); background: none; border: none; padding: 0; margin: 0;
+  border-bottom: 1px dashed currentColor; cursor: pointer; font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+.qty.converted { color: var(--sage); }
 .timer-btn {
   font-family: var(--font-body); font-size: 12px; font-weight: 600;
   color: var(--sage); background: var(--sage-soft); border: 1px solid transparent;
@@ -203,6 +210,103 @@ function escapeHtml(str) {
   const div = document.createElement("div");
   div.textContent = str || "";
   return div.innerHTML;
+}
+
+/* ---------- Tap-to-convert measurements ---------- */
+const FRAC = { "½": 1/2, "⅓": 1/3, "⅔": 2/3, "¼": 1/4, "¾": 3/4, "⅛": 1/8 };
+const QTY_RE = /^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?\s?[½⅓⅔¼¾⅛]|\d+(?:\.\d+)?|[½⅓⅔¼¾⅛])\s*(fl\.? oz|cups?|tablespoons?|tbsp|teaspoons?|tsp|ounces?|oz|pounds?|lbs?|kilograms?|kg|grams?|g|milliliters?|ml|liters?|l)\b\.?/i;
+const UNIT_ALIAS = { cup: "cup", cups: "cup", tablespoon: "tbsp", tablespoons: "tbsp", tbsp: "tbsp", teaspoon: "tsp", teaspoons: "tsp", tsp: "tsp",
+  "fl oz": "floz", "fl. oz": "floz", ounce: "oz", ounces: "oz", oz: "oz", pound: "lb", pounds: "lb", lb: "lb", lbs: "lb",
+  kilogram: "kg", kilograms: "kg", kg: "kg", gram: "g", grams: "g", g: "g", milliliter: "ml", milliliters: "ml", ml: "ml", liter: "l", liters: "l", l: "l" };
+const TO_ML = { tsp: 4.929, tbsp: 14.787, cup: 236.588, floz: 29.574, ml: 1, l: 1000 };
+const TO_G = { oz: 28.3495, lb: 453.592, g: 1, kg: 1000 };
+// Grams per cup, matched against the ingredient name (first match wins)
+const DENSITY = [
+  ["almond flour", 96], ["flour", 120], ["cocoa", 85], ["cornmeal", 150], ["sugar", 200], ["honey", 340],
+  ["butter", 227], ["mayo", 220], ["mustard", 250], ["tomato paste", 260], ["sesame seeds", 144],
+  ["oil", 218], ["broth", 240], ["vinegar", 240], ["juice", 240], ["buttermilk", 245], ["milk", 245], ["cream", 240], ["water", 240],
+  ["sea salt", 290], ["parmesan", 100], ["cotija", 120], ["manchego", 100], ["orzo", 170], ["rice", 160],
+  ["watermelon", 152], ["strawberr", 150], ["cabbage", 70], ["carrot", 110], ["broccoli", 90], ["green beans", 110],
+  ["peas", 135], ["corn", 165], ["almonds", 140], ["cilantro", 16], ["parsley", 30], ["mint", 30]
+];
+
+function parseQty(s) {
+  s = s.trim();
+  let m = s.match(/^(\d+)\s+(\d+)\/(\d+)$/); if (m) return +m[1] + m[2] / m[3];
+  m = s.match(/^(\d+)\/(\d+)$/); if (m) return m[1] / m[2];
+  m = s.match(/^(\d+(?:\.\d+)?)?\s?([½⅓⅔¼¾⅛])$/); if (m) return (m[1] ? +m[1] : 0) + FRAC[m[2]];
+  return parseFloat(s);
+}
+function fmtFrac(v, steps) {
+  steps = [].concat(steps);
+  const r = steps.map(s => Math.round(v / s) * s).reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
+  if (r <= 0) return null;
+  const whole = Math.floor(r + 1e-9), rem = r - whole;
+  const fracs = [[1/8, "⅛"], [1/4, "¼"], [1/3, "⅓"], [3/8, "⅜"], [1/2, "½"], [5/8, "⅝"], [2/3, "⅔"], [3/4, "¾"], [7/8, "⅞"]];
+  let f = "";
+  if (rem > 0.01) f = fracs.reduce((best, x) => Math.abs(x[0] - rem) < Math.abs(best[0] - rem) ? x : best)[1];
+  return (whole ? String(whole) : "") + f;
+}
+function fmtMetric(v) {
+  if (v >= 100) return String(Math.round(v / 5) * 5);
+  if (v >= 10) return String(Math.round(v));
+  return String(Math.round(v * 10) / 10);
+}
+function unitText(u, qtyStr) {
+  if (u === "cup") return qtyStr === "1" || /^[⅛¼⅓⅜½⅝⅔¾⅞]$/.test(qtyStr) ? "cup" : "cups";
+  return { floz: "fl oz", l: "L" }[u] || u;
+}
+
+function conversionOptions(raw, unit, rest) {
+  const qty = parseQty(raw);
+  if (!qty || isNaN(qty)) return null;
+  const name = rest.toLowerCase();
+  const opts = [];
+  if (TO_ML[unit]) {
+    const ml = qty * TO_ML[unit];
+    const density = (DENSITY.find(([k]) => name.includes(k)) || [])[1];
+    const order = ["tsp", "tbsp", "cup", "ml", "g"];
+    if (unit === "floz") order.splice(3, 0, "floz");
+    if (unit === "l") order.splice(4, 0, "l");
+    order.forEach(u => {
+      let q = null;
+      if (u === "tsp" && (unit === u || ml < 60)) q = fmtFrac(ml / TO_ML.tsp, 1/4);
+      else if (u === "tbsp" && (unit === u || (ml >= 4.9 && ml <= 120))) q = fmtFrac(ml / TO_ML.tbsp, [1/4, 1/3]);
+      else if (u === "cup" && (unit === u || ml >= 29)) q = fmtFrac(ml / TO_ML.cup, [1/8, 1/3]);
+      else if (u === "floz") q = fmtFrac(ml / TO_ML.floz, 1/4);
+      else if (u === "ml") q = fmtMetric(ml);
+      else if (u === "l") q = fmtMetric(ml / 1000);
+      else if (u === "g" && density) q = fmtMetric(ml / TO_ML.cup * density);
+      if (q) opts.push({ u, text: `${q} ${unitText(u, q)}` });
+    });
+  } else if (TO_G[unit]) {
+    const g = qty * TO_G[unit];
+    ["oz", "lb", "g", "kg"].forEach(u => {
+      let q = null;
+      if (u === "oz") q = fmtFrac(g / TO_G.oz, 1/4);
+      else if (u === "lb" && (unit === u || g >= 113)) q = fmtFrac(g / TO_G.lb, 1/4);
+      else if (u === "g") q = fmtMetric(g);
+      else if (u === "kg" && (unit === u || g >= 500)) q = fmtMetric(g / 1000);
+      if (q) opts.push({ u, text: `${q} ${unitText(u, q)}` });
+    });
+  }
+  const i = opts.findIndex(o => o.u === unit);
+  if (i < 0 || opts.length < 2) return null;
+  return opts.slice(i).concat(opts.slice(0, i)).map(o => o.text);
+}
+
+function renderIngredient(text) {
+  const m = text.match(QTY_RE);
+  if (m) {
+    const unit = UNIT_ALIAS[m[2].toLowerCase().replace(/\s+/g, " ")];
+    const rest = text.slice(m[0].length);
+    const opts = unit && conversionOptions(m[1], unit, rest);
+    if (opts) {
+      opts[0] = m[0].trim();
+      return `<li><button class="qty" type="button" data-idx="0" data-opts="${encodeURIComponent(JSON.stringify(opts))}" aria-label="Convert ${escapeHtml(m[0].trim())}">${escapeHtml(opts[0])}</button>${escapeHtml(rest)}</li>`;
+    }
+  }
+  return `<li>${escapeHtml(text)}</li>`;
 }
 
 function parseDuration(text) {
@@ -362,8 +466,8 @@ function openDetail(id) {
       <span class="when" id="wakeStatus"></span>
     </div>
     <div class="desc-text">${escapeHtml(r.description || "")}</div>
-    <h3>Ingredients</h3>
-    <ul>${r.ingredients.map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
+    <h3>Ingredients <span class="h3-hint">· tap an amount to convert</span></h3>
+    <ul>${r.ingredients.map(renderIngredient).join("")}</ul>
     <h3>Steps</h3>
     <ol class="steps-list">${r.steps.map(s => {
       const dur = parseDuration(s);
@@ -373,6 +477,15 @@ function openDetail(id) {
     ${r.notes ? `<div class="notes-text">${escapeHtml(r.notes)}</div>` : ""}
   `;
   panel.querySelector(".close").addEventListener("click", closeDetail);
+  panel.querySelectorAll(".qty").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const opts = JSON.parse(decodeURIComponent(btn.dataset.opts));
+      const next = (parseInt(btn.dataset.idx, 10) + 1) % opts.length;
+      btn.dataset.idx = next;
+      btn.textContent = opts[next];
+      btn.classList.toggle("converted", next !== 0);
+    });
+  });
   panel.querySelectorAll(".timer-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       if (btn.dataset.running === "1") {
