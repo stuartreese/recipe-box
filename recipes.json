@@ -238,7 +238,7 @@
       "1 tsp vanilla extract",
       "1 tsp baking soda",
       "1/2 tsp salt",
-      "180 g all-purpose flour"
+      "1½ cups (180 g) all-purpose flour"
     ],
     "steps": [
       "Preheat oven to 350°F and grease a 9x5 inch loaf pan.",
@@ -249,7 +249,7 @@
       "Pour into pan and bake 55-60 minutes, until a toothpick comes out clean.",
       "Cool in pan 10 minutes, then turn out onto a rack to cool completely."
     ],
-    "notes": "Overripe, spotty bananas give the best flavor. Keeps a few days at room temp, or freezes well sliced.",
+    "notes": "Overripe, spotty bananas give the best flavor. Keeps a few days at room temp, or freezes well sliced. Weigh the flour (180 g), or spoon it into the cup and level it off. Scooping straight from the bag packs in too much and makes a dry, dense loaf.",
     "whole30": false
   },
   {
@@ -1831,7 +1831,8 @@
       "Remove the pan from the heat and stir in the basil leaves until they have just wilted, about 1 minute.",
       "Serve spooned over cauliflower rice, if desired, topped with cilantro."
     ],
-    "notes": ""
+    "notes": "About 10 minutes to pound and slice the steak, then about 25 minutes at the stove: sear in batches, cook the vegetables, simmer the sauce, wilt the basil.",
+    "totalMinutes": 35
   },
   {
     "id": "cb-thai-chicken-soup",
