@@ -116,6 +116,18 @@ button:focus-visible, .card:focus-visible, .tab:focus-visible { outline: 2px sol
 }
 .tag.Dinner { color: var(--brick); background: rgba(168,68,46,0.12); }
 .tag.Dessert { color: var(--gold); background: rgba(192,138,46,0.14); }
+.tag.w30 { color: var(--card); background: var(--sage); }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab.tab-w30 { color: var(--sage); border-color: var(--sage); font-weight: 600; }
+.tab.tab-w30.active { background: var(--sage); color: var(--card); }
+.panel li.list-head {
+  list-style: none; margin: 14px 0 4px -20px; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft);
+}
+.panel li.list-head:first-child { margin-top: 0; }
+.panel .notes-text { white-space: pre-line; }
+.source-link { display: inline-block; margin-top: 16px; font-size: 13px; color: var(--brick); font-weight: 600; text-decoration: none; }
+a.source-link:hover { text-decoration: underline; }
 
 .overlay {
   position: fixed; inset: 0; background: rgba(20,17,13,0.45); display: none;
@@ -202,7 +214,7 @@ button:focus-visible, .card:focus-visible, .tab:focus-visible { outline: 2px sol
 <script>
 let recipes = [];
 
-const MEAL_TYPES = ["Breakfast", "Dinner", "Side", "Dessert", "Snack"];
+const MEAL_TYPES = ["Breakfast", "Dinner", "Side", "Sauce", "Dessert", "Snack", "Drink"];
 let activeFilter = "All";
 let searchTerm = "";
 
@@ -296,6 +308,7 @@ function conversionOptions(raw, unit, rest) {
 }
 
 function renderIngredient(text) {
+  if (isHeading(text)) return `<li class="list-head">${escapeHtml(text.replace(/:$/, ""))}</li>`;
   const m = text.match(QTY_RE);
   if (m) {
     const unit = UNIT_ALIAS[m[2].toLowerCase().replace(/\s+/g, " ")];
@@ -381,13 +394,23 @@ function clearAllTimers(panel) {
   if (panel) panel.querySelectorAll(".timer-btn").forEach(resetTimerBtn);
 }
 
+function isHeading(s) { return /:$/.test(s) && s.length < 60; }
+function metaLine(r) {
+  const time = r.totalMinutes ? `~${formatDurationLabel(r.totalMinutes * 60)}` : estimateTotalTime(r.steps);
+  return [r.serves, time].filter(Boolean).join(" · ");
+}
+function tagsHtml(r) {
+  return `<span class="tag ${escapeHtml(r.mealType)}">${escapeHtml(r.mealType)}</span>` +
+    (r.whole30 ? `<span class="tag w30">Whole30</span>` : "");
+}
+
 function renderTabs() {
   const tabs = document.getElementById("tabs");
-  const present = ["All", ...MEAL_TYPES.filter(t => recipes.some(r => r.mealType === t))];
-  const counts = { All: recipes.length };
+  const present = ["All", "Whole30", ...MEAL_TYPES.filter(t => recipes.some(r => r.mealType === t))];
+  const counts = { All: recipes.length, Whole30: recipes.filter(r => r.whole30).length };
   MEAL_TYPES.forEach(t => counts[t] = recipes.filter(r => r.mealType === t).length);
   tabs.innerHTML = present.map(t =>
-    `<button class="tab${t === activeFilter ? " active" : ""}" data-filter="${t}">${t} (${counts[t] || 0})</button>`
+    `<button class="tab${t === "Whole30" ? " tab-w30" : ""}${t === activeFilter ? " active" : ""}" data-filter="${t}">${t} (${counts[t] || 0})</button>`
   ).join("");
   tabs.querySelectorAll(".tab").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -401,7 +424,9 @@ function renderTabs() {
 function renderGrid() {
   const grid = document.getElementById("grid");
   const empty = document.getElementById("emptyState");
-  let list = activeFilter === "All" ? recipes.slice() : recipes.filter(r => r.mealType === activeFilter);
+  let list = activeFilter === "All" ? recipes.slice()
+    : activeFilter === "Whole30" ? recipes.filter(r => r.whole30)
+    : recipes.filter(r => r.mealType === activeFilter);
   if (searchTerm) {
     const q = searchTerm.toLowerCase();
     list = list.filter(r =>
@@ -419,9 +444,9 @@ function renderGrid() {
   grid.innerHTML = list.map(r => `
     <div class="card" data-id="${escapeHtml(r.id)}" tabindex="0" role="button">
       <h2>${escapeHtml(r.title)}</h2>
-      <span class="tag ${escapeHtml(r.mealType)}">${escapeHtml(r.mealType)}</span>
+      <div class="tags">${tagsHtml(r)}</div>
       <p class="desc">${escapeHtml(r.description || "")}</p>
-      <div class="foot">${escapeHtml(r.serves)}${estimateTotalTime(r.steps) ? " · " + escapeHtml(estimateTotalTime(r.steps)) : ""}</div>
+      <div class="foot">${escapeHtml(metaLine(r)) || "&nbsp;"}</div>
     </div>
   `).join("");
 
@@ -461,20 +486,24 @@ function openDetail(id) {
     <button class="close" aria-label="Close">&times;</button>
     <h2>${escapeHtml(r.title)}</h2>
     <div class="meta-row">
-      <span class="tag ${escapeHtml(r.mealType)}">${escapeHtml(r.mealType)}</span>
-      <span class="when">${escapeHtml(r.serves)}${estimateTotalTime(r.steps) ? " · " + escapeHtml(estimateTotalTime(r.steps)) : ""}</span>
+      ${tagsHtml(r)}
+      <span class="when">${escapeHtml(metaLine(r))}</span>
       <span class="when" id="wakeStatus"></span>
     </div>
     <div class="desc-text">${escapeHtml(r.description || "")}</div>
     <h3>Ingredients <span class="h3-hint">· tap an amount to convert</span></h3>
     <ul>${r.ingredients.map(renderIngredient).join("")}</ul>
     <h3>Steps</h3>
-    <ol class="steps-list">${r.steps.map(s => {
+    <ol class="steps-list">${(() => { let n = 0; return r.steps.map(s => {
+      if (isHeading(s)) return `<li class="list-head">${escapeHtml(s.replace(/:$/, ""))}</li>`;
+      n++;
       const dur = parseDuration(s);
       const btn = dur ? `<button class="timer-btn" type="button" data-seconds="${dur.seconds}" data-label="${escapeHtml(dur.label)}" aria-label="Start timer, ${escapeHtml(dur.label)}">⏱ ${escapeHtml(dur.label)}</button>` : "";
-      return `<li><span class="step-text">${escapeHtml(s)}</span>${btn}</li>`;
-    }).join("")}</ol>
+      return `<li value="${n}"><span class="step-text">${escapeHtml(s)}</span>${btn}</li>`;
+    }).join(""); })()}</ol>
     ${r.notes ? `<div class="notes-text">${escapeHtml(r.notes)}</div>` : ""}
+    ${r.source ? `<a class="source-link" href="${escapeHtml(r.source)}" target="_blank" rel="noopener">View original recipe ↗</a>`
+      : r.sourceName ? `<div class="source-link">From ${escapeHtml(r.sourceName)}</div>` : ""}
   `;
   panel.querySelector(".close").addEventListener("click", closeDetail);
   panel.querySelectorAll(".qty").forEach(btn => {

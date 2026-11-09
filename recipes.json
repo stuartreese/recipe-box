@@ -26,7 +26,8 @@
       "Bake 18 minutes, flipping halfway, until golden and 165°F inside.",
       "Stir together mayo and mustard for a quick dip."
     ],
-    "notes": "Whole30. Serve with roasted carrots or steamed green beans. Reheats well in the oven or air fryer."
+    "notes": "Serve with roasted carrots or steamed green beans. Reheats well in the oven or air fryer.",
+    "whole30": true
   },
   {
     "id": "w2",
@@ -54,7 +55,8 @@
       "Stir in cumin, chili powder, smoked paprika, and salt. Cook 2 more minutes.",
       "Remove from heat, squeeze lime over the top, and top with avocado."
     ],
-    "notes": "Whole30. Keep the chili powder mild for the kids — adults can add hot sauce at the table."
+    "notes": "Keep the chili powder mild for the kids — adults can add hot sauce at the table.",
+    "whole30": true
   },
   {
     "id": "w3",
@@ -79,7 +81,8 @@
       "Roast 20 more minutes, stirring once, until sausage is browned and veggies are lightly charred.",
       "Serve straight off the sheet pan; let cool slightly before serving to kids."
     ],
-    "notes": "Whole30. Check the sausage label for added sugar — brands vary."
+    "notes": "Check the sausage label for added sugar — brands vary.",
+    "whole30": true
   },
   {
     "id": "w4",
@@ -110,7 +113,8 @@
       "Return chicken to the pan, simmer until carrots are tender, about 5 minutes.",
       "Garnish with parsley before serving."
     ],
-    "notes": "Whole30. Dial the dijon back to 1 tbsp in the pot if the kids are sensitive to tang — add extra at the table."
+    "notes": "Dial the dijon back to 1 tbsp in the pot if the kids are sensitive to tang — add extra at the table.",
+    "whole30": true
   },
   {
     "id": "w5",
@@ -137,7 +141,8 @@
       "Add green beans tossed with the remaining marinade; roast 10 more minutes until chicken hits 165°F.",
       "Garnish with parsley before serving."
     ],
-    "notes": "Whole30. Cut potatoes small so they finish roasting alongside the chicken. Reheats well for lunch."
+    "notes": "Cut potatoes small so they finish roasting alongside the chicken. Reheats well for lunch.",
+    "whole30": true
   },
   {
     "id": "w6",
@@ -161,7 +166,8 @@
       "Whisk sesame oil, rice vinegar, lime juice, coconut aminos, and salt.",
       "Toss with the dressing and garnish with sesame seeds before serving."
     ],
-    "notes": "Whole30. Best made 15–20 minutes ahead so flavors meld — don't let it sit too long or the cucumbers get watery."
+    "notes": "Best made 15–20 minutes ahead so flavors meld — don't let it sit too long or the cucumbers get watery.",
+    "whole30": true
   },
   {
     "id": "w7",
@@ -182,7 +188,8 @@
       "Add cauliflower rice, stirring, until tender and excess moisture cooks off, about 5 minutes.",
       "Season with salt, lime juice, and green onions."
     ],
-    "notes": "Whole30. If using frozen riced cauliflower, no need to thaw — it cooks off the extra moisture in the pan."
+    "notes": "If using frozen riced cauliflower, no need to thaw — it cooks off the extra moisture in the pan.",
+    "whole30": true
   },
   {
     "id": "r1",
@@ -214,7 +221,8 @@
       "Whisk sherry vinegar, olive oil, Dijon, salt and pepper until emulsified.",
       "Toss greens with vinaigrette, then top with manchego, roasted peppers, almonds, and red onion."
     ],
-    "notes": "Grate the tomatoes and mix the vinaigrette ahead if you want, then just toast bread and assemble on-site."
+    "notes": "Grate the tomatoes and mix the vinaigrette ahead if you want, then just toast bread and assemble on-site.",
+    "whole30": false
   },
   {
     "id": "r2",
@@ -241,7 +249,8 @@
       "Pour into pan and bake 55-60 minutes, until a toothpick comes out clean.",
       "Cool in pan 10 minutes, then turn out onto a rack to cool completely."
     ],
-    "notes": "Overripe, spotty bananas give the best flavor. Keeps a few days at room temp, or freezes well sliced."
+    "notes": "Overripe, spotty bananas give the best flavor. Keeps a few days at room temp, or freezes well sliced.",
+    "whole30": false
   },
   {
     "id": "r3",
@@ -268,7 +277,8 @@
       "Whisk lime juice, olive oil, honey, chili powder, and salt until combined.",
       "Drizzle dressing over salad and toss gently just before serving."
     ],
-    "notes": "Grilling the corn first adds smoky sweetness against the cold watermelon."
+    "notes": "Grilling the corn first adds smoky sweetness against the cold watermelon.",
+    "whole30": false
   },
   {
     "id": "r4",
@@ -297,7 +307,8 @@
       "Smoke until internal temp reaches 145°F, brushing with reserved glaze in the last 15 minutes.",
       "Rest 5-10 minutes, slice against the grain, and serve over rice with green onions."
     ],
-    "notes": "Marinate overnight if you have time, the flavor deepens a lot."
+    "notes": "Marinate overnight if you have time, the flavor deepens a lot.",
+    "whole30": false
   },
   {
     "id": "r5",
@@ -325,7 +336,8 @@
       "Remove from heat, stir in lemon zest, juice, parmesan, salt and pepper.",
       "Top with parsley and serve immediately."
     ],
-    "notes": "If sausage is fatty, drain a bit of rendered fat before adding garlic."
+    "notes": "If sausage is fatty, drain a bit of rendered fat before adding garlic.",
+    "whole30": false
   },
   {
     "id": "r6",
@@ -351,7 +363,8 @@
       "Continue smoking until ribs probe tender, about 203°F internal, 2-4 more hours.",
       "Rest wrapped 20-30 minutes before serving."
     ],
-    "notes": "Plan for 6-8 hours total. Ribs are done when they probe tender, not just by time."
+    "notes": "Plan for 6-8 hours total. Ribs are done when they probe tender, not just by time.",
+    "whole30": false
   },
   {
     "id": "r7",
@@ -378,7 +391,8 @@
       "Bake about 25 minutes, until a toothpick has just a few moist crumbs.",
       "Cool at least 15 minutes before slicing."
     ],
-    "notes": "The extra egg and baking powder vs. a fudgy recipe give the lighter, cakier texture."
+    "notes": "The extra egg and baking powder vs. a fudgy recipe give the lighter, cakier texture.",
+    "whole30": false
   },
   {
     "id": "r8",
@@ -405,7 +419,8 @@
       "Bake about 20 minutes, until golden and a toothpick comes out clean.",
       "Cool 10 minutes before slicing."
     ],
-    "notes": "For a crispier crust, heat a well-oiled cast iron skillet in the oven while it preheats, then pour the batter into the hot skillet. Cut the sugar to 2 tablespoons for a more savory cornbread."
+    "notes": "For a crispier crust, heat a well-oiled cast iron skillet in the oven while it preheats, then pour the batter into the hot skillet. Cut the sugar to 2 tablespoons for a more savory cornbread.",
+    "whole30": false
   },
   {
     "id": "r9",
@@ -434,7 +449,8 @@
       "Preheat oven to 375°F. Cover and braise 35 to 40 minutes, until chicken reaches 165°F.",
       "Remove bay leaf and thyme, adjust seasoning, garnish with parsley."
     ],
-    "notes": "Searing skin-side down first is what builds the color and flavor, so don't skip it."
+    "notes": "Searing skin-side down first is what builds the color and flavor, so don't skip it.",
+    "whole30": false
   },
   {
     "id": "r10",
@@ -462,7 +478,8 @@
       "Drizzle over the salad, toss gently, and let sit about 10 minutes.",
       "Top with torn burrata just before serving."
     ],
-    "notes": "Sourdough or ciabatta works best. Day-old bread toasts up crisper."
+    "notes": "Sourdough or ciabatta works best. Day-old bread toasts up crisper.",
+    "whole30": false
   },
   {
     "id": "r11",
@@ -491,7 +508,8 @@
       "Roast 30 to 35 minutes, until chicken reaches 165°F and vegetables are tender.",
       "Rest 5 minutes before serving."
     ],
-    "notes": "Whole30. Searing first is what gets the skin crispy. Swap in sweet potatoes or turnips if needed."
+    "notes": "Searing first is what gets the skin crispy. Swap in sweet potatoes or turnips if needed.",
+    "whole30": true
   },
   {
     "id": "r12",
@@ -519,7 +537,8 @@
       "Top with avocado and herbs.",
       "Drizzle with the vinaigrette and toss very gently just before serving."
     ],
-    "notes": "Whole30. Dress right before serving since butter lettuce wilts quickly. Squeeze the leftover orange membranes for the tablespoon of juice."
+    "notes": "Dress right before serving since butter lettuce wilts quickly. Squeeze the leftover orange membranes for the tablespoon of juice.",
+    "whole30": true
   },
   {
     "id": "r13",
@@ -548,7 +567,8 @@
       "Cover and chill at least 30 minutes, ideally 2 to 3 hours.",
       "Stir, taste, and adjust with a pinch of salt or splash of vinegar. Serve cold."
     ],
-    "notes": "Gets better as it sits. Leave the jalapeño seeds in for more heat. Bagged coleslaw mix saves time."
+    "notes": "Gets better as it sits. Leave the jalapeño seeds in for more heat. Bagged coleslaw mix saves time.",
+    "whole30": false
   },
   {
     "id": "r14",
@@ -580,7 +600,8 @@
       "Cover and cook on low 6 to 8 hours or high 4 hours, until the sweet potato is very tender.",
       "Stir well, mashing a few sweet potato cubes against the side to thicken. Taste and adjust salt."
     ],
-    "notes": "One can of tomatoes plus paste keeps it savory rather than tomato-forward. No beans, so it stays Whole30 friendly. Add a drained can of kidney or pinto beans in the last hour if you like."
+    "notes": "One can of tomatoes plus paste keeps it savory rather than tomato-forward. No beans, so it stays Whole30 friendly. Add a drained can of kidney or pinto beans in the last hour if you like.",
+    "whole30": true
   },
   {
     "id": "r15",
@@ -612,7 +633,8 @@
       "Cover and cook on low 8 to 9 hours, until the roast shreds easily.",
       "Remove bay leaves and thyme stems. Rest 10 minutes, then shred or slice and serve with the vegetables and juices."
     ],
-    "notes": "Don't skip the sear. For thicker gravy, simmer the juices in a saucepan about 10 minutes after resting. Leftovers make great sandwiches or hash."
+    "notes": "Don't skip the sear. For thicker gravy, simmer the juices in a saucepan about 10 minutes after resting. Leftovers make great sandwiches or hash.",
+    "whole30": false
   },
   {
     "id": "r16",
@@ -640,7 +662,8 @@
       "Stir in the kale and cream. Cover and cook 15 to 20 minutes more until the greens wilt.",
       "Taste and adjust salt. Serve hot with Parmesan and crusty bread."
     ],
-    "notes": "Use mild sausage to keep it kid-friendly. For a thicker broth, mash a few potato slices against the side of the pot. Whole30 version: swap the cream for full-fat canned coconut milk and skip the Parmesan and bread."
+    "notes": "Use mild sausage to keep it kid-friendly. For a thicker broth, mash a few potato slices against the side of the pot. Whole30 version: swap the cream for full-fat canned coconut milk and skip the Parmesan and bread.",
+    "whole30": false
   },
   {
     "id": "r17",
@@ -670,7 +693,8 @@
       "Add the rice and press it into the pan. Let it sit 1 minute to crisp, then stir. Repeat 3 to 4 minutes.",
       "Stir in soy sauce, oyster sauce, sesame oil, and pepper. Return the chicken and eggs, toss until heated through, and finish with the green onion tops."
     ],
-    "notes": "Cold, dry rice is the key to non-mushy fried rice. Use high heat and don't crowd the pan; cook in two batches for a double recipe. Whole30 version: use coconut aminos instead of soy and oyster sauce, and cauliflower rice or compliant rice substitute. Great for using up leftover roast or veggies."
+    "notes": "Cold, dry rice is the key to non-mushy fried rice. Use high heat and don't crowd the pan; cook in two batches for a double recipe. Whole30 version: use coconut aminos instead of soy and oyster sauce, and cauliflower rice or compliant rice substitute. Great for using up leftover roast or veggies.",
+    "whole30": false
   },
   {
     "id": "r18",
@@ -708,6 +732,1289 @@
       "Stir the shredded chicken and corn back in and simmer 5 minutes. Turn off the heat and stir in the lime juice and cilantro. Add salt as needed.",
       "Ladle into bowls and top with tortilla strips, avocado, cheese, and sour cream."
     ],
-    "notes": "The flavor comes from searing the chicken, toasting the tomato paste and spices, and the corn tortillas that dissolve into the broth. The chili powder is a mild blend and there are no jalapenos, so it's not spicy. Fire-roasted tomatoes add smokiness without making it too tomatoey. Slow cooker: sear the chicken and saute the vegetables and spices first, then cook everything except the corn, lime, and cilantro on low 6 to 7 hours. Whole30: skip the tortillas and toppings, thicken with mashed avocado or blended cauliflower, and use compliant broth. Freezes well without the toppings."
+    "notes": "The flavor comes from searing the chicken, toasting the tomato paste and spices, and the corn tortillas that dissolve into the broth. The chili powder is a mild blend and there are no jalapenos, so it's not spicy. Fire-roasted tomatoes add smokiness without making it too tomatoey. Slow cooker: sear the chicken and saute the vegetables and spices first, then cook everything except the corn, lime, and cilantro on low 6 to 7 hours. Whole30: skip the tortillas and toppings, thicken with mashed avocado or blended cauliflower, and use compliant broth. Freezes well without the toppings.",
+    "whole30": false
+  },
+  {
+    "id": "cb-apple-cobbler",
+    "mealType": "Dessert",
+    "title": "Apple Cobbler",
+    "description": "Cinnamon apple filling under a buttery, cake-like topping.",
+    "serves": "Serves 9",
+    "whole30": false,
+    "ingredients": [
+      "6 medium apples, peeled and sliced ¼ inch thick, Granny Smith, Golden Delicious, or other good baking apple",
+      "1 cup water or apple juice",
+      "⅓ cup brown sugar, packed",
+      "1 Tablespoon cornstarch",
+      "1 Tablespoon lemon juice",
+      "½ teaspoon vanilla extract",
+      "1 teaspoon ground cinnamon",
+      "½ teaspoon ground nutmeg",
+      "⅛ teaspoon salt",
+      "For the batter:",
+      "1 cup all-purpose flour",
+      "1 cup granulated sugar",
+      "2 teaspoons baking powder",
+      "¼ teaspoon salt",
+      "¾ cup milk",
+      "5 tablespoons butter, melted",
+      "Ground cinnamon, for topping"
+    ],
+    "steps": [
+      "Preheat the oven to 350°F and grease a 9×13 inch pan lightly with cooking spray.",
+      "Stir together brown sugar, water, cornstarch, lemon juice, vanilla, cinnamon, nutmeg, and salt together in a saucepan. Stir in apples. Cook over medium heat for 3-5 minutes, stirring.",
+      "Pour mixture into prepared pan.",
+      "In a large bowl mix together the flour, sugar, baking powder, and salt. Stir in the milk and melted butter, just until combined.",
+      "Pour the mixture over the apples in the pan. Sprinkle lightly with cinnamon.",
+      "Bake for about 38-40 minutes or until a toothpick inserted into the topping comes out clean.",
+      "Allow to cool for at least 15 minutes before serving. Serve warm with vanilla ice cream, if desired.",
+      "Cover and store leftovers in the refrigerator for up to 4 days."
+    ],
+    "notes": "Make Ahead:\nYou could prepare the apple filling and store it in the fridge for up to 3 days, or freeze it for up to 3 months.\nYou can also freeze the baked cobbler for up to 3 months. Thaw overnight in the refrigerator and warm in the oven before serving.",
+    "totalMinutes": 70,
+    "source": "https://tastesbetterfromscratch.com/apple-cobbler/"
+  },
+  {
+    "id": "cb-banana-almond-butter-muffins",
+    "mealType": "Breakfast",
+    "title": "Banana Almond Butter Muffins",
+    "description": "Five-ingredient banana almond butter muffins, gluten free.",
+    "serves": "",
+    "whole30": true,
+    "ingredients": [
+      "1 cup almond butter",
+      "2 ripe bananas",
+      "2 large eggs",
+      "1 teaspoon vanilla",
+      "1 tsp baking soda",
+      "Optional: ½ tsp salt"
+    ],
+    "steps": [
+      "Pre heat to 400*",
+      "Blend (if using a Blendtec blender I use the “Smoothie ” setting)",
+      "Grease muffin tin (we like to use Chosen Foods 100% Pure Avocado Oil spray)",
+      "Pour batter into muffin tins",
+      "Cook for 12-15 minutes (muffins should be fluffy all of the way through and should not sink or settle)"
+    ],
+    "notes": "",
+    "source": "https://todaysmama.com/"
+  },
+  {
+    "id": "cb-bang-bang-shrimp",
+    "mealType": "Dinner",
+    "title": "Bang Bang Shrimp",
+    "description": "Crispy pan-fried shrimp with a creamy, tangy-spicy Whole30 bang bang sauce.",
+    "serves": "",
+    "whole30": true,
+    "ingredients": [
+      "1 lb large shrimp, deveined and shell off",
+      "2 large egg whites, whisk until frothy",
+      "7–8 tbsp potato, tapioca, or arrowroot starch",
+      "⅓–½ cup avocado oil",
+      "½ cup mayonnaise",
+      "3 tbsp Mizkan Natural Rice Vinegar",
+      "½–1 tsp hot sauce",
+      "1 large garlic clove, grated",
+      "1 tbsp coconut aminos",
+      "1½ tbsp ketchup",
+      "2 pinches of coarse sea salt"
+    ],
+    "steps": [
+      "Pat the shrimp completely dry with a clean paper towel. If the shrimp is not completely dry, it will not turn out crispy and the starch will not stick.",
+      "Butterfly the shrimp. This step is optional but it will make your shrimp extra tasty and look more beautiful. Store them in the fridge while you move on to the next step.",
+      "In a bowl, whisk the egg whites until frothy. The egg whites will give the shrimp more body and make them puff up bigger. Prepare another bowl with the starch.",
+      "Heat the oil in a small heavy bottom pot (stainless steel or cast iron) that has a high wall to prevent grease from spilling. I use a small 1.5-quart pot so that the oil is deep enough and I don’t have to use much oil. Heat the oil over medium to medium-high heat for about 3 minutes. Test the temperature with a wooden chopstick, if it shows bubbles around the chopstick when inserting it into the oil, the temperature is hot enough. You can also use a thermometer to reach 350F/177C.",
+      "Working in batches, dip the shrimp in the egg whites then starch. Shake off the excess. Pan fry for about 3 minutes per side or until golden brown. Set them over a wire rack to drain excess oil. I separate the entire batch to 4 and keep the raw shrimp in the fridge while I work on the current batch. If you see brown bits accumulating in the bottom of the pot, use a fine mesh sieve to scoop out the brown bits or the shrimp will turn to a black/brown color.",
+      "While you fry the shrimp, whisk the sauce ingredients in one bowl. See notes section if you want to make it sweeter.",
+      "Serve the shrimp immediately with the Bang Bang sauce on the side (as a dipping sauce) or drizzle it over the shrimp."
+    ],
+    "notes": "",
+    "totalMinutes": 30,
+    "source": "https://iheartumami.com/whole30-bang-bang-shrimp/"
+  },
+  {
+    "id": "cb-best-moist-cornbread-muffins",
+    "mealType": "Side",
+    "title": "Best Moist Cornbread Muffins",
+    "description": "Tender, lightly sweet cornbread muffins with optional honey butter.",
+    "serves": "Serves 12",
+    "whole30": false,
+    "ingredients": [
+      "For the muffins:",
+      "2 cups flour",
+      "1 cup cornmeal",
+      "1 cup sugar",
+      "1½ tablespoons baking powder",
+      "1 teaspoon salt",
+      "½ cup butter - melted, 8 tablespoons",
+      "½ cup oil",
+      "1¼ cups milk",
+      "3 large eggs",
+      "Honey and extra butter, for serving (optional)",
+      "Honey butter:",
+      "8 tablespoons butter - at room temperature",
+      "1 tablespoon honey"
+    ],
+    "steps": [
+      "Preheat oven to 350 degrees and grease a muffin tin.",
+      "In a large bowl whisk together flour, cornmeal, sugar, baking powder, and salt.",
+      "In a medium bowl mix together butter, oil, milk, and eggs.",
+      "Add wet ingredients to dry ingredients and mix until just combined.",
+      "Fill muffin tin cavities 1/2-2/3 full. Bake for 11-13 minutes until golden and a toothpick inserted in the middle comes out clean or with only a few crumbs (no wet batter).",
+      "Allow to cool for about 5 minutes before gently removing muffins from tin.",
+      "Use an electric hand mixer to whip honey and butter together for 2 minutes until light and creamy. Serve with warm corn muffins."
+    ],
+    "notes": "Storage: Store in airtight container at room temperature up to 3 days or individually wrapped in the fridge for 1 week.",
+    "totalMinutes": 22,
+    "source": "https://www.lecremedelacrumb.com/best-moist-cornbread-muffins/"
+  },
+  {
+    "id": "cb-big-mac-salad",
+    "mealType": "Dinner",
+    "title": "Big Mac Salad",
+    "description": "Burger-seasoned ground beef over romaine with pickles, tomatoes, and special sauce.",
+    "serves": "",
+    "whole30": true,
+    "ingredients": [
+      "1 pound lean ground beef",
+      "1 tablespoon yellow mustard",
+      "1 tablespoon nutritional yeast",
+      "1 teaspoon garlic powder",
+      "1 teaspoon salt",
+      "1 teaspoon pickle juice",
+      "½ teaspoon smoked paprika",
+      "¼ teaspoon pepper",
+      "2–3 tbsp Thousand Island Dressing or Homemade Special Sauce",
+      "2 hearts of romaine, chopped",
+      "1 cup halved or quartered roma tomatoes",
+      "⅓ cup chopped red onion, or as preferred",
+      "½ cup pickles, halved or diced",
+      "Optional chopped green onions or sesame seeds for garnish"
+    ],
+    "steps": [
+      "Cook ground beef in a skillet over medium-high heat and season with salt and pepper. Halfway through browning, after about 4-5 minutes, begin mixing in the mustard, nutritional yeast, garlic powder, pickle juice, and paprika.",
+      "Once cooked, taste and adjust spices as desired, and then remove from heat.",
+      "Assemble the salads with the romaine, beef, onions, pickles, tomatoes, thousand island and optional sesame seeds or green onion."
+    ],
+    "notes": "",
+    "totalMinutes": 30,
+    "source": "https://www.wholekitchensink.com/big-mac-salad/"
+  },
+  {
+    "id": "cb-broccoli-cheese-and-potato-soup",
+    "mealType": "Dinner",
+    "title": "Broccoli Cheese and Potato Soup",
+    "description": "Dairy-free broccoli \"cheese\" and potato soup, made creamy with cashews.",
+    "serves": "Serves 4",
+    "whole30": true,
+    "ingredients": [
+      "8 strips sugar free bacon, omit for vegan",
+      "1 tbsp ghee or olive oil",
+      "½ medium onion, diced",
+      "3 carrots, peeled and diced",
+      "2 cloves garlic, minced",
+      "2 lbs russett potatoes, peeled and cut into 1 inch cubes, 3 medium or 4 small",
+      "4 cups chicken broth, + more to thin it out",
+      "1 tsp paprika",
+      "1 tsp onion powder",
+      "2 tsp sea salt, divided",
+      "½ tsp black pepper",
+      "2 cups chopped broccoli florets",
+      "1 cup raw, unsalted cashews*, see notes for sub!",
+      "2 tbsp nutritional yeast",
+      "1 tbsp lemon juice",
+      "1½ cups water",
+      "2 green onions, diced, for garnish"
+    ],
+    "steps": [
+      "Place the cashews in a bowl and cover with boiling water. Let them soak while you make the soup.",
+      "Set your oven to 400 degrees. Line a rimmed baking sheet with foil or parchment paper. Lay the bacon pieces out flat on the baking sheet and cook until crispy, approximately 12-15 minutes. (No need to let the oven pre-heat first - just pop the pan in!) When the bacon is done, remove the pan from the oven and drain them on a paper towel-lined plate.",
+      "While the bacon is cooking, chop your onions, carrots, and potatoes. Heat your cooking oil of choice in a large stock pot over medium heat. Add in onions, carrots, and garlic. Saute for 3-4 minutes until they begin to soften. Add in the potatoes, chicken broth, paprika, onion powder, 1 tsp of the sea salt, and pepper. Bring to a boil, then reduce heat to medium, cover, and cook for 10 minutes.",
+      "Stir in the broccoli and cook for an additional 10 minutes.",
+      "Remove 1 cup of diced potatoes from the pot using a slotted spoon and place them into a high-powdered blender. Drain the cashews and add them to the blender along with the nutritional yeast, lemon juice, remaining 1 tsp of sea salt, and water. Blend on high for 1 minute or until it becomes very thick and creamy. Pour the mixture into the soup pot and stir well until combined. Taste test and add more salt and pepper if needed.",
+      "Break the bacon into pieces. Serve the soup topped with bacon bits and chopped green onion."
+    ],
+    "notes": "If it's too thick for your liking, you can add additional chicken broth at the end to thin it out.\nTo avoid using the oven, you can cook the bacon pieces first directly in the stock pot while you are chopping the vegetables. Remove the bacon pieces using a slotted spoon and set them aside to drain. Use the rendered bacon fat to sauce the onions, carrots, and garlic and omit the cooking oil. This will increase prep time by 5 minutes.\nTo make this nut free, you can use 1 cup full fat coconut milk in place of the cashews. Reduce water to 1 cup.\nTo make this vegan, use vegetable broth instead of chicken broth and omit the bacon.",
+    "totalMinutes": 45,
+    "source": "https://www.maryswholelife.com/dairy-free-broccoli-cheese-and-potato-soup-whole30-paleo/"
+  },
+  {
+    "id": "cb-carnitas",
+    "mealType": "Dinner",
+    "title": "Carnitas",
+    "description": "Slow-cooked citrus and cumin pork shoulder, shredded and crisped under the broiler.",
+    "serves": "Serves 8–10",
+    "whole30": true,
+    "ingredients": [
+      "6–7 lb pork shoulder",
+      "1 onion, diced",
+      "1 lime, juiced",
+      "2 navel oranges, juiced",
+      "½ cup chicken broth",
+      "4 cloves minced garlic",
+      "1 tablespoons oregano",
+      "1 tablespoon cumin",
+      "1 tablespoon chili powder",
+      "2 teaspoons salt",
+      "2 teaspoons paprika",
+      "2 teaspoons pepper",
+      "Or swap the spices for fajita seasoning plus cumin"
+    ],
+    "steps": [
+      "In a small bowl, combine the dried seasonings",
+      "Cover pork with seasoning",
+      "Add minced garlic, onion, broth, and lime and orange juice to the slow cooker over the pork",
+      "Cover slow cooker and set to 8hrs on low",
+      "Remove pork from slow cooker to sheet pan",
+      "Shred pork in pan. Cover with additional seasoning if desired",
+      "Set broiler to high",
+      "Ladle out some of the juice and pour over pork (don’t over saturate)",
+      "Place sheet pan in oven and keep an eye on brownness of pork. Crispy but not burnt is ideal. Rotate pork if desired."
+    ],
+    "notes": "",
+    "totalMinutes": 510
+  },
+  {
+    "id": "cb-chicken-fajitas",
+    "mealType": "Dinner",
+    "title": "Chicken Fajitas",
+    "description": "Sheet pan chicken fajitas with three bell peppers and red onion.",
+    "serves": "Serves 6",
+    "whole30": true,
+    "ingredients": [
+      "¼ cup taco seasoning",
+      "1 tbsp olive oil",
+      "1 lime, juiced",
+      "2 lbs boneless skinless chicken breasts, cut into thin slices",
+      "1 red onion, sliced thin",
+      "1 red bell pepper, sliced thin",
+      "1 yellow bell pepper, sliced thin",
+      "1 green bell pepper, sliced thin",
+      "Small flour tortillas, warmed (optional)",
+      "1 avocado (optional)",
+      "Cilantro (optional)",
+      "Salsa or hot sauce (optional)"
+    ],
+    "steps": [
+      "In a large bowl make a marinade using the taco seasoning, olive oil and lime juice",
+      "Toss the chicken, red onion and bell peppers together with the marinade",
+      "If you have time, allow to marinate, covered for 1 hour",
+      "If not, bake right away.Preheat oven to 375° F.Spread the chicken and vegetable mixture onto a rimmed sheet pan",
+      "Bake for 15-20 minutes, or until meat is cooked through",
+      "If you want to add some char to meat and veggies, broil for another 3 minutes.Serve with warm tortillas, salsa, guacamole, avocado, sour cream and fresh cilantro."
+    ],
+    "notes": "",
+    "totalMinutes": 30,
+    "source": "https://themodernproper.com/sheet-pan-chicken-fajitas"
+  },
+  {
+    "id": "cb-chicken-mozz",
+    "mealType": "Dinner",
+    "title": "Chicken Mozz",
+    "description": "Baked chicken breasts under mozzarella with a creamy parmesan topping.",
+    "serves": "Serves 4",
+    "whole30": false,
+    "ingredients": [
+      "4 Boneless Skinless Chicken breasts",
+      "4 slices Mozz cheese",
+      "½ cup mayonnaise",
+      "½ cup sour cream",
+      "¾ cup grated parmesan cheese, divided",
+      "½ tsp salt",
+      "½ tsp pepper",
+      "1 tsp garlic powder",
+      "Cooked Rice to serve over, Optional"
+    ],
+    "steps": [
+      "Preheat oven to 375.",
+      "Pat chicken dry and place in a greased 9x13 pan.",
+      "Add sliced cheese on top of chicken breasts.",
+      "In a bowl mix mayonnaise, sour cream, ½ cup Parmesan cheese, salt, pepper and garlic powder. Spread this over chicken and sprinkle with remaining Parmesan cheese.",
+      "Bake for 1 hour. Serve over rice if desired or serve alone."
+    ],
+    "notes": "",
+    "totalMinutes": 67,
+    "source": "https://lilluna.com/creamy-swiss-chicken-bake/"
+  },
+  {
+    "id": "cb-chicken-pot-pie-casserole",
+    "mealType": "Dinner",
+    "title": "Chicken Pot Pie Casserole",
+    "description": "Chicken pot pie casserole with a coconut-milk gravy and almond flour crust.",
+    "serves": "",
+    "whole30": true,
+    "ingredients": [
+      "For the casserole:",
+      "1½ pounds cooked chicken breasts, diced or shredded",
+      "1 cup yellow onion, diced",
+      "1 (14.5 oz) can sliced carrots, drained",
+      "1 (14.5 oz) can diced potatoes, drained",
+      "1 (14.5 oz) can cut green beans, drained",
+      "For the gravy:",
+      "1 can coconut milk",
+      "1 cup chicken broth",
+      "½ cup almond milk",
+      "2 tbsp ghee",
+      "½ tbsp nutritional yeast",
+      "3 tsp poultry seasoning",
+      "1 tsp garlic powder",
+      "1 tsp salt",
+      "½ tsp pepper",
+      "1 tbsp arrowroot flour dissolved in 2 tbsp water",
+      "For the crust:",
+      "1 cup almond flour",
+      "½ cup coconut flour",
+      "½ cup ghee",
+      "3 tbsp water",
+      "½ tsp poultry seasoning"
+    ],
+    "steps": [
+      "Grease a 3 or 4 quart casserole dish and preheat the oven to 350 degrees F.",
+      "Add the chicken and vegetables into the dish.",
+      "Preheat a deep skillet over medium-high heat and add all of the sauce ingredients except for the arrowroot dissolved in water. Bring it to a simmer, stirring frequently.",
+      "Mix the arrowroot into 1 tbsp of water in a small dish and dissolve. Once the sauce has reduced a bit after simmering about 10 minutes, pour the arrowroot water into the sauce and begin stirring to incorporate it into the sauce. It will begin thickening.",
+      "Once the sauce has thickened, pour it into the casserole dish over the chicken and vegetables. Use a spoon to combine the sauce in with the other ingredients, gently as to not smash the vegetables.",
+      "Next, in a large bowl, add all of the topping ingredients. Use your hands to mix it all together. Continue mixing until the ghee is completely incorporated and the topping becomes a dough like consistency.",
+      "Using your hands, pick up quarter size dollops of the topping and flatten a bit before placing each dollop over the top of the casserole. Slightly press each dollop into the top of the casserole but don’t smash down. Repeat this process until the topping is gone and the casserole is covered.",
+      "Place in the oven and bake for 30-40 minutes, checking after 30 minutes. Remove the casserole from the oven once the topping is golden brown, don’t allow it to burn."
+    ],
+    "notes": "",
+    "totalMinutes": 55,
+    "source": "https://www.wholekitchensink.com/chicken-pot-pie-casserole/"
+  },
+  {
+    "id": "cb-cinnamon-rolls-1-hour",
+    "mealType": "Breakfast",
+    "title": "Cinnamon Rolls (1 hour)",
+    "description": "No-rise cinnamon rolls ready in under an hour, with cream cheese frosting.",
+    "serves": "Serves 12",
+    "whole30": false,
+    "ingredients": [
+      "For the dough:",
+      "¼ cup unsalted butter, ½ stick",
+      "1 cup milk 1%, 2%, Whole",
+      "2¼ tsp active dry yeast (one ¼ oz packet)",
+      "¼ cup granulated sugar",
+      "1 large egg",
+      "½ teaspoon salt",
+      "1 teaspoon vanilla extract",
+      "3½ cups all-purpose flour",
+      "For the filling:",
+      "½ cup unsalted butter slightly softened, 1 stick",
+      "½ cup light brown sugar",
+      "½ cup granulated sugar",
+      "2 tablespoons cinnamon",
+      "1 teaspoon vanilla extract",
+      "For the cream cheese frosting:",
+      "¼ cup unsalted butter softened, ½ stick",
+      "4 ounces cream cheese softened",
+      "1½ cups powdered sugar",
+      "1 teaspoons vanilla extract",
+      "pinch of salt"
+    ],
+    "steps": [
+      "Be sure to view images in post above for visuals for each step!",
+      "Preheat oven to 350°F.",
+      "In a small microwave-safe bowl, melt unsalted butter (¼ cup, i.e. ½ stick) for 45 seconds. Pour into a larger, medium-sized bowl. Using that same small bowl you just microwaved the butter in, pour in milk (1 cup) and microwave for 45 seconds. Once done, pour milk in with the butter. Add in active dry yeast (2¼ teaspoons, i.e. 1 packet) and granulated sugar (¼ cup); stir with a whisk until dissolved. Cover with a clean dish towel or plastic wrap and let sit for 10 minutes.",
+      "Once your dough starter has been sitting for 10 minutes, remove cover and mix in egg (1 large), salt (½ teaspoon), and vanilla extract (1 teaspoon). Once combined, start adding in all-purpose flour (3½ cups total), one cup at a time. You should be able to mix this with a spatula until you get to the end of adding the flour. At that point, you will need to use your hands. Keeping the dough in the bowl, gently form it into a ball. If dough is sticky, sprinkle 1 tablespoon of flour to the outside. Cover and let sit for 10 minutes (while waiting, proceed to next step to make filling).",
+      "While the dough is proofing, go ahead and mix up the cinnamon filling so it’s ready! To do so, mix together softened unsalted butter* (½ cup, i.e. 1 stick), light brown sugar (½ cup), granulated sugar (½ cup), cinnamon (2 tablespoons), and vanilla extract (1 teaspoon). As long as your butter is soft enough, this can easily be mixed by hand with a spatula. If your butter is too cold and isn't mixing well, you can use a mixer to whip it all together. Set aside.Tip: You don’t want your butter to be super melted (just a little is okay!) or the filling will be more likely to seep through the bottom of the pan and crystallize.*If your butter is straight from fridge, microwave for 20-30 seconds to soften.",
+      "After 10 minutes, remove cover and place dough on a flour-covered surface (about ½ – 1 tablespoon flour). I prefer taping down a piece of parchment to my counter, but you can also roll directly on a clean countertop. Sprinkle a little flour on top of the dough and on the rolling pin, then roll the dough until it is approximately a 14×18” rectangle that is ¼” thick.",
+      "Once rolled, spread on cinnamon sugar mixture, making sure to spread to the outside edges.",
+      "Now it’s time to roll! It’s important to roll vertically (i.e. start rolling at a SHORT side) so that your cinnamon rolls are nice & thick and so you can yield 12. If you roll it the other way, they’ll be smaller and a bit dinky. You want to roll relatively tight, but not too tight. (See images in post above)",
+      "Once rolled, use a serrated edge knife to slightly “score” the tops so you know where to cut. Start in the center, then add slits in the center of those and then divide each of those sections into two parts. (See images in post above for a visual.)Tip: Using a serrated edge knife and cutting slowly in a sawing motion is important, as a normal knife will likely squish the dough.",
+      "Place cut cinnamon rolls in a greased 9×13 baking pan and bake at 350°F for 24-26 minutes until the tops are slightly golden brown. Allow to cool for a bit (10-15 minutes) before adding frosting to prevent the frosting from totally melting. If you plan to eat them later, wait to frost until they’re cooled for a prettier frosting presentation.",
+      "To make cream cheese frosting:",
+      "Add softened unsalted butter (¼ cup, i.e. ½ stick), softened cream cheese (4-ounces), powdered sugar (1½ cups), vanilla extract (1 teaspoon), and a pinch of salt to a medium-sized bowl and use a hand or stand mixer to mix until combined and smooth (about 30-60 seconds). Slather on warm cinnamon rolls and enjoy! (See notes below for a cinnamon roll frosting recipe without cream cheese.)"
+    ],
+    "notes": "Pan Size: You can technically split this into two 9-inch round pans, but I prefer 9×13 because you’ll get more soft rolls (as the round pan exposes more edges and the edges will be a little harder). I don’t know about you, but the center rolls are the best ones!\nCan I make these the night before? You can, although they will end up being much puffier than what these photos show (which can sometimes mean they bake faster & are more airy & therefore crunchy). To make the night before: prep the recipe up until baking, cover the pan with a clean cloth or plastic wrap, and let sit out overnight until ready to bake (no refrigeration needed).\nFreezer Instructions: See post above for 4 methods for freezing.\nStorage: For the freshest rolls, cover pan with plastic wrap or place in plastic bag for 1-2 days. If the rolls are frosted and you don’t enjoy them immediately (like within 2-3 hours), cover and place in fridge since the frosting contains cream cheese. But really, do cinnamon rolls ever last that long?\nCinnamon Roll Icing Without Cream Cheese\n1/4 cup unsalted butter, softened (1/2 stick)\n2 cups powdered sugar\n2 teaspoon vanilla extract\n2-4 T. milk (add 1 tablespoon at a time until it’s the consistency you want)\nPinch of salt\nAdd butter, powdered sugar, vanilla extract, and a pinch of salt to a medium-sized bowl and use a hand or stand mixer to mix until combined and smooth (about 30-60 seconds). Add milk, one tablespoon at a time, until it’s the consistency you desire.",
+    "totalMinutes": 60,
+    "source": "https://www.designeatrepeat.com/quick-1-hour-cinnamon-rolls/"
+  },
+  {
+    "id": "cb-cinnamon-rolls",
+    "mealType": "Breakfast",
+    "title": "Cinnamon Rolls",
+    "description": "Classic yeasted cinnamon rolls with cream cheese frosting.",
+    "serves": "",
+    "whole30": false,
+    "ingredients": [
+      "For the dough:",
+      "¾ cup warm milk, whole milk or 2% preferred, 110 degrees F",
+      "2¼ tsp quick-rise or active yeast (one ¼ oz packet)",
+      "¼ cup granulated sugar",
+      "1 egg plus 1 egg yolk, at room temperature",
+      "¼ cup butter, melted, I prefer salted, but unsalted works, too",
+      "3 cups bread flour, plus more for dusting",
+      "¾ teaspoon salt",
+      "For the filling:",
+      "⅔ cup dark brown sugar, light brown sugar also works",
+      "1½ tablespoons ground cinnamon",
+      "¼ cup butter, softened",
+      "For the cream cheese frosting:",
+      "4 oz cream cheese, softened",
+      "3 tablespoons butter, softened",
+      "¾ cup powdered sugar",
+      "½ teaspoon vanilla extract"
+    ],
+    "steps": [
+      "Warm milk to around 110 degrees F. I like to do this by placing milk in a microwave safe bowl and microwaving it for 40-45 seconds. It should be like warm bath water. Transfer warm milk to the bowl of an electric mixer and sprinkle yeast on top. Add in sugar, egg, egg yolk and melted butter. Mix until well combined. Next stir in flour and salt with a wooden spoon until a dough begins to form.",
+      "Place dough hook on stand mixer and knead dough on medium speed for 8 minutes. Dough should form into a nice ball and be slightly sticky. If it's TOO sticky (meaning it's sticking to the bottom of the mixer, add in 2 tablespoons more bread flour.) If you don’t want to use an electric mixer, you can use your hands to knead the dough for 8-10 minutes on a well-floured surface.",
+      "Transfer dough ball to a well-oiled bowl, cover with plastic wrap and a warm towel. Allow dough to rise for 1 hour to 1 ½ hours, or until doubled in size. This may more or less time depending the humidity and temperature in your home.",
+      "After dough has doubled in size, transfer dough to a well-floured surface and roll out into a 14x9 inch rectangle. Spread softened butter over dough, leaving a ¼ inch margin at the far side of the dough.",
+      "In a small bowl, mix together brown sugar and cinnamon. Use your hands to sprinkle mixture over the buttered dough, then rub the brown sugar mixture into the butter.",
+      "Tightly roll dough up, starting from the 9-inch side and place seam side down making sure to seal the edges of the dough as best you can. You will probably need to cut off about an inch off the ends of the dough as the ends won’t be as full of cinnamon sugar as we’d want it to be.",
+      "Cut into 1 inch sections with a serrated knife or floss. You should get 9 large pieces.",
+      "Place cinnamon rolls in a greased 9x9 inch baking pan or round 9 inch cake pan. (I also recommend lining the pan with parchment paper as well, in case any of the filling ends up leaking out.) Cover with plastic wrap and a warm towel and let rise again for 30-45 minutes.",
+      "Preheat oven to 350 degrees F. Remove plastic wrap and towel and bake cinnamon rolls for 20-25 minutes or until just slightly golden brown on the edges. You want to underbake them a little so they stay soft in the middle, that’s why we want them just slightly golden brown. Allow them to cool for 5-10 minutes before frosting. Makes 9 cinnamon rolls.",
+      "To make the frosting:",
+      "In the bowl of an electric mixer, combine cream cheese, butter, powdered sugar and vanilla extract. Beat until smooth and fluffy. Spread over cinnamon rolls and serve immediately. Enjoy!"
+    ],
+    "notes": "To make overnight cinnamon rolls:\nAfter placing rolls into the greased pan (after the first rise), simply cover, place overnight in the fridge and then bake them in the morning as directed. I like to bring my cinnamon rolls to room temperature first by leaving them on the counter for 30-45 minutes before baking (this is known as the second rise).\nCheck the blog post for instructions on how to freeze cinnamon rolls, plus additional tips, tricks and FAQs!",
+    "totalMinutes": 20,
+    "source": "https://www.ambitiouskitchen.com/wprm_print/24328"
+  },
+  {
+    "id": "cb-coconut-chicken-curry",
+    "mealType": "Dinner",
+    "title": "Coconut Chicken Curry",
+    "description": "Chicken thighs simmered in a turmeric curry and coconut-tomato sauce.",
+    "serves": "Serves 6",
+    "whole30": true,
+    "ingredients": [
+      "2 Tbsp Coconut oil, divided",
+      "1½ lbs Boneless skinless chicken thighs",
+      "1 Red pepper, thinly sliced",
+      "½ Cup Onion, diced",
+      "½ Tbsp Fresh garlic, minced",
+      "½ Tbsp Fresh ginger, minced",
+      "4 tsp Yellow curry powder",
+      "2 tsp Turmeric",
+      "1 tsp Ground cumin",
+      "1 tsp Garam masala",
+      "1 tsp Salt",
+      "1½ cups Crushed tomatoes",
+      "1 Can Full fat coconut milk, 14 oz",
+      "½ Cup Cilantro, minced",
+      "Rice or cauliflower rice, for serving"
+    ],
+    "steps": [
+      "Heat 1 tbsp of the coconut oil in a large, high-sided frying pan on medium/high heat. Add in the chicken thighs and cook for 1-2 minutes per side until seared and golden brown, then transfer to a plate.",
+      "Add the remaining oil and turn the heat to medium. Add the red pepper, onion, garlic, ginger, curry powder, turmeric and garam masala and cook until the veggies begin to soften, about 5 minutes.",
+      "Add in the rest of the ingredients, up to the cilantro, and bring to a boil. Boil 3 minutes then cover, reduce the heat to low and simmer for 10 minutes. Uncover, and simmer another 5-10 minutes until the sauce is slightly thickened.",
+      "Remove the chicken to a cutting board and shred with two forks, then stir it back into the curry along with the cilantro.",
+      "Serve with rice of choice and DEVOUR!"
+    ],
+    "notes": "",
+    "totalMinutes": 40,
+    "source": "https://www.foodfaithfitness.com/whole30-coconut-paleo-chicken-curry/"
+  },
+  {
+    "id": "cb-cranberry-turkey-burgers-with-green-salad",
+    "mealType": "Dinner",
+    "title": "Cranberry Turkey Burgers with Green Salad",
+    "description": "Herbed turkey burgers with cranberry mayo and a pecan-cranberry side salad.",
+    "serves": "Serves 2",
+    "whole30": false,
+    "ingredients": [
+      "¼ ounce Sage",
+      "1 shallot",
+      "16 ounce Ground Turkey",
+      "1 teaspoon Dried Thyme",
+      "½ cup Panko Breadcrumbs",
+      "2 jars mayonnaise",
+      "1 ounce Cranberry Jam",
+      "4 potato buns",
+      "8 ounce Mixed Greens",
+      "2 ounce Dried Cranberries",
+      "2 ounce Pecans",
+      "2 tablespoon Balsamic Vinegar",
+      "Salt",
+      "Pepper",
+      "2 teaspoon Olive Oil",
+      "2 teaspoon Vegetable Oil"
+    ],
+    "steps": [
+      "Wash and dry all produce. Preheat oven to 400 degrees (TIP: If you have a toaster, you can skip this.) Pick leaves from sage and discard stems. Mince leaves until you have 2 TBSP. Peel shallot and grate into medium bowl. Alternatively, finely mince shallot.",
+      "Add turkey, sage, thyme, and panko to bowl with shallots. Season with a pinch of pepper and salt to taste (we used 1 tsp kosher salt). Mix with your hands until just combined and form into four ¾-inch-thick patties.",
+      "Heat a large drizzle of oil in a large pan over medium-high heat. Add turkey patties and cook until no longer pink in center, 5-6 minutes per side.",
+      "Meanwhile, stir mayonnaise and cranberry jam in a small bowl. Season with salt and pepper. Split potato buns and place in oven (or toaster) until golden, 3-5 minutes.",
+      "Toss spring mix, dried cranberries, and pecans in a large bowl with balsamic vinegar and a large drizzle of olive oil. Season with salt and pepper.",
+      "Spread cranberry mayo on toasted buns. Place a turkey patty and a small handful of the salad on each bun. Serve with remaining salad."
+    ],
+    "notes": "",
+    "source": "https://www.hellofresh.com/recipes/cranberry-and-turkey-burgers-fam-58331687a28e1a277f4b86b3"
+  },
+  {
+    "id": "cb-easy-soft-flour-tortillas",
+    "mealType": "Side",
+    "title": "Easy Soft Flour Tortillas",
+    "description": "Soft, pliable homemade flour tortillas for folding or wrapping.",
+    "serves": "10 tortillas",
+    "whole30": false,
+    "ingredients": [
+      "2 cups all-purpose flour, 260g",
+      "1 teaspoon fine sea salt",
+      "⅔ cup very warm water, 160ml",
+      "5 tablespoons light flavored oil, melted shortening, melted lard or melted butter"
+    ],
+    "steps": [
+      "Make tortilla dough:",
+      "Add the salt to the warm water and stir together until the salt dissolves.",
+      "In a large bowl, use a fork to combine the flour with the oil (or other fat) until it looks crumbly. Pour in almost all of the salty water and stir until a shaggy dough forms. If the mixture seems dry, add a bit more of the water.",
+      "When the dough comes together, transfer to a floured work surface and knead until smooth, 2 to 3 minutes.",
+      "Cover with a clean dishcloth and leave for at least 15 minutes and up to 2 hours. Resting the dough makes rolling it out easier.",
+      "Divide the dough into ten equally sized blobs and shape them into small disks. Use a rolling pin to roll each small disk into 8-inch rounds. The thinner, the better. If you get 9-inch tortillas, don’t worry! We also don’t worry too much about making them perfectly round. (See our video to watch us do it.)",
+      "Stack the rolled tortillas with a piece of parchment paper between them. Alternatively, you can roll and cook the tortillas at the same time. Roll one tortilla out, then roll the next tortilla out while it cooks.",
+      "Cook tortillas:",
+      "Heat a wide, heavy-bottomed skillet over medium-high heat. When it’s hot, add the first tortilla. Within 20 to 30 seconds, you should start to see it puffing up with bubbles.",
+      "When the bottom of the tortilla has some brown spots, flip it and cook until the second side is browned in places and the tortilla looks dry around the edges. Each tortilla will take 1 to 2 minutes to cook. If this is taking a long time, increase the heat. If the pan smokes or browns the tortillas too quickly, turn the heat down.",
+      "Transfer the cooked tortilla to a dishcloth and cover it, then continue with the remaining tortillas, adjusting the heat as needed."
+    ],
+    "notes": "",
+    "totalMinutes": 40,
+    "source": "https://www.inspiredtaste.net/48394/flour-tortillas/"
+  },
+  {
+    "id": "cb-greek-chicken-meatballs",
+    "mealType": "Dinner",
+    "title": "Greek Chicken Meatballs",
+    "description": "Herby ground chicken meatballs with Greek salad and tzatziki.",
+    "serves": "Serves 4",
+    "whole30": true,
+    "ingredients": [
+      "For the tzatziki:",
+      "1 cup Primal Kitchen Mayo*",
+      "1 cup cucumber, diced",
+      "1 tablespoon fresh lemon juice",
+      "1 tablespoon garlic, minced",
+      "¼ teaspoon kosher salt",
+      "¼ teaspoon ground black pepper",
+      "½ teaspoon dried dill",
+      "1 teaspoon fresh mint",
+      "For the salad:",
+      "15 cherry tomatoes, halved",
+      "2 cups diced English cucumber",
+      "1 cup kalamata olives",
+      "½ cup red onion, diced",
+      "¼ teaspoon kosher salt",
+      "2 tablespoons Primal Kitchen Greek Vinaigrette",
+      "For the meatballs:",
+      "1 lb ground chicken",
+      "1 egg",
+      "½ cup almond flour",
+      "1 teaspoon kosher salt",
+      "1 teaspoon dried oregano",
+      "1 teaspoon dried basil",
+      "1 teaspoon dried dill",
+      "½ teaspoon onion powder",
+      "1 teaspoon garlic powder",
+      "½ teaspoon ground black pepper",
+      "1 tablespoon fresh mint, packed and chopped",
+      "⅓ cup Primal Kitchen Greek Vinaigrette, note: reserve for after meatballs are cooked"
+    ],
+    "steps": [
+      "For the tzatziki:",
+      "Combine the tzatziki ingredients in a small food processor and pulse until smooth.",
+      "Taste and adjust seasoning, then refrigerate until serving.",
+      "For the salad:",
+      "Combine the tomatoes, cucumber, olives, and red onion in a medium bowl. Add the salt and Greek vinaigrette, stir, and set aside.",
+      "For the meatballs:",
+      "Combine ground chicken, egg, almond flour, salt, oregano, basil, dill, onion powder, garlic, pepper and mint in a medium mixing bowl. Stir to fully combine.",
+      "Use a cookie dough scoop to scoop out approx. 1 1/2 tablespoons of meatball mixture, forming a ball, and place on a large plate. Continue until all of the meatball mixture is used. (See Notes)",
+      "Take large/medium cast iron skillet and bring to medium-high heat. Add a tablespoon of oil and use a spatula to spread evenly to coat the pan. Add chicken meatballs and sear on all sides, about 3 minutes.",
+      "Turn down heat and continue cooking, about 10-15 minutes or until fully cooked (165 internal temperature – I recommend using a meat thermometer).",
+      "Place cooked chicken meatballs into a medium/large bowl and pour the Primal Kitchen Greek Vinaigrette on top. Toss to coat.",
+      "Plate the salad and meatballs, drizzle the meatballs with tzatziki, and serve immediately."
+    ],
+    "notes": "reserve for after meatballs are cooked)",
+    "totalMinutes": 35,
+    "source": "https://thewoodenskillet.com/greek-chicken-meatballs/print/12203/"
+  },
+  {
+    "id": "cb-homemade-buttermilk-biscuits",
+    "mealType": "Side",
+    "title": "Homemade Buttermilk Biscuits",
+    "description": "Flaky, buttery buttermilk biscuits.",
+    "serves": "",
+    "whole30": false,
+    "ingredients": [
+      "2½ cups (313 g) all-purpose flour, plus extra for dusting",
+      "2 Tablespoons aluminum free baking powder (yes, Tablespoons",
+      "1 teaspoon salt",
+      "½ cup (1 stick, 115 g) unsalted butter, cubed and very cold",
+      "1 cup + 2 Tablespoons (270 ml) cold buttermilk, divided",
+      "2 teaspoons honey",
+      "Optional topping: 2 tbsp melted butter mixed with 1 tbsp honey"
+    ],
+    "steps": [
+      "Preheat oven to 425°F (218°C).",
+      "Place the flour, baking powder, and salt together in a large bowl or in a large food processor. Whisk or pulse until combined. Add the cubed butter and cut into the dry ingredients with a pastry cutter or by pulsing several times in the processor. Cut/pulse until coarse crumbs form. See photo above for a visual. If you used a food processor, pour the mixture into a large bowl.",
+      "Make a well in the center of the mixture. Pour 1 cup (240ml) buttermilk and drizzle honey on top. Fold everything together with a large spoon or rubber spatula until it begins to come together. Do not overwork the dough. The dough will be shaggy and crumbly with some wet spots. See photo above for a visual.",
+      "Pour the dough and any dough crumbles onto a floured work surface and gently bring together with generously floured hands. The dough will become sticky as you bring it together. Have extra flour nearby and use it often to flour your hands and work surface in this step. Using floured hands or a floured rolling pin, flatten into a 3/4 inch thick rectangle as best you can. Fold one side into the center, then the other side. Turn the dough horizontally. Gently flatten into a 3/4 inch thick rectangle again. Repeat the folding again. Turn the dough horizontally one more time. Gently flatten into a 3/4 inch thick rectangle. Repeat the folding one last time. Flatten into the final 3/4 inch thick rectangle.",
+      "Cut into 2.75 or 3-inch circles with a biscuit cutter. (Tip: Do not twist the biscuit cutter when pressing down into the dough– this seals off the edges of the biscuit which prevents them from fully rising.) Re-roll scraps until all the dough is used. You should have about 8-10 biscuits. Arrange in a 10-inch cast iron skillet (see note) or close together on a parchment paper-lined baking sheet. Make sure the biscuits are touching.",
+      "Brush the tops with remaining buttermilk. Bake for 15-20 minutes or until tops are golden brown.",
+      "Remove from the oven, brush warm tops with optional honey butter, and enjoy warm.",
+      "Cover leftovers tightly and store at room temperature or in the refrigerator for up to 5 days."
+    ],
+    "notes": "Make Ahead & Freezing Instructions: Baked biscuits freeze well for up to 3 months. Thaw at room temperature or in the refrigerator, then warm up to your liking before serving. You can also freeze the biscuit dough. Prepare the dough in steps 2 through 4. Wrap up tightly in plastic wrap (plastic wrap is best for freshness) and freeze for up to 3 months. Thaw overnight in the refrigerator, then continue with step 5. Also, after step 4, you can wrap the dough in plastic wrap and refrigerate for up to 2 days before continuing with step 5.\r\nBaking Powder: To avoid a chemical aftertaste, make sure your baking powder is labeled aluminum free. I usually use Clabber Girl brand and though the ingredients state aluminum, I’ve never noticed an aluminum aftertaste. Alternatively, you can reduce the baking powder down to 1 Tablespoon and add 1/2 teaspoon baking soda.\r\nButter: Cut into 1/2 inch cubes. Keep butter as cold as possible until you need it. I recommend placing the cubed butter in the freezer for about 15 minutes before you begin.\r\nButtermilk: You can substitute whole milk for buttermilk if desired. However if you’d like the tangy flavor, which I highly recommend, you can make your own sour milk substitute. Add 2 teaspoons of fresh lemon juice or white vinegar to a liquid measuring cup. Add enough milk to make 1 cup. (You need 1 cup in the recipe, plus 2 Tbsp for brushing– you can use regular milk to brush on top.) Whisk together, then let sit for 5 minutes before using in the recipe. Whole milk is best for the DIY sour milk substitute, though lower fat or nondairy milks work in a pinch. (In my testing, the biscuits don’t taste as rich or rise quite as tall using lower fat or nondairy milks.)\r\nCast Iron Skillet: If your cast iron skillet isn’t well seasoned, I recommend greasing it with a little vegetable oil or melted butter. Brush a thin layer of either on the bottom and around the sides. No need to heat the cast iron skillet before using, though you certainly can. Place in the preheated oven for 15 minutes before arranging the shaped biscuits in it.\r\nSpecial Tools (affiliate links): Pastry Cutter or Food Processor | 3-Inch Biscuit Cutter or 2.75-Inch Biscuit Cutter | 10-inch Cast Iron Skillet | Pastry Brush",
+    "totalMinutes": 35,
+    "source": "https://sallysbakingaddiction.com/flaky-buttermilk-biscuits/"
+  },
+  {
+    "id": "cb-homemade-special-sauce",
+    "mealType": "Sauce",
+    "title": "Homemade Special Sauce",
+    "description": "Sugar-free burger sauce with pickles, ketchup, and coconut aminos.",
+    "serves": "Serves 4",
+    "whole30": true,
+    "ingredients": [
+      "⅓ cup mayo, homemade or Primal Kitchen",
+      "2 tbsp finely chopped dill pickles",
+      "2 tbsp no-sugar ketchup",
+      "½ tbsp dried minced onion",
+      "½ tbsp coconut aminos",
+      "1 tsp dill pickle juice",
+      "½ tsp garlic powder",
+      "½ tsp paprika",
+      "½ tsp salt",
+      "¼ tsp black pepper"
+    ],
+    "steps": [
+      "Combine all of the ingredients into a sauce or storage container. Mix really well to fully incorporate everything together. Add more salt or garlic to taste.",
+      "Store covered in the fridge for up to 7 days."
+    ],
+    "notes": "Sandra says \nMarch 19, 2021 at 6:47 pm\n\nMy daughter just asked me to make that special sauce and make extra so she can have during the week. We love it with our burgers.\n★★★★★\n\nReply",
+    "totalMinutes": 5,
+    "source": "https://www.wholekitchensink.com/homemade-special-sauce/"
+  },
+  {
+    "id": "cb-italian-sausage-and-vegetable-soup",
+    "mealType": "Dinner",
+    "title": "Italian Sausage and Vegetable Soup",
+    "description": "Italian sausage soup with zucchini, carrots, tomatoes, and spinach.",
+    "serves": "Serves 6",
+    "whole30": false,
+    "ingredients": [
+      "16 ounce package of sweet Italian sausage",
+      "1 tablespoon olive oil",
+      "2 large carrots cut into 1/4\" thick half moons about 1.5 cups",
+      "2 medium zucchini cut into 1/4\" thick half moons about 1.5 cups",
+      "4 celery stalks cut 1/4\" thick about 1.5 cups",
+      "1 medium yellow onion chopped medium about 1.5 cups",
+      "2 garlic cloves chopped fine",
+      "14½ ounce can diced tomatoes",
+      "32 ounces chicken stock",
+      "1 tablespoon thyme",
+      "¼ cup orzo pasta optional",
+      "2 cups fresh spinach",
+      "Salt and pepper",
+      "Freshly grated Parmesan for topping optional"
+    ],
+    "steps": [
+      "In a heavy bottom pot, heat 1 tbs olive oil over medium high heat. Add in the whole sausages and brown the outside, about 5 minutes, turning every minute. Put the sausages aside on a plate.",
+      "In the oil, add in the carrots, zucchini, celery and onions. Add 2 tsp salt and 2 tsp pepper. Cook over medium heat, scraping up any brown bits from the sausage on the bottom of the pot, and stirring occasionally. Cook until the onions turn translucent, about 10 minutes.",
+      "While the vegetables are cooking, slice the sausages a little more than 1/4\" thick. It is ok if they are still pink in the middle, they will continue cooking in the soup.",
+      "When the onions have turned translucent, and the vegetables have cooked through, add in the garlic and cook until fragrant, about 1 minute. Then add in the can of diced tomatoes, chicken stock, sliced sausages, and 1 tablespoon of thyme. Cook over low heat, uncovered, for 40 minutes.",
+      "After the soup has cooked for 40 minutes, add in 1/4 cup of orzo. Stir and continue cooking for 15 minutes, uncovered.",
+      "After the orzo has cooked for 15 minutes, add in 2 big handfuls of fresh spinach, stir to combine.",
+      "Taste to see if it needs more salt and pepper.",
+      "Take the soup off heat and allow to sit for 5 minutes. After the soup has rested for 5 minutes serve it topped with fresh Parmesan and warm bread."
+    ],
+    "notes": "",
+    "totalMinutes": 90,
+    "sourceName": "Natalie"
+  },
+  {
+    "id": "cb-lemonade",
+    "mealType": "Drink",
+    "title": "Lemonade",
+    "description": "Fresh-squeezed lemonade, sharp and refreshing.",
+    "serves": "Serves 2",
+    "whole30": false,
+    "ingredients": [
+      "5 unwaxed lemons",
+      "1 litre Water",
+      "1 large handful ice cubes",
+      "180 g caster sugar or brown sugar"
+    ],
+    "steps": [
+      "Put the lemons in a blender and blitz along with half of the sugar, half the ice cubes and 500ml water.",
+      "Strain the juice into a jug to get rid of any bits.",
+      "Put the lemon pulp (from the straining) back into the food processor. Add the rest of the sugar, ice cubes and 500ml water and blitz again.",
+      "Strain it into the jug with the first lot of juice and discard the pulp.",
+      "Serve with lots of ice."
+    ],
+    "notes": "",
+    "totalMinutes": 15
+  },
+  {
+    "id": "cb-meatloaf",
+    "mealType": "Dinner",
+    "title": "Meatloaf",
+    "description": "Whole30 meatloaf with a sugar-free ketchup glaze.",
+    "serves": "Serves 8",
+    "whole30": true,
+    "ingredients": [
+      "2 lbs 85% lean grass fed ground beef",
+      "2 eggs",
+      "⅓ cup almond flour",
+      "3 tbsp Whole30 ketchup",
+      "1 small onion or half medium one minced",
+      "3 garlic cloves minced",
+      "2 Tbsp ghee for cooking onion and garlic",
+      "1 tsp salt",
+      "2 tsp mustard check label for Whole30 compliance",
+      "1 tsp Italian seasoning",
+      "¼ tsp black pepper",
+      "⅓ cups Whole30 ketchup for top of the loaf",
+      "Chopped parsley for garnish"
+    ],
+    "steps": [
+      "Preheat your oven to 375 degrees F.",
+      "In a medium skillet, sauté the onions in the 2 Tbsp ghee (or other cooking fat) until soft, add the garlic, sprinkle with a tiny bit of sea salt and continue to cook, stirring, for about one minute, then remove from heat.",
+      "In a large bowl, combine the beef, eggs, almond flour, 3 Tbsp ketchup, cooked onion and garlic with ghee, salt, mustard, Italian seasoning and black pepper. Mix with your hands until well incorporated but try not to over-mix, since this will toughen the meat.",
+      "Transfer the meat mixture to a 9 x 5 loaf pan (or 8.5 x 4.5) and bake in the preheated oven for 20 minutes. After 20 minutes, remove and spread 1/4-1/3 cup of the ketchup over the top of the loaf, return to oven and continue to bake for 40-45 more minutes until center is cooked (an internal temp of 160 degrees F)",
+      "Allow the loaf to rest for 10 minutes or so, then slice and serve, garnished with chopped parsley if desired. Leftovers can be stored in the refrigerator in a sealed container for up to 4 days. Enjoy!"
+    ],
+    "notes": "This post contains Amazon affiliate links. This means that if you click on a link and make a purchase, I will receive a small commission at no cost to you. Thank you for supporting Paleo Running Momma!",
+    "totalMinutes": 80,
+    "source": "https://www.paleorunningmomma.com/whole30-paleo-meatloaf-whole30-ketchup/"
+  },
+  {
+    "id": "cb-old-fashioned-gingerbread",
+    "mealType": "Dessert",
+    "title": "Old-Fashioned Gingerbread",
+    "description": "Moist, spiced molasses gingerbread cake with ginger whipped cream.",
+    "serves": "Serves 9",
+    "whole30": false,
+    "ingredients": [
+      "⅔ cup packed dark brown sugar",
+      "⅔ cup molasses or sorghum syrup",
+      "⅔ cup boiling water",
+      "¼ cup cold unsalted butter, cubed",
+      "1 teaspoon baking soda",
+      "½ teaspoon kosher salt",
+      "1 large egg",
+      "1½ cups all-purpose flour, plus more for pan",
+      "2 teaspoons ground ginger",
+      "1 teaspoon ground cinnamon",
+      "¼ teaspoon ground nutmeg",
+      "¼ teaspoon ground allspice",
+      "¼ teaspoon ground cloves",
+      "¼ teaspoon black pepper",
+      "Powdered sugar, for dusting",
+      "Brown sugar-and-ginger whipped cream, for serving"
+    ],
+    "steps": [
+      "Prepare oven:",
+      "Preheat oven to 350°F.",
+      "Make molasses mixture:",
+      "Whisk together brown sugar, molasses, boiling water, and cubed butter in a medium bowl until butter melts. Whisk in baking soda and salt. Let stand until lukewarm, about 25 minutes. Whisk in egg.",
+      "Combine dry ingredients and brown sugar mixture:",
+      "Whisk together flour, ginger, cinnamon, nutmeg, allspice, cloves, and black pepper in a small bowl. Add to molasses mixture, and whisk until smooth.",
+      "Add batter to pan:",
+      "Pour into a generously greased (with butter or cooking spray) and floured 9-inch square pan.",
+      "Bake and cool:",
+      "Bake in preheated oven until a toothpick inserted in center comes out clean, 20 to 25 minutes. Cool in pan 10 minutes. Transfer gingerbread to a wire rack, and cool completely, about 1 hour. (For the best texture, wrap tightly in plastic wrap or place in an airtight container, and let stand at room temperature overnight before serving.) Store in an airtight container up to 3 days.",
+      "Top with powdered sugar and whipped cream:",
+      "Just before serving, sprinkle with powdered sugar, and cut into 9 squares. Serve with Brown Sugar-and-Ginger Whipped Cream."
+    ],
+    "notes": "",
+    "source": "https://www.southernliving.com/recipes/old-fashioned-gingerbread"
+  },
+  {
+    "id": "cb-panang-curry",
+    "mealType": "Dinner",
+    "title": "Panang Curry",
+    "description": "Chicken and peppers in a creamy Panang curry coconut sauce over rice.",
+    "serves": "Serves 5",
+    "whole30": false,
+    "ingredients": [
+      "1 tablespoon oil",
+      "2 tablespoons Panang curry paste, *",
+      "1 tablespoon peanut butter",
+      "2 pounds chicken breasts, cut into pieces against the grain",
+      "1 small onion, sliced",
+      "1 green bell pepper, thinly sliced",
+      "1 red bell pepper, thinly sliced",
+      "2 teaspoons freshly grated ginger",
+      "4 garlic cloves, minced",
+      "2 14 oz cans coconut milk, Chaokoh brand is my favorite",
+      "2 teaspoons cornstarch",
+      "¼ cup light brown sugar, packed",
+      "1 tablespoons fish sauce",
+      "1 tablespoon lime juice",
+      "1 cup loosely packed basil leaves, roughly chopped",
+      "Hot cooked rice, for serving"
+    ],
+    "steps": [
+      "Heat oil over medium-high heat in large non-stick skillet. Saute onions for 2 minutes, then add bell peppers, garlic and ginger and saute for 2 minutes more.",
+      "Add curry paste and peanut butter and saute for 1 minute. Add 1 ½ cans of coconut milk. Whisk cornstarch into remaining 1/2 can coconut milk then add to the pan. Stir well.",
+      "Add chicken, stirring to coat. Simmer for 10-15 minutes or just until chicken is no longer pink and sauce begins to thicken.",
+      "Stir in sugar, fish sauce, lime juice, and basil. Simmer for 5 minutes. Season with salt and pepper, to taste.",
+      "Serve over hot cooked rice."
+    ],
+    "notes": "Panang Curry Paste: Although you can make it from scratch, I never have those ingredients so prefer to buy it from Amazon or a local Asian market. I like the Mae Ploy Brand. \nSpice level: The spiciness of this dish will largely depend on the type and amount of curry paste you use. I have found Mae Ploy to be a little spicier than other brands (2 tablespoons is medium spicy). \nVeggies: This is a great recipe to “clean out your veggie drawer”. Try adding mushrooms, zucchini, bean sprouts, spinach, bamboo shoots or carrots.\nChicken: You can substitute the chicken for shrimp or tofu.\nRice: White, brown, or jasmine rice are best, or serve curry over zoodles or spaghetti squash. \nVegetarian and vegan panang: Use a vegetarian curry paste (one that doesn't contain fish sauce or shrimp paste) like this one. Also omit the chicken and fish sauce from the recipe and add additional vegetables of tofu!\nMake ahead and Storing: This recipe will keep for 5-7 days in the refrigerator (and that makes it a fabulous MEAL PREP dish)! For even quicker meal prep, you can cut the chicken and slice the red bell peppers in advance.\nFreezing Instructions: Panang curry can be frozen for 2-3 months. Allow it to thaw overnight in the refrigerator and reheat on the stove or in the microwave. Cook rice fresh for serving.",
+    "totalMinutes": 40,
+    "source": "https://tastesbetterfromscratch.com/panang-curry/"
+  },
+  {
+    "id": "cb-ranch-dressing",
+    "mealType": "Sauce",
+    "title": "Ranch Dressing",
+    "description": "Creamy homemade ranch with dill, chives, and buttermilk.",
+    "serves": "Makes about 1½ cups",
+    "whole30": false,
+    "ingredients": [
+      "½ cup mayonnaise",
+      "½ cup sour cream",
+      "½ cup buttermilk or regular milk",
+      "¾–1 tsp dried dill weed",
+      "½ teaspoon dried parsley",
+      "½ teaspoon dried chives",
+      "¼ teaspoon onion powder",
+      "½ teaspoon garlic powder",
+      "¼ teaspoon fine sea salt",
+      "Pinch of finely cracked pepper",
+      "freshly squeezed lemon juice to taste approximately 1-3 teaspoons, adjust to taste"
+    ],
+    "steps": [
+      "Whisk together the mayo, sour cream and milk until smooth. Add the spices and whisk until combined. Add the lemon and whisk again. Pour into a jar and chill in the refrigerator until ready to serve. This dressing will keep nicely in the refrigerator for up to a week. Enjoy!"
+    ],
+    "notes": "I frequently swap plain white vinegar for the fresh lemon juice in this recipe. Both acids work beautifully to provide the perfect amount of tang in the dressing.",
+    "totalMinutes": 5,
+    "source": "https://barefeetinthekitchen.com/homemade-ranch-salad-dressing/"
+  },
+  {
+    "id": "cb-roasted-chicken-with-cabbage",
+    "mealType": "Dinner",
+    "title": "Roasted Chicken with Cabbage",
+    "description": "Spatchcocked chicken roasted over taco-seasoned cabbage.",
+    "serves": "Serves 6",
+    "whole30": true,
+    "ingredients": [
+      "1 head of green cabbage, shredded",
+      "2 tsp sea salt",
+      "1 tbsp olive oil",
+      "4–5 lb whole chicken, spatchcocked",
+      "2–3 tbsp taco seasoning"
+    ],
+    "steps": [
+      "Preheat oven to 400° F.Add shredded cabbage to a large cast iron skillet, braiser or roasting pan",
+      "Drizzle with olive oil and sprinkle with salt",
+      "Top cabbage mixture with spatchcocked chicken",
+      "Generously coat chicken with taco seasoning rub and place in oven.Cook for 50-60 minutes or until internal temperature reaches 165°F",
+      "Remove meat from bird or quarter bird and serve on the bone along side braised cabbage. * For a heartier meal, cube potatoes and combine with cabbage while cooking."
+    ],
+    "notes": "",
+    "totalMinutes": 75,
+    "source": "https://themodernproper.com/skillet-roasted-chicken-with-cabbage"
+  },
+  {
+    "id": "cb-roasted-potatoes-with-gremolata",
+    "mealType": "Side",
+    "title": "Roasted Potatoes with Gremolata",
+    "description": "Crispy roasted potatoes topped with a bright parsley-mint gremolata.",
+    "serves": "Serves 6",
+    "whole30": true,
+    "ingredients": [
+      "2½ lb fingerling potatoes, halved (or Yukon Gold, diced large)",
+      "¼ cup olive oil, duck fat, pork fat or ghee",
+      "2 tsp sea salt",
+      "¾ cup chopped parsley",
+      "¼ cup fresh mint, minced",
+      "4 garlic cloves, minced",
+      "2 tbsp olive oil",
+      "½ tsp salt",
+      "1 tbsp lemon zest",
+      "Juice of ½ lemon",
+      "¼ tsp red pepper flakes"
+    ],
+    "steps": [
+      "In a large bowl of water soak potatoes for 1-2 hours",
+      "Drain potatoes and add to a large pot of boiling water",
+      "Boil for 5 minutes checking periodically",
+      "Potatoes should not be mushy, just barely tender once pierced with a fork",
+      "Drain potatoes and toss in a bowl with oil/fat and salt",
+      "Spread evenly open side down on an unlined baking sheet.Preheat oven to 400°F",
+      "Set potatoes on center rack and roast for 40 minutes or until bottoms are brown and crispy.In a small bowl combine all ingredients for gremolata",
+      "Toss and set aside until ready to serve",
+      "Gremolata can be made up to a day ahead.Once potatoes are done",
+      "Serve on a large plate topped with gremolata",
+      "Enjoy!"
+    ],
+    "notes": "",
+    "totalMinutes": 55,
+    "source": "https://themodernproper.com/crispy-roasted-potatoes-with-gremolata"
+  },
+  {
+    "id": "cb-roasted-vegetables",
+    "mealType": "Side",
+    "title": "Roasted Vegetables",
+    "description": "Big-batch roasted carrots, cauliflower, and sweet potatoes for meal prep.",
+    "serves": "Serves 8",
+    "whole30": true,
+    "ingredients": [
+      "1 bunch carrots, cut into thick rounds",
+      "1 head of cauliflower or broccoli, separated into florets",
+      "3 Tbsp extra-virgin olive oil",
+      "Kosher salt",
+      "4–6 sweet potatoes, scrubbed"
+    ],
+    "steps": [
+      "Place racks in upper and lower thirds of oven; preheat to 425°. Toss carrots, cauliflower, and oil on a large rimmed baking sheet. Season with salt and toss again. Place sweet potatoes on a small foil-lined rimmed baking sheet. Roast veggies, tossing once, until browned and tender, 25–30 minutes for carrots and cauliflower and 35–40 minutes for potatoes."
+    ],
+    "notes": "",
+    "source": "https://www.bonappetit.com/recipe/meal-prep-roasted-vegetables"
+  },
+  {
+    "id": "cb-sausage-and-zucchini-skillet",
+    "mealType": "Dinner",
+    "title": "Sausage and Zucchini Skillet",
+    "description": "One-pan sausage, zucchini, peppers, and mushrooms in crushed tomatoes.",
+    "serves": "",
+    "whole30": true,
+    "ingredients": [
+      "1 lb Whole30-compliant sausage, Italian or chicken sausage works well",
+      "2 medium zucchini, sliced into half-moons",
+      "1 cup mushrooms, sliced",
+      "1 bell pepper, diced",
+      "1 small onion, chopped",
+      "2 cloves garlic, minced",
+      "1 can crushed tomatoes, 14 oz",
+      "1 tsp Italian seasoning",
+      "2 tbsp olive oil",
+      "Salt and pepper"
+    ],
+    "steps": [
+      "Heat olive oil in a large skillet over medium heat.",
+      "Add sausage, breaking it up with a spoon, and cook until browned.",
+      "Stir in onion, garlic, bell pepper, and mushrooms. Sauté 4–5 minutes.",
+      "Add zucchini and cook until slightly softened (about 3 minutes).",
+      "Stir in crushed tomatoes and Italian seasoning. Simmer for 5 minutes.",
+      "Adjust salt and pepper, then serve hot."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "cb-skillet-lasagna",
+    "mealType": "Dinner",
+    "title": "Skillet Lasagna",
+    "description": "All the flavor of lasagna made in one skillet in about 30 minutes.",
+    "serves": "Serves 4",
+    "whole30": false,
+    "ingredients": [
+      "1 Tbsp olive oil",
+      "½ lb Italian Sausage",
+      "2 cloves garlic",
+      "24 oz pasta sauce*",
+      "1 cup water",
+      "½ tsp Italian seasoning",
+      "9 lasagna noodles**",
+      "1 cup ricotta cheese",
+      "¼ cup Grated Parmesan",
+      "¼ tsp salt",
+      "¼ tsp freshly cracked black pepper",
+      "1 cup shredded mozzarella"
+    ],
+    "steps": [
+      "Add the Italian sausage and olive oil to a large deep skillet. Cook over medium heat until the sausage is cooked through.",
+      "Mince the garlic, add it to the skillet with the sausage, and continue to sauté over medium for one more minute.",
+      "Add the pasta sauce, Italian seasoning, and water to the skillet then stir to combine.",
+      "Break the lasagna noodles into one to two-inch pieces, then stir them into the sauce in the skillet.",
+      "Place a lid on the skillet, turn the heat up to medium-high, and allow the sauce to come up to a boil.",
+      "Once boiling, give the skillet a brief stir, replace the lid, then turn the heat down to medium-low. Let the noodles simmer in the sauce, stirring occasionally, until tender (about 15 minutes). If the sauce becomes too dry before the noodles are tender, add more water and continue to simmer.",
+      "While the noodles are simmering, stir together the ricotta, Parmesan, salt, and pepper in a separate bowl.",
+      "Once the noodles have cooked, add the ricotta mixture on top of the noodles in small dollops. Sprinkle the shredded mozzarella over top.",
+      "Place the skillet under your oven's broiler for a few minutes or just until the cheese is melted and slightly browned (make sure to use an oven-safe skillet, no lid). Or, place the lid on the skillet and continue to cook over medium-low heat until the cheese is melted. Serve hot and enjoy!"
+    ],
+    "notes": "*I used a store-bought sauce here just to make the recipe super quick and easy, but you could always make your own from scratch using our weeknight pasta sauce recipe (sub Italian sausage for the beef).\n**We break the noodles into smaller pieces so they cook quickly and can be easily stirred into the sauce. You can use other pasta shapes if you prefer, but the cooking time may be slightly different.",
+    "totalMinutes": 35,
+    "source": "https://www.budgetbytes.com/skillet-lasagna"
+  },
+  {
+    "id": "cb-slow-cooker-beef-barbacoa",
+    "mealType": "Dinner",
+    "title": "Slow Cooker Beef Barbacoa",
+    "description": "Chipotle-lime chuck roast slow cooked until it shreds.",
+    "serves": "",
+    "whole30": true,
+    "ingredients": [
+      "3 lbs beef chuck roast, trimmed, cut into large chunks",
+      "4 cloves garlic, minced",
+      "1 small onion, chopped",
+      "2 chipotle peppers in adobo, or 1 if you want it mild",
+      "1 tbsp cumin",
+      "1 tbsp oregano",
+      "1 tsp smoked paprika",
+      "½ tsp ground cloves",
+      "2 limes, Juice",
+      "½ cup beef broth",
+      "2 tbsp apple cider vinegar",
+      "Salt and pepper"
+    ],
+    "steps": [
+      "Blend garlic, onion, chipotle peppers, lime juice, vinegar, broth, and spices into a sauce (use a blender or food processor).",
+      "Place beef in slow cooker, pour sauce over, and toss to coat.",
+      "Cook on low for 8 hours or high for 4–5 hours until beef is tender.",
+      "Shred with two forks, mix with sauce, and serve with cauliflower rice, roasted peppers, or lettuce wraps."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "cb-sweet-potato-chili",
+    "mealType": "Dinner",
+    "title": "Sweet Potato Chili",
+    "description": "Smoky slow cooker beef chili with sweet potato, no beans.",
+    "serves": "",
+    "whole30": true,
+    "ingredients": [
+      "1½ pounds lean ground beef",
+      "1 medium red onion, chopped",
+      "1 poblano pepper, seeded and diced",
+      "2 large sweet potatoes, peeled and cut into ½-inch cubes (about 4 cups)",
+      "1 can Whole30 compatible tomato puree, 10.75 ounces",
+      "1 can Whole30 compatible crushed tomatoes, 15 ounces",
+      "2 cups Whole30 compatible tomato juice",
+      "2 tablespoons cider vinegar",
+      "1 tablespoon chili powder",
+      "1½ teaspoons smoked paprika",
+      "1 teaspoon cumin",
+      "1 teaspoon garlic powder",
+      "½ teaspoon allspice",
+      "¼ teaspoon cayenne pepper",
+      "1 teaspoon smoked salt or regular salt",
+      "Finely chopped red onion, for topping (optional)"
+    ],
+    "steps": [
+      "In a large skillet, COOK the beef over medium-high heat, stirring with a wooden spoon, until browned, about 10 minutes.",
+      "DRAIN off the fat.",
+      "TRANSFER the beef to a 4- to 5-quart slow cooker. Add the onion, poblano pepper, sweet potatoes, tomato puree, crushed tomatoes, tomato juice, vinegar, chili powder, smoked paprika, cumin, garlic powder, allspice, cayenne, and salt to the cooker. Stir to combine.",
+      "COVER and cook on low for 8 hours or on high for 4 hours.",
+      "If desired, TOP servings with chopped onions."
+    ],
+    "notes": "",
+    "totalMinutes": 510,
+    "source": "https://whole30.com/whole30-smoky-sweet-potato-chili/"
+  },
+  {
+    "id": "cb-thai-basil-beef",
+    "mealType": "Dinner",
+    "title": "Thai Basil Beef",
+    "description": "Flank steak stir-fry with peppers and basil over cauliflower rice.",
+    "serves": "Serves 4",
+    "whole30": true,
+    "ingredients": [
+      "1½ pounds flank steak",
+      "½ teaspoon kosher salt",
+      "½ teaspoon freshly ground black pepper",
+      "2 teaspoons arrowroot starch",
+      "2 tablespoons plus 1 teaspoon avocado or extra virgin olive oil",
+      "½ medium white onion, thinly sliced,",
+      "1 medium red bell pepper, seeded and thinly sliced",
+      "4 garlic cloves, minced",
+      "1 to 2 Thai chiles, thinly sliced, or ¼ teaspoon crushed red pepper flakes",
+      "¼ cup coconut aminos",
+      "1 tablespoon fish sauce",
+      "1 cup packed fresh Thai or regular basil leaves",
+      "Cauliflower rice, for serving",
+      "¼ cup fresh cilantro leaves"
+    ],
+    "steps": [
+      "Place the steak on a cutting board and cover with a sheet of parchment paper. Using a meat mallet or the bottom of a skillet, tenderize the meat by pounding the steak until it is about ½ inch thick. Using a very sharp knife, carefully slice the meat against the grain as thinly as possible. Cut longer strips of the meat in half lengthwise to make them bite-size.",
+      "Place the steak in a large bowl and sprinkle with the salt, pepper, arrowroot, and 1 teaspoon of the avocado oil. Toss to evenly coat.",
+      "In a large nonstick skillet, heat the remaining 2 tablespoons avocado oil over high heat. Working in batches to avoid overcrowding the pan, add the steak and arrange the slices in a single layer.",
+      "Sear the meat on both sides until golden brown, 2 to 3 minutes per side. Transfer the cooked steak to a plate and set aside. Repeat until all the meat is cooked and set aside.",
+      "Reduce the heat to medium and add the onion, bell pepper, garlic, and Thai chiles. Cook, stirring, until the onions are very tender, 5 to 7 minutes.",
+      "Return the beef to the skillet and add the coconut aminos and fish sauce and stir to combine. Simmer, stirring, until the sauce reduces and thickens, 2 to 3 minutes.",
+      "Remove the pan from the heat and stir in the basil leaves until they have just wilted, about 1 minute.",
+      "Serve spooned over cauliflower rice, if desired, topped with cilantro."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "cb-thai-chicken-soup",
+    "mealType": "Dinner",
+    "title": "Thai Chicken Soup",
+    "description": "Slow cooker Thai red curry chicken soup with coconut milk and rice noodles.",
+    "serves": "Serves 4",
+    "whole30": false,
+    "ingredients": [
+      "2 medium carrots, chopped",
+      "1 red bell pepper, chopped",
+      "½ medium yellow onion, chopped",
+      "2 inch piece of ginger, minced",
+      "4 cloves garlic, minced",
+      "4 tablespoons red curry paste",
+      "2 tablespoons fish sauce",
+      "2 tablespoons soy sauce, sub coco aminos for paleo",
+      "1 tablespoon palm sugar",
+      "3 cups chicken stock",
+      "4 boneless, skinless chicken thighs",
+      "2 15 ounce cans coconut milk",
+      "1 lime",
+      "8 oz rice vermicelli, cooked (omit for paleo or sub zucchini noodles)",
+      "Optional toppings: lime wedges, sauteed mushrooms, cilantro, cherry tomatoes, black pepper"
+    ],
+    "steps": [
+      "Cook:",
+      "Add all the ingredients EXCEPT the coconut milk, lime, and rice vermicelli to your crock pot and stir together. Cover and cook on low for 8-10 hours.",
+      "Shred the chicken:",
+      "Remove the chicken thighs and shred using two forks. Return the chicken to the crock pot. Add the coconut milk and stir. Let the coconut milk warm for 10-15 minutes before serving.",
+      "Assemble:",
+      "Place the cooked rice vermicelli into soup bowls and top with the Thai chicken soup. Squeeze a little lime over the top and serve with any or all of the optional toppings."
+    ],
+    "notes": "",
+    "totalMinutes": 610,
+    "source": "https://www.theendlessmeal.com/crock-pot-thai-chicken-soup/"
+  },
+  {
+    "id": "cb-thanksgiving-salad",
+    "mealType": "Side",
+    "title": "Thanksgiving Salad",
+    "description": "Greens, apples, pomegranate, blue cheese, and candied pecans with a honey-cider dressing.",
+    "serves": "Serves 6",
+    "whole30": false,
+    "ingredients": [
+      "For the salad:",
+      "7 cups mixed spring greens",
+      "1½ cups sliced apples I prefer Pink Lady or Honeycrisp",
+      "½ cup pomegranate seeds",
+      "½ cup high quality blue cheese crumbled",
+      "½ cup candied pecans coarsely chopped",
+      "For the dressing:",
+      "⅓ cup olive oil",
+      "1 tablespoon honey",
+      "2 tablespoons apple cider vinegar",
+      "2 teaspoons Dijon mustard",
+      "1 tablespoon shallot minced",
+      "salt and pepper to taste"
+    ],
+    "steps": [
+      "Place the mixed greens, apples, pomegranate seeds, blue cheese and candied pecans in a large bowl.",
+      "Place all the dressing ingredients in a small bowl, whisk until combined and dressing has emulsified.",
+      "Drizzle the dressing over the salad mixture to taste, then gently toss to coat. You may have dressing left over. Serve immediately."
+    ],
+    "notes": "",
+    "totalMinutes": 16,
+    "source": "https://www.dinneratthezoo.com/thanksgiving-salad/"
+  },
+  {
+    "id": "cb-thousand-island-dressing",
+    "mealType": "Sauce",
+    "title": "Thousand Island Dressing",
+    "description": "Tangy thousand island dressing with pickles and tomato paste.",
+    "serves": "",
+    "whole30": true,
+    "ingredients": [
+      "1 cup mayo",
+      "3 tablespoons finely diced dill pickles",
+      "2 tablespoons coconut aminos",
+      "2 tablespoons tomato paste",
+      "1 tablespoon dried minced onion, or 2 tablespoons finely diced white onion",
+      "1 teaspoon dried parsley",
+      "½ teaspoon garlic powder",
+      "Salt and black pepper to taste",
+      "Optional: 1 teaspoon apple cider vinegar, 1-2 dashes of hot sauce"
+    ],
+    "steps": [
+      "Combine all of the ingredients into a bowl and whisk well to fully incorporate everything together",
+      "Taste and add salt and pepper as needed (start with 1/2 teaspoon salt, 1/4 teaspoon black pepper), add any optional ingredients if desired",
+      "Store in an air-tight container in the refrigerator for up to 7 days"
+    ],
+    "notes": "",
+    "totalMinutes": 10,
+    "source": "https://www.wholekitchensink.com/whole30-homemade-thousand-island-dressing/"
+  },
+  {
+    "id": "cb-vegetable-soup",
+    "mealType": "Dinner",
+    "title": "Vegetable Soup",
+    "description": "Simple winter vegetable soup with green beans, carrots, potato, and zucchini.",
+    "serves": "",
+    "whole30": true,
+    "ingredients": [
+      "64 oz vegetable broth (check the label)",
+      "2 cups green beans, cut into 1-inch pieces",
+      "1 zucchini, sliced and quartered",
+      "7 carrots, peeled and sliced",
+      "1 large russet potato, cut into small cubes",
+      "1 small sweet yellow onion, minced",
+      "3 stalks of celery, sliced",
+      "2 Tablespoons ghee",
+      "1–2 tbsp salt",
+      "2 Teaspoons ground black pepper",
+      "3 smashed garlic cloves"
+    ],
+    "steps": [
+      "Add vegetable broth to large soup pan.",
+      "Bring to boil and reduce to simmer and add garlic cloves, onion, 1 Tablespoon of salt and pepper.",
+      "Let simmer 5 minutes.",
+      "Add green beans, carrots, potatoes and celery.",
+      "Stir and let simmer 5 more minutes.",
+      "Add ghee and zucchini and let simmer 2-3 minutes.",
+      "Taste and add additional Tablespoon of salt or pepper, as needed (or more, as needed).",
+      "Taste vegetables to check for firmness and cook longer if you want them softer.",
+      "Remove from heat and let sit.",
+      "Serve immediately.",
+      "(note: to make vegan, omit the ghee)"
+    ],
+    "notes": "",
+    "totalMinutes": 35,
+    "source": "https://thewoodenskillet.com/savory-winter-vegetable-soup-whole30/"
+  },
+  {
+    "id": "cb-white-chicken-chili",
+    "mealType": "Dinner",
+    "title": "White Chicken Chili",
+    "description": "Bean-free slow cooker white chicken chili with coconut milk, cumin, and lime.",
+    "serves": "Serves 5",
+    "whole30": false,
+    "ingredients": [
+      "1½ lb boneless, skinless chicken breasts or thighs",
+      "1 tbsp fat of choice (stovetop and Instant Pot versions only)",
+      "1 medium onion, diced",
+      "1 medium bell pepper, any color, diced",
+      "1 small jalapeno, seeds and membranes removed and finely diced",
+      "6 cloves garlic, minced",
+      "2½ tsp ground cumin",
+      "1 tsp dried oregano",
+      "1 Tbsp chili powder",
+      "1 tsp salt, plus more to taste",
+      "½ tsp black pepper",
+      "1½–2 cups chicken broth or bone broth",
+      "1 can full-fat coconut milk*, 14 ounce",
+      "Juice of ½ lime",
+      "½ cup fresh cilantro, chopped",
+      "Fresh cilantro and lime wedges for garnish, optional",
+      "Optional: 1 (14 oz) can white beans, drained and rinsed (omit for Whole30)"
+    ],
+    "steps": [
+      "Add the onion, peppers, garlic, and spices (cumin, oregano, chili powder, salt, and black pepper), and beans, if using, to the bottom of a slow cooker. Arrange the chicken on top of the vegetables in a single layer.",
+      "Add the broth and place the lid on the slow cooker.",
+      "Set heat to LOW and cook 5-6 hours or until the chicken is done and the vegetables are tender.",
+      "Remove the chicken from the slow cooker and shred it with two forks. Return the shredded chicken to the slow cooker.",
+      "Turn the heat to HIGH. Add the coconut milk, stir and replace the lid. Continue heating for an additional 10-15 minutes or until heated through.",
+      "Stir in the lime juice and cilantro. Taste and adjust seasonings as desired. Serve in bowls garnished with chopped cilantro and lime wedges, if desired.",
+      "Place a large saucepan with a lid (or Dutch oven) over medium heat. Add 1 Tbsp. fat of choice and heat until it just starts to shimmer. To the hot oil, add the onions and peppers. Saute 5-6 minutes, stirring occasionally, until onion and peppers start to soften.",
+      "Add garlic, cumin, oregano, chili powder, salt, pepper, and beans, if using. Continue to cook an additional 30-60 seconds or until fragrant.",
+      "Lay the chicken in the pan over the onion and pepper mixture. Add 1 cup of broth and bring it just to a boil. Reduce the heat, cover, and simmer for 12-15 minutes or until chicken is cooked through. Shred the chicken in the pan using two forks or transfer it to a cutting board to shred before returning it to the pan.",
+      "Add the remaining 1 cup of broth and coconut milk and return to a simmer. Cover the pan and allow the chili to simmer for an additional 10 minutes.",
+      "Remove from heat and stir in the lime juice and cilantro. Taste and adjust seasonings as desired. Serve in bowls garnished with chopped parsley and lime wedges, if desired.",
+      "Select the ‘Saute’ function on the Instant Pot.",
+      "Add your fat of choice. When the oil just starts to shimmer, add onion, bell pepper, and jalapeno.",
+      "Saute 5-6 minutes, stirring occasionally, until onion and peppers start to soften.",
+      "Add the garlic, cumin, oregano, chili powder, salt, pepper, and beans, if using, and cook an additional 30 seconds or until fragrant.",
+      "Press ‘Cancel’. Add the chicken breasts and 1 1/2 cups of broth.",
+      "Lock the lid into place. Turn the vent valve to the ‘Sealing’ position.",
+      "Select the ‘Manual’ or ‘High Pressure’ setting and set the cooking time to 12 minutes.",
+      "When cooking time is up, allow pressure to naturally release 10 minutes then release remaining pressure using the quick-release method (i.e. flip the vent valve to ‘Venting’ position)",
+      "Remove the chicken from the Instant Pot and shred it with two forks. Return the shredded chicken to the Instant Pot",
+      "Add the coconut milk, additional 1/2 cup of broth if needed, lime juice, and fresh cilantro. Stir to combine. Turn onto the sauté setting to heat through. Once hot, taste and season with additional salt and pepper as desired."
+    ],
+    "notes": "*Light coconut milk may also be used which reduces the amount of fat to 10 grams per serving.",
+    "totalMinutes": 430,
+    "source": "https://therealfooddietitians.com/slow-cooker-white-chicken-chili/"
   }
 ]
