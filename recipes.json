@@ -484,13 +484,13 @@
   {
     "id": "r11",
     "mealType": "Dinner",
-    "title": "Whole30 Garlic Herb Chicken with Roasted Root Vegetables",
-    "description": "Whole30 garlic herb chicken thighs with roasted carrots, parsnips, and onion.",
+    "title": "Whole30 Garlic Herb Chicken with Roasted Carrots and Brussels Sprouts",
+    "description": "Whole30 garlic herb chicken thighs with roasted carrots, Brussels sprouts, and onion.",
     "serves": "Serves 4",
     "ingredients": [
       "8 bone-in, skin-on chicken thighs",
       "3 carrots, cut into chunks",
-      "3 parsnips, cut into chunks",
+      "1 lb Brussels sprouts, trimmed and halved",
       "1 red onion, cut into wedges",
       "4 tbsp avocado oil, divided",
       "5 garlic cloves, minced",
@@ -501,14 +501,14 @@
       "1 lemon, half juiced, half sliced"
     ],
     "steps": [
-      "Preheat oven to 425°F. Toss carrots, parsnips, and onion with 2 tbsp avocado oil, half the garlic, and a pinch of salt and pepper. Spread on a large baking sheet.",
+      "Preheat oven to 425°F. Toss carrots and onion with 1 tbsp avocado oil, a quarter of the garlic, and a pinch of salt and pepper. Spread on a large baking sheet. In a separate bowl, toss Brussels sprouts with 1 tbsp avocado oil, another quarter of the garlic, salt, and pepper; set aside.",
       "Pat chicken dry. Mix remaining garlic, rosemary, thyme, salt, pepper, and remaining oil into a paste and rub over the chicken.",
       "Sear chicken skin-side down in an oven-safe skillet over medium-high heat until golden, 5 to 6 minutes.",
-      "Nestle the chicken among the vegetables, squeeze lemon juice over everything, and tuck in lemon slices.",
-      "Roast 30 to 35 minutes, until chicken reaches 165°F and vegetables are tender.",
+      "Nestle the chicken among the carrots and onion, squeeze lemon juice over everything, and tuck in lemon slices. Roast 15 minutes.",
+      "Add the Brussels sprouts cut-side down around the chicken and roast another 15 to 20 minutes, until chicken reaches 165°F and vegetables are tender and browned.",
       "Rest 5 minutes before serving."
     ],
-    "notes": "Searing first is what gets the skin crispy. Swap in sweet potatoes or turnips if needed.",
+    "notes": "Searing first is what gets the skin crispy. Brussels sprouts go in halfway so they char without burning. Sweet potatoes also work in place of the sprouts (add them at the start).",
     "whole30": true
   },
   {
