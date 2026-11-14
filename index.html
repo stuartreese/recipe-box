@@ -660,8 +660,9 @@ function tagsHtml(r) {
 function renderTabs() {
   const tabs = document.getElementById("tabs");
   const pool = activeRecipes();
-  const types = MEAL_TYPES.filter(t => pool.some(r => r.mealType === t));
-  const tags = allTags().filter(t => pool.some(r => hasTag(r, t)));
+  const az = (a, b) => a.localeCompare(b);
+  const types = MEAL_TYPES.filter(t => pool.some(r => r.mealType === t)).sort(az);
+  const tags = allTags().filter(t => pool.some(r => hasTag(r, t))).sort(az);
   const none = selTags.size === 0 && selTypes.size === 0;
   const chip = (kind, value, label, count, on) =>
     `<button type="button" class="tab${kind === "tag" ? " tab-tag" : ""}${on && !showingRemoved ? " active" : ""}" data-kind="${kind}" data-value="${escapeHtml(value)}" aria-pressed="${on && !showingRemoved}">${
