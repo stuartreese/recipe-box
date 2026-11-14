@@ -47,6 +47,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
 body {
   background: var(--paper);
@@ -108,7 +109,122 @@ button:focus-visible, .card:focus-visible, .tab:focus-visible { outline: 2px sol
 .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px var(--shadow); }
 .card h2 { font-family: var(--font-display); font-size: 21px; font-weight: 600; margin: 0; line-height: 1.15; text-wrap: balance; }
 .card p.desc { font-size: 13.5px; color: var(--ink-soft); margin: 0; line-height: 1.45; flex-grow: 1; }
-.card .foot { font-size: 11.5px; color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 2px; }
+.card .foot {
+  font-size: 11.5px; color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 2px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px;
+}
+.card .foot .meta { min-width: 0; }
+
+/* Search + sort row */
+.search-row { display: flex; gap: 8px; align-items: stretch; }
+.search-row .search-wrap { flex: 1 1 auto; min-width: 0; }
+.sort-wrap {
+  position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 6px;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 0 30px 0 12px;
+  color: var(--ink-soft); cursor: pointer;
+}
+.sort-wrap svg { width: 15px; height: 15px; flex-shrink: 0; }
+.sort-wrap::after {
+  content: ""; position: absolute; right: 13px; top: 50%; width: 6px; height: 6px; margin-top: -5px;
+  border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); pointer-events: none;
+}
+.sort-wrap select {
+  appearance: none; -webkit-appearance: none; border: none; background: transparent; outline: none;
+  font-family: var(--font-body); font-size: 16px; font-weight: 500; color: var(--ink); cursor: pointer; padding: 8px 0;
+}
+.sort-wrap:focus-within { outline: 2px solid var(--sage); outline-offset: 2px; }
+
+/* Thumbs */
+.votes { display: flex; gap: 4px; flex-shrink: 0; }
+.vote {
+  position: relative; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--rule);
+  background: transparent; cursor: pointer; font-size: 17px; line-height: 1; display: grid; place-items: center;
+  filter: grayscale(1); opacity: 0.6; transition: filter 0.2s ease, opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.vote:hover { opacity: 0.9; filter: grayscale(0.4); }
+.vote.on { filter: none; opacity: 1; background: var(--sage-soft); border-color: var(--sage); }
+.vote .face { display: inline-block; }
+.vote.pop .face { animation: votePop 0.5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes votePop {
+  0% { transform: scale(1) rotate(0); }
+  25% { transform: scale(0.6) rotate(-12deg); }
+  60% { transform: scale(1.45) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 5; }
+.burst .ring {
+  position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid var(--ring, var(--sage)); animation: ringOut 0.55s ease-out forwards;
+}
+@keyframes ringOut { from { transform: scale(0.3); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
+.burst .p {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  animation: fly 0.7s cubic-bezier(.15, .7, .3, 1) forwards; animation-delay: var(--d, 0s);
+}
+.burst .p.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.burst .p.mini { font-size: 11px; }
+@keyframes fly {
+  0% { transform: translate(-50%, -50%) scale(0.3) rotate(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vote.pop .face { animation: none; }
+  .burst { display: none; }
+}
+.panel .meta-row .votes { margin-left: auto; }
+
+.restore-btn {
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 600; color: var(--sage);
+  background: var(--sage-soft); border: 1px solid var(--sage); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+}
+.removed-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-size: 13.5px; color: var(--ink-soft); margin: -10px 0 18px;
+}
+.removed-foot { text-align: center; margin-top: 28px; }
+.removed-link {
+  font-family: var(--font-body); font-size: 13px; color: var(--ink-soft); background: none; border: none;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px;
+}
+.removed-link:hover { color: var(--ink); }
+
+/* Confirm dialog */
+.overlay.confirm-overlay { align-items: center; z-index: 60; }
+.dialog {
+  background: var(--card); width: 100%; max-width: 340px; border-radius: 10px; padding: 24px 22px 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3); text-align: center;
+  animation: dialogIn 0.22s cubic-bezier(.2, 1.2, .4, 1);
+}
+@keyframes dialogIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dialog { animation: none; } }
+.dialog-emoji { font-size: 34px; line-height: 1; margin-bottom: 10px; }
+.dialog h2 { font-family: var(--font-display); font-size: 21px; font-weight: 700; margin: 0 0 6px; text-wrap: balance; }
+.dialog p { font-size: 14px; color: var(--ink-soft); margin: 0 0 20px; line-height: 1.45; }
+.dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dialog-actions button {
+  font-family: var(--font-body); font-size: 15px; font-weight: 600; border-radius: 6px; padding: 11px 12px; cursor: pointer;
+}
+.btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+.btn-secondary:hover { border-color: var(--ink-soft); }
+.btn-danger { background: var(--brick); color: var(--card); border: 1px solid var(--brick); }
+.btn-danger:hover { background: var(--brick-dark); border-color: var(--brick-dark); }
+
+/* Undo toast */
+.toast {
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  z-index: 70; display: flex; align-items: center; gap: 14px; max-width: calc(100% - 32px);
+  background: var(--ink); color: var(--paper); border-radius: 999px; padding: 10px 10px 10px 18px;
+  font-size: 13.5px; box-shadow: 0 8px 24px var(--shadow); animation: toastIn 0.25s ease-out;
+}
+.toast span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast button {
+  flex-shrink: 0; font-family: var(--font-body); font-size: 13.5px; font-weight: 700; color: inherit;
+  background: none; border: none; cursor: pointer; padding: 6px 10px;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+@keyframes toastIn { from { transform: translate(-50%, 12px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
 
 .tag {
   font-size: 11px; font-weight: 600; color: var(--sage); background: var(--sage-soft);
@@ -194,22 +310,54 @@ a.source-link:hover { text-decoration: underline; }
   </header>
 
   <div class="controls">
-    <div class="search-wrap" id="searchWrap">
-      <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.25" stroke="currentColor" stroke-width="1.6"/><path d="M14 14L17.5 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <input type="search" id="searchInput" placeholder="Search recipes…" aria-label="Search recipes">
-      <button class="clear-btn" id="clearSearch" aria-label="Clear search">&times;</button>
+    <div class="search-row">
+      <div class="search-wrap" id="searchWrap">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.25" stroke="currentColor" stroke-width="1.6"/><path d="M14 14L17.5 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="search" id="searchInput" placeholder="Search recipes…" aria-label="Search recipes">
+        <button class="clear-btn" id="clearSearch" aria-label="Clear search">&times;</button>
+      </div>
+      <label class="sort-wrap">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 4v12M6 16l-3-3M6 16l3-3M14 16V4M14 4l-3 3M14 4l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <select id="sortSelect" aria-label="Sort recipes">
+          <option value="az">A–Z</option>
+          <option value="new">Newest</option>
+          <option value="quick">Quickest</option>
+          <option value="liked">Liked first</option>
+        </select>
+      </label>
     </div>
     <div class="tabs" id="tabs"></div>
   </div>
 
+  <div class="removed-banner" id="removedBanner" hidden>
+    <span>Removed recipes. Tap <strong>Restore</strong> to put one back.</span>
+  </div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="emptyState" hidden>
     <strong>No recipes match</strong>
     Try a different search term or category.
   </div>
+  <div class="removed-foot"><button type="button" class="removed-link" id="removedLink" hidden></button></div>
 </div>
 
 <div class="overlay" id="detailOverlay"><div class="panel" id="detailPanel"></div></div>
+
+<div class="overlay confirm-overlay" id="confirmOverlay">
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <div class="dialog-emoji" aria-hidden="true">👎</div>
+    <h2 id="confirmTitle">Remove this recipe?</h2>
+    <p id="confirmText"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn-secondary" id="confirmKeep">Keep it</button>
+      <button type="button" class="btn-danger" id="confirmRemove">Remove</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden>
+  <span id="toastText"></span>
+  <button type="button" id="toastUndo">Undo</button>
+</div>
 
 <script>
 let recipes = [];
@@ -217,6 +365,18 @@ let recipes = [];
 const MEAL_TYPES = ["Breakfast", "Dinner", "Side", "Sauce", "Dessert", "Snack", "Drink"];
 let activeFilter = "All";
 let searchTerm = "";
+
+/* Per-device memory for likes, removals and sort choice */
+const store = {
+  get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ } }
+};
+const likes = new Set(store.get("recipeBox.likes", []));
+const removed = new Set(store.get("recipeBox.removed", []));
+let sortMode = store.get("recipeBox.sort", "az");
+let showingRemoved = false;
+function saveVotes() { store.set("recipeBox.likes", [...likes]); store.set("recipeBox.removed", [...removed]); }
+function activeRecipes() { return recipes.filter(r => !removed.has(r.id)); }
 
 function escapeHtml(str) {
   const div = document.createElement("div");
@@ -395,10 +555,32 @@ function clearAllTimers(panel) {
 }
 
 function isHeading(s) { return /:$/.test(s) && s.length < 60; }
+function totalSeconds(r) {
+  if (r.totalMinutes) return r.totalMinutes * 60;
+  return r.steps.reduce((sum, s) => { const d = parseDuration(s); return sum + (d ? d.seconds : 0); }, 0);
+}
 function metaLine(r) {
-  const time = r.totalMinutes ? `~${formatDurationLabel(r.totalMinutes * 60)}` : estimateTotalTime(r.steps);
+  const secs = totalSeconds(r);
+  const time = secs ? `~${formatDurationLabel(secs)}` : null;
   return [r.serves, time].filter(Boolean).join(" · ");
 }
+function votesHtml(r) {
+  const on = likes.has(r.id);
+  return `<div class="votes">
+    <button type="button" class="vote up${on ? " on" : ""}" data-vote="up" data-id="${escapeHtml(r.id)}" aria-pressed="${on}" aria-label="${on ? "Unlike" : "Like"} ${escapeHtml(r.title)}"><span class="face">👍</span></button>
+    <button type="button" class="vote down" data-vote="down" data-id="${escapeHtml(r.id)}" aria-label="Remove ${escapeHtml(r.title)}"><span class="face">👎</span></button>
+  </div>`;
+}
+
+const SORTS = {
+  az: (a, b) => a.title.localeCompare(b.title),
+  new: (a, b) => (b.added || "").localeCompare(a.added || "") || a.title.localeCompare(b.title),
+  quick: (a, b) => {
+    const ta = totalSeconds(a) || Infinity, tb = totalSeconds(b) || Infinity;
+    return ta - tb || a.title.localeCompare(b.title);
+  },
+  liked: (a, b) => (likes.has(b.id) - likes.has(a.id)) || a.title.localeCompare(b.title),
+};
 function tagsHtml(r) {
   return `<span class="tag ${escapeHtml(r.mealType)}">${escapeHtml(r.mealType)}</span>` +
     (r.whole30 ? `<span class="tag w30">Whole30</span>` : "");
@@ -406,15 +588,17 @@ function tagsHtml(r) {
 
 function renderTabs() {
   const tabs = document.getElementById("tabs");
-  const present = ["All", "Whole30", ...MEAL_TYPES.filter(t => recipes.some(r => r.mealType === t))];
-  const counts = { All: recipes.length, Whole30: recipes.filter(r => r.whole30).length };
-  MEAL_TYPES.forEach(t => counts[t] = recipes.filter(r => r.mealType === t).length);
+  const pool = activeRecipes();
+  const present = ["All", "Whole30", ...MEAL_TYPES.filter(t => pool.some(r => r.mealType === t))];
+  const counts = { All: pool.length, Whole30: pool.filter(r => r.whole30).length };
+  MEAL_TYPES.forEach(t => counts[t] = pool.filter(r => r.mealType === t).length);
   tabs.innerHTML = present.map(t =>
-    `<button class="tab${t === "Whole30" ? " tab-w30" : ""}${t === activeFilter ? " active" : ""}" data-filter="${t}">${t} (${counts[t] || 0})</button>`
+    `<button class="tab${t === "Whole30" ? " tab-w30" : ""}${t === activeFilter && !showingRemoved ? " active" : ""}" data-filter="${t}">${t} (${counts[t] || 0})</button>`
   ).join("");
   tabs.querySelectorAll(".tab").forEach(btn => {
     btn.addEventListener("click", () => {
       activeFilter = btn.dataset.filter;
+      showingRemoved = false;
       renderTabs();
       renderGrid();
     });
@@ -424,9 +608,10 @@ function renderTabs() {
 function renderGrid() {
   const grid = document.getElementById("grid");
   const empty = document.getElementById("emptyState");
-  let list = activeFilter === "All" ? recipes.slice()
-    : activeFilter === "Whole30" ? recipes.filter(r => r.whole30)
-    : recipes.filter(r => r.mealType === activeFilter);
+  const pool = showingRemoved ? recipes.filter(r => removed.has(r.id)) : activeRecipes();
+  let list = showingRemoved || activeFilter === "All" ? pool.slice()
+    : activeFilter === "Whole30" ? pool.filter(r => r.whole30)
+    : pool.filter(r => r.mealType === activeFilter);
   if (searchTerm) {
     const q = searchTerm.toLowerCase();
     list = list.filter(r =>
@@ -436,27 +621,153 @@ function renderGrid() {
     );
   }
 
-  list.sort((a, b) => a.title.localeCompare(b.title));
+  list.sort(SORTS[sortMode] || SORTS.az);
 
   grid.hidden = list.length === 0;
   empty.hidden = list.length !== 0;
+  empty.innerHTML = showingRemoved
+    ? "<strong>Nothing removed</strong>Recipes you 👎 and remove will show up here."
+    : "<strong>No recipes match</strong>Try a different search term or category.";
+  document.getElementById("removedBanner").hidden = !showingRemoved;
+  const link = document.getElementById("removedLink");
+  link.hidden = !showingRemoved && removed.size === 0;
+  link.textContent = showingRemoved ? "← Back to all recipes" : `Removed recipes (${removed.size})`;
 
   grid.innerHTML = list.map(r => `
     <div class="card" data-id="${escapeHtml(r.id)}" tabindex="0" role="button">
       <h2>${escapeHtml(r.title)}</h2>
       <div class="tags">${tagsHtml(r)}</div>
       <p class="desc">${escapeHtml(r.description || "")}</p>
-      <div class="foot">${escapeHtml(metaLine(r)) || "&nbsp;"}</div>
+      <div class="foot"><span class="meta">${escapeHtml(metaLine(r)) || "&nbsp;"}</span>${
+        showingRemoved ? `<button type="button" class="restore-btn" data-restore="${escapeHtml(r.id)}">Restore</button>` : votesHtml(r)
+      }</div>
     </div>
   `).join("");
+}
 
-  grid.querySelectorAll(".card").forEach(card => {
-    card.addEventListener("click", () => openDetail(card.dataset.id));
-    card.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(card.dataset.id); }
-    });
+/* ---------- 👍 / 👎 ---------- */
+function burst(btn, emoji) {
+  btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop");
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const up = emoji === "👍";
+  const colors = up ? ["var(--sage)", "var(--gold)", "var(--brick)"] : ["var(--ink-soft)", "var(--rule)", "var(--brick)"];
+  const b = document.createElement("span");
+  b.className = "burst";
+  b.style.setProperty("--ring", up ? "var(--sage)" : "var(--ink-soft)");
+  let html = `<span class="ring"></span>`;
+  const n = 10;
+  for (let i = 0; i < n; i++) {
+    const ang = (i / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
+    const dist = 24 + Math.random() * 16;
+    const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 4;
+    const style = `--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px;--rot:${Math.round((Math.random() - 0.5) * 120)}deg;--d:${(Math.random() * 0.06).toFixed(2)}s;--c:${colors[i % colors.length]}`;
+    html += i % 3 === 0 ? `<span class="p mini" style="${style}">${emoji}</span>` : `<span class="p dot" style="${style}"></span>`;
+  }
+  b.innerHTML = html;
+  btn.appendChild(b);
+  setTimeout(() => b.remove(), 800);
+}
+
+function syncVoteButtons(id) {
+  const on = likes.has(id);
+  document.querySelectorAll(`.vote.up[data-id="${CSS.escape(id)}"]`).forEach(b => {
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on);
   });
 }
+
+function handleVote(btn) {
+  const id = btn.dataset.id;
+  if (btn.dataset.vote === "up") {
+    if (likes.has(id)) { likes.delete(id); } else { likes.add(id); burst(btn, "👍"); }
+    saveVotes();
+    syncVoteButtons(id);
+    if (sortMode === "liked") setTimeout(renderGrid, 650);
+  } else {
+    burst(btn, "👎");
+    setTimeout(() => openConfirm(id), 320);
+  }
+}
+
+let pendingRemoveId = null;
+let lastRemovedId = null;
+let toastTimer = null;
+function openConfirm(id) {
+  const r = recipes.find(x => x.id === id);
+  if (!r) return;
+  pendingRemoveId = id;
+  document.getElementById("confirmText").textContent = `“${r.title}” will be taken out of your Recipe Box. You can bring it back from Removed recipes at the bottom of the page.`;
+  document.getElementById("confirmOverlay").classList.add("show");
+  document.getElementById("confirmKeep").focus();
+}
+function closeConfirm() {
+  document.getElementById("confirmOverlay").classList.remove("show");
+  pendingRemoveId = null;
+}
+function removeRecipe(id) {
+  removed.add(id); likes.delete(id); saveVotes();
+  if (document.getElementById("detailOverlay").classList.contains("show")) closeDetail();
+  renderTabs(); renderGrid();
+  const r = recipes.find(x => x.id === id);
+  lastRemovedId = id;
+  showToast(`Removed ${r ? r.title : "recipe"}`);
+}
+function restoreRecipe(id) {
+  removed.delete(id); saveVotes();
+  renderTabs(); renderGrid();
+}
+function showToast(text) {
+  const t = document.getElementById("toast");
+  document.getElementById("toastText").textContent = text;
+  t.hidden = false;
+  t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 5000);
+}
+
+document.getElementById("confirmKeep").addEventListener("click", closeConfirm);
+document.getElementById("confirmRemove").addEventListener("click", () => {
+  const id = pendingRemoveId; closeConfirm(); if (id) removeRecipe(id);
+});
+document.getElementById("confirmOverlay").addEventListener("click", e => { if (e.target.id === "confirmOverlay") closeConfirm(); });
+document.getElementById("toastUndo").addEventListener("click", () => {
+  if (lastRemovedId) restoreRecipe(lastRemovedId);
+  lastRemovedId = null;
+  document.getElementById("toast").hidden = true;
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (document.getElementById("confirmOverlay").classList.contains("show")) closeConfirm();
+  else if (document.getElementById("detailOverlay").classList.contains("show")) closeDetail();
+});
+
+const gridEl = document.getElementById("grid");
+gridEl.addEventListener("click", e => {
+  const vote = e.target.closest(".vote");
+  if (vote) { e.stopPropagation(); handleVote(vote); return; }
+  const restore = e.target.closest(".restore-btn");
+  if (restore) { e.stopPropagation(); restoreRecipe(restore.dataset.restore); return; }
+  const card = e.target.closest(".card");
+  if (card) openDetail(card.dataset.id);
+});
+gridEl.addEventListener("keydown", e => {
+  if (!e.target.classList.contains("card")) return;
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(e.target.dataset.id); }
+});
+document.getElementById("detailPanel").addEventListener("click", e => {
+  const vote = e.target.closest(".vote");
+  if (vote) handleVote(vote);
+});
+document.getElementById("removedLink").addEventListener("click", () => {
+  showingRemoved = !showingRemoved;
+  renderTabs(); renderGrid();
+  window.scrollTo({ top: 0 });
+});
+const sortSelect = document.getElementById("sortSelect");
+sortSelect.value = SORTS[sortMode] ? sortMode : "az";
+sortSelect.addEventListener("change", e => {
+  sortMode = e.target.value; store.set("recipeBox.sort", sortMode); renderGrid();
+});
 
 let wakeLock = null;
 async function requestWake() {
@@ -489,6 +800,7 @@ function openDetail(id) {
       ${tagsHtml(r)}
       <span class="when">${escapeHtml(metaLine(r))}</span>
       <span class="when" id="wakeStatus"></span>
+      ${removed.has(r.id) ? "" : votesHtml(r)}
     </div>
     <div class="desc-text">${escapeHtml(r.description || "")}</div>
     <h3>Ingredients <span class="h3-hint">· tap an amount to convert</span></h3>

@@ -18,8 +18,14 @@ Append an object to `recipes.json`:
   "serves": "Serves 4",
   "ingredients": ["1 lb ...", "2 tbsp ..."],
   "steps": ["Step one, 10 minutes.", "Step two."],
-  "notes": "Optional tips."
+  "notes": "Optional tips.",
+  "whole30": false,
+  "added": "2026-11-14T03:26:00Z"
 }
 ```
+
+`added` (UTC timestamp) drives the Newest sort. `whole30: true` adds the Whole30 badge and tab. Optional: `totalMinutes` (otherwise estimated from step durations), `source` (original recipe URL).
+
+Likes, removed recipes, and the sort choice are saved per device in the browser (localStorage); removing a recipe hides it there but leaves it in `recipes.json`.
 
 `mealType` is one of: Breakfast, Dinner, Side, Dessert, Snack. Durations written in steps (e.g. "10 minutes", "6 to 8 hours") get a timer button and count toward the estimated time. Push to `main` and Vercel redeploys automatically.
