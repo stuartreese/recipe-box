@@ -622,7 +622,10 @@
     ],
     "notes": "One can of tomatoes plus paste keeps it savory rather than tomato-forward. No beans, so it stays Whole30 friendly. Add a drained can of kidney or pinto beans in the last hour if you like.",
     "whole30": true,
-    "added": "2026-10-26T14:00:00Z"
+    "added": "2026-10-26T14:00:00Z",
+    "tags": [
+      "Slow Cooker"
+    ]
   },
   {
     "id": "r15",
@@ -656,7 +659,10 @@
     ],
     "notes": "Don't skip the sear. For thicker gravy, simmer the juices in a saucepan about 10 minutes after resting. Leftovers make great sandwiches or hash.",
     "whole30": false,
-    "added": "2026-10-26T14:05:00Z"
+    "added": "2026-10-26T14:05:00Z",
+    "tags": [
+      "Slow Cooker"
+    ]
   },
   {
     "id": "r16",
@@ -686,7 +692,10 @@
     ],
     "notes": "Use mild sausage to keep it kid-friendly. For a thicker broth, mash a few potato slices against the side of the pot. Whole30 version: swap the cream for full-fat canned coconut milk and skip the Parmesan and bread.",
     "whole30": false,
-    "added": "2026-11-01T16:55:00Z"
+    "added": "2026-11-01T16:55:00Z",
+    "tags": [
+      "Slow Cooker"
+    ]
   },
   {
     "id": "r17",
@@ -1005,7 +1014,10 @@
     ],
     "notes": "",
     "totalMinutes": 510,
-    "added": "2026-11-09T04:36:31Z"
+    "added": "2026-11-09T04:36:31Z",
+    "tags": [
+      "Slow Cooker"
+    ]
   },
   {
     "id": "cb-chicken-fajitas",
@@ -1815,7 +1827,10 @@
       "Shred with two forks, mix with sauce, and serve with cauliflower rice, roasted peppers, or lettuce wraps."
     ],
     "notes": "",
-    "added": "2026-11-09T04:36:54Z"
+    "added": "2026-11-09T04:36:54Z",
+    "tags": [
+      "Slow Cooker"
+    ]
   },
   {
     "id": "cb-sweet-potato-chili",
@@ -1852,7 +1867,10 @@
     "notes": "",
     "totalMinutes": 510,
     "source": "https://whole30.com/whole30-smoky-sweet-potato-chili/",
-    "added": "2026-11-09T04:36:55Z"
+    "added": "2026-11-09T04:36:55Z",
+    "tags": [
+      "Slow Cooker"
+    ]
   },
   {
     "id": "cb-thai-basil-beef",
@@ -1926,7 +1944,10 @@
     "notes": "",
     "totalMinutes": 610,
     "source": "https://www.theendlessmeal.com/crock-pot-thai-chicken-soup/",
-    "added": "2026-11-09T04:36:57Z"
+    "added": "2026-11-09T04:36:57Z",
+    "tags": [
+      "Slow Cooker"
+    ]
   },
   {
     "id": "cb-thanksgiving-salad",
@@ -2078,7 +2099,10 @@
     "notes": "*Light coconut milk may also be used which reduces the amount of fat to 10 grams per serving.",
     "totalMinutes": 430,
     "source": "https://therealfooddietitians.com/slow-cooker-white-chicken-chili/",
-    "added": "2026-11-09T04:37:01Z"
+    "added": "2026-11-09T04:37:01Z",
+    "tags": [
+      "Slow Cooker"
+    ]
   },
   {
     "id": "apple-cider-pulled-pork",
@@ -2121,6 +2145,9 @@
     ],
     "notes": "Bake the sweet potatoes at 400°F for 50–60 minutes. Make the slaw right before serving so it stays crisp. Leftover pork freezes well.",
     "totalMinutes": 510,
-    "added": "2026-11-14T03:26:00Z"
+    "added": "2026-11-14T03:26:00Z",
+    "tags": [
+      "Slow Cooker"
+    ]
   }
 ]

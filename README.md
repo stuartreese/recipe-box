@@ -24,7 +24,7 @@ Append an object to `recipes.json`:
 }
 ```
 
-`added` (UTC timestamp) drives the Newest sort. `whole30: true` adds the Whole30 badge and tab. Optional: `totalMinutes` (otherwise estimated from step durations), `source` (original recipe URL).
+`added` (UTC timestamp) drives the Newest sort. `whole30: true` adds the Whole30 badge and filter. `tags` (e.g. `["Slow Cooker"]`) adds a badge and a filter chip for each tag automatically. Optional: `totalMinutes` (otherwise estimated from step durations), `source` (original recipe URL).
 
 Likes, removed recipes, and the sort choice are saved per device in the browser (localStorage); removing a recipe hides it there but leaves it in `recipes.json`.
 

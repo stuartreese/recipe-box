@@ -245,8 +245,15 @@ button:focus-visible, .card:focus-visible, .tab:focus-visible { outline: 2px sol
 .tag.Dessert { color: var(--gold); background: rgba(192,138,46,0.14); }
 .tag.w30 { color: var(--card); background: var(--sage); }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-.tab.tab-w30 { color: var(--sage); border-color: var(--sage); font-weight: 600; }
-.tab.tab-w30.active { background: var(--sage); color: var(--card); }
+.tag.tag-extra { color: var(--ink-soft); background: transparent; box-shadow: inset 0 0 0 1px var(--rule); }
+.tabs { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { display: inline-flex; align-items: center; gap: 5px; }
+.tab .count { opacity: 0.7; font-variant-numeric: tabular-nums; }
+.tab .check { font-size: 11px; font-weight: 700; }
+/* Tag chips: same as the others until picked, then solid green */
+.tab.tab-tag.active { background: var(--sage); color: var(--card); border-color: var(--sage); }
+.tab.tab-tag.active .count { opacity: 0.85; }
 .panel li.list-head {
   list-style: none; margin: 14px 0 4px -20px; font-size: 12px; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft);
@@ -413,7 +420,18 @@ a.source-link:hover { text-decoration: underline; }
 let recipes = [];
 
 const MEAL_TYPES = ["Breakfast", "Dinner", "Side", "Sauce", "Dessert", "Snack", "Drink"];
-let activeFilter = "All";
+/* Filters: tags narrow (must have every selected tag); categories widen (any selected category) */
+const selTags = new Set();
+const selTypes = new Set();
+function hasTag(r, t) { return t === "Whole30" ? !!r.whole30 : (r.tags || []).includes(t); }
+function allTags() {
+  const extra = [...new Set(recipes.flatMap(r => r.tags || []))].sort();
+  return ["Whole30", ...extra];
+}
+function matchesFilters(r) {
+  for (const t of selTags) if (!hasTag(r, t)) return false;
+  return selTypes.size === 0 || selTypes.has(r.mealType);
+}
 let searchTerm = "";
 
 /* Per-device memory for likes, removals and sort choice */
@@ -635,35 +653,44 @@ const SORTS = {
 };
 function tagsHtml(r) {
   return `<span class="tag ${escapeHtml(r.mealType)}">${escapeHtml(r.mealType)}</span>` +
-    (r.whole30 ? `<span class="tag w30">Whole30</span>` : "");
+    (r.whole30 ? `<span class="tag w30">Whole30</span>` : "") +
+    (r.tags || []).map(t => `<span class="tag tag-extra">${escapeHtml(t)}</span>`).join("");
 }
 
 function renderTabs() {
   const tabs = document.getElementById("tabs");
   const pool = activeRecipes();
-  const present = ["All", "Whole30", ...MEAL_TYPES.filter(t => pool.some(r => r.mealType === t))];
-  const counts = { All: pool.length, Whole30: pool.filter(r => r.whole30).length };
-  MEAL_TYPES.forEach(t => counts[t] = pool.filter(r => r.mealType === t).length);
-  tabs.innerHTML = present.map(t =>
-    `<button class="tab${t === "Whole30" ? " tab-w30" : ""}${t === activeFilter && !showingRemoved ? " active" : ""}" data-filter="${t}">${t} (${counts[t] || 0})</button>`
-  ).join("");
-  tabs.querySelectorAll(".tab").forEach(btn => {
-    btn.addEventListener("click", () => {
-      activeFilter = btn.dataset.filter;
-      showingRemoved = false;
-      renderTabs();
-      renderGrid();
-    });
-  });
+  const types = MEAL_TYPES.filter(t => pool.some(r => r.mealType === t));
+  const tags = allTags().filter(t => pool.some(r => hasTag(r, t)));
+  const none = selTags.size === 0 && selTypes.size === 0;
+  const chip = (kind, value, label, count, on) =>
+    `<button type="button" class="tab${kind === "tag" ? " tab-tag" : ""}${on && !showingRemoved ? " active" : ""}" data-kind="${kind}" data-value="${escapeHtml(value)}" aria-pressed="${on && !showingRemoved}">${
+      kind === "tag" && on && !showingRemoved ? `<span class="check" aria-hidden="true">✓</span>` : ""}${escapeHtml(label)} <span class="count">${count}</span></button>`;
+  tabs.innerHTML =
+    `<div class="chip-row">${chip("all", "", "All", pool.length, none)}${
+      tags.map(t => chip("tag", t, t, pool.filter(r => hasTag(r, t)).length, selTags.has(t))).join("")}</div>` +
+    `<div class="chip-row">${types.map(t => chip("type", t, t, pool.filter(r => r.mealType === t).length, selTypes.has(t))).join("")}</div>`;
 }
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  const { kind, value } = btn.dataset;
+  if (kind === "all") { selTags.clear(); selTypes.clear(); }
+  else {
+    const set = kind === "tag" ? selTags : selTypes;
+    set.has(value) ? set.delete(value) : set.add(value);
+  }
+  showingRemoved = false;
+  renderTabs();
+  renderGrid();
+});
 
 function renderGrid() {
   const grid = document.getElementById("grid");
   const empty = document.getElementById("emptyState");
   const pool = showingRemoved ? recipes.filter(r => removed.has(r.id)) : activeRecipes();
-  let list = showingRemoved || activeFilter === "All" ? pool.slice()
-    : activeFilter === "Whole30" ? pool.filter(r => r.whole30)
-    : pool.filter(r => r.mealType === activeFilter);
+  let list = showingRemoved ? pool.slice() : pool.filter(matchesFilters);
   if (searchTerm) {
     const q = searchTerm.toLowerCase();
     list = list.filter(r =>
