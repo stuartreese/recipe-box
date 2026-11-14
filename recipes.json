@@ -2017,5 +2017,47 @@
     "notes": "*Light coconut milk may also be used which reduces the amount of fat to 10 grams per serving.",
     "totalMinutes": 430,
     "source": "https://therealfooddietitians.com/slow-cooker-white-chicken-chili/"
+  },
+  {
+    "id": "apple-cider-pulled-pork",
+    "mealType": "Dinner",
+    "title": "Slow Cooker Apple Cider Pulled Pork with Slaw",
+    "description": "Smoky, tangy pulled pork braised in apple cider, served with a crisp apple slaw.",
+    "serves": "Serves 6–8",
+    "whole30": true,
+    "ingredients": [
+      "3.5–4 lb boneless pork shoulder, trimmed and cut into 3–4 large chunks",
+      "1 tbsp smoked paprika",
+      "2 tsp kosher salt",
+      "1 tsp black pepper",
+      "1 tsp garlic powder",
+      "1 tsp onion powder",
+      "1 tsp cumin",
+      "1 large yellow onion, sliced",
+      "4 garlic cloves, smashed",
+      "1 cup unsweetened fresh apple cider",
+      "3 tbsp apple cider vinegar, divided",
+      "1 tbsp dijon mustard",
+      "For the slaw:",
+      "1 (14 oz) bag coleslaw mix",
+      "1 Honeycrisp apple, cut into matchsticks",
+      "⅓ cup Whole30 mayo",
+      "1 tsp dijon mustard",
+      "Salt and pepper to taste",
+      "For serving:",
+      "4 baked sweet potatoes (optional)"
+    ],
+    "steps": [
+      "Mix the smoked paprika, salt, pepper, garlic powder, onion powder and cumin. Rub all over the pork.",
+      "Spread the onion and garlic in the bottom of the slow cooker and set the pork on top.",
+      "Whisk the apple cider, 2 tbsp of the apple cider vinegar and the dijon, then pour around the pork.",
+      "Cover and cook on LOW 8–10 hours or HIGH 5–6 hours, until the pork shreds easily.",
+      "Lift out the pork and shred with two forks. Skim the fat from the cooking liquid.",
+      "Return the pork to the slow cooker and stir in about 1 cup of the cooking liquid to keep it juicy.",
+      "For the slaw, whisk the mayo, the remaining 1 tbsp apple cider vinegar, 1 tsp dijon, salt and pepper. Toss with the coleslaw mix and apple.",
+      "Serve the pork over baked sweet potatoes (or on buns, not Whole30) topped with the slaw."
+    ],
+    "notes": "Bake the sweet potatoes at 400°F for 50–60 minutes. Make the slaw right before serving so it stays crisp. Leftover pork freezes well.",
+    "totalMinutes": 510
   }
 ]
