@@ -28,4 +28,4 @@ Append an object to `recipes.json`:
 
 Likes, removed recipes, and the sort choice are saved per device in the browser (localStorage); removing a recipe hides it there but leaves it in `recipes.json`.
 
-`mealType` is one of: Breakfast, Dinner, Side, Dessert, Snack. Durations written in steps (e.g. "10 minutes", "6 to 8 hours") get a timer button and count toward the estimated time. Push to `main` and Vercel redeploys automatically.
+`mealType` is one of: Breakfast, Dinner, Side, Sauce, Dessert, Snack, Drink. Durations written in steps (e.g. "10 minutes", "6 to 8 hours") get a timer button and count toward the estimated time. Push to `main` and Vercel redeploys automatically.
