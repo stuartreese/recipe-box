@@ -283,6 +283,9 @@ a.source-link:hover { text-decoration: underline; }
 .panel h2 { font-family: var(--font-display); font-size: 28px; font-weight: 700; margin: 0 0 10px; padding-right: 36px; line-height: 1.12; text-wrap: balance; }
 .meta-row { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; }
 .meta-row .when { font-size: 12px; color: var(--ink-soft); }
+.time-line { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.time-line b { color: var(--ink); font-weight: 600; margin-right: 3px; }
+.time-note { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; line-height: 1.4; }
 .action-bar {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   margin: 14px 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--rule);
@@ -634,6 +637,14 @@ function metaLine(r) {
   const time = secs ? `~${formatDurationLabel(secs)}` : null;
   return [r.serves, time].filter(Boolean).join(" · ");
 }
+function timeHtml(r) {
+  if (r.prepMinutes == null && r.cookMinutes == null) return "";
+  const parts = [];
+  if (r.prepMinutes) parts.push(`<span><b>Prep</b> ${formatDurationLabel(r.prepMinutes * 60)}</span>`);
+  if (r.cookMinutes) parts.push(`<span><b>Cook</b> ${formatDurationLabel(r.cookMinutes * 60)}</span>`);
+  return `<div class="time-line">${parts.join("")}</div>` +
+    (r.timeNote ? `<div class="time-note">${escapeHtml(r.timeNote)}</div>` : "");
+}
 function votesHtml(r) {
   const on = likes.has(r.id);
   return `<div class="votes">
@@ -884,6 +895,7 @@ function openDetail(id) {
       ${tagsHtml(r)}
       <span class="when">${escapeHtml(metaLine(r))}</span>
     </div>
+    ${timeHtml(r)}
     <div class="action-bar">
       ${removed.has(r.id) ? "" : votesHtml(r)}
       ${edits[r.id] ? `<span class="edited-note">Edited</span>` : ""}
