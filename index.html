@@ -252,8 +252,8 @@ button:focus-visible, .card:focus-visible, .tab:focus-visible { outline: 2px sol
 .tab .count { opacity: 0.7; font-variant-numeric: tabular-nums; }
 .tab .check { font-size: 11px; font-weight: 700; }
 /* Tag chips: same as the others until picked, then solid green */
-.tab.tab-tag.active { background: var(--sage); color: var(--card); border-color: var(--sage); }
-.tab.tab-tag.active .count { opacity: 0.85; }
+.tab.active:not([data-kind="all"]) { background: var(--sage); color: var(--card); border-color: var(--sage); }
+.tab.active:not([data-kind="all"]) .count { opacity: 0.85; }
 .panel li.list-head {
   list-style: none; margin: 14px 0 4px -20px; font-size: 12px; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft);
@@ -666,11 +666,13 @@ function renderTabs() {
   const none = selTags.size === 0 && selTypes.size === 0;
   const chip = (kind, value, label, count, on) =>
     `<button type="button" class="tab${kind === "tag" ? " tab-tag" : ""}${on && !showingRemoved ? " active" : ""}" data-kind="${kind}" data-value="${escapeHtml(value)}" aria-pressed="${on && !showingRemoved}">${
-      kind === "tag" && on && !showingRemoved ? `<span class="check" aria-hidden="true">✓</span>` : ""}${escapeHtml(label)} <span class="count">${count}</span></button>`;
-  tabs.innerHTML =
-    `<div class="chip-row">${chip("all", "", "All", pool.length, none)}${
-      tags.map(t => chip("tag", t, t, pool.filter(r => hasTag(r, t)).length, selTags.has(t))).join("")}</div>` +
-    `<div class="chip-row">${types.map(t => chip("type", t, t, pool.filter(r => r.mealType === t).length, selTypes.has(t))).join("")}</div>`;
+      kind !== "all" && on && !showingRemoved ? `<span class="check" aria-hidden="true">✓</span>` : ""}${escapeHtml(label)} <span class="count">${count}</span></button>`;
+  const items = [
+    ...tags.map(t => ({ kind: "tag", value: t, count: pool.filter(r => hasTag(r, t)).length, on: selTags.has(t) })),
+    ...types.map(t => ({ kind: "type", value: t, count: pool.filter(r => r.mealType === t).length, on: selTypes.has(t) })),
+  ].sort((a, b) => a.value.localeCompare(b.value));
+  tabs.innerHTML = `<div class="chip-row">${chip("all", "", "All", pool.length, none)}${
+    items.map(i => chip(i.kind, i.value, i.value, i.count, i.on)).join("")}</div>`;
 }
 
 document.getElementById("tabs").addEventListener("click", e => {
