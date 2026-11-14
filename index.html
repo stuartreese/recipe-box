@@ -69,7 +69,14 @@ h1 {
   font-family: var(--font-display); font-weight: 700;
   font-size: clamp(30px, 6vw, 44px); margin: 0; letter-spacing: -0.01em; line-height: 1.02;
   text-wrap: balance;
+  display: inline-block; cursor: pointer; touch-action: manipulation;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s ease;
 }
+h1:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; border-radius: 4px; }
+h1.refreshing { opacity: 0.45; animation: titleNudge 0.4s ease; }
+@keyframes titleNudge { 30% { transform: scale(0.97); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { h1.refreshing { animation: none; } }
 .tagline { font-size: 14px; color: var(--ink-soft); margin-top: 7px; }
 
 .controls {
@@ -348,7 +355,7 @@ a.source-link:hover { text-decoration: underline; }
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>Recipe Box</h1>
+    <h1 id="siteTitle" tabindex="0" title="Double-tap to refresh">Recipe Box</h1>
     <div class="tagline">Every recipe, kept in one place.</div>
   </header>
 
@@ -755,19 +762,21 @@ function removeRecipe(id) {
   renderTabs(); renderGrid();
   const r = recipes.find(x => x.id === id);
   lastRemovedId = id;
-  showToast(`Removed ${r ? r.title : "recipe"}`);
+  showToast(`Removed ${r ? r.title : "recipe"}`, { undo: true });
 }
 function restoreRecipe(id) {
   removed.delete(id); saveVotes();
   renderTabs(); renderGrid();
 }
-function showToast(text) {
+function showToast(text, { undo = false, ms = 5000 } = {}) {
   const t = document.getElementById("toast");
   document.getElementById("toastText").textContent = text;
+  document.getElementById("toastUndo").hidden = !undo;
+  t.style.paddingRight = undo ? "" : "18px";
   t.hidden = false;
   t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.hidden = true; }, 5000);
+  toastTimer = setTimeout(() => { t.hidden = true; }, ms);
 }
 
 document.getElementById("confirmKeep").addEventListener("click", closeConfirm);
@@ -960,16 +969,60 @@ clearSearch.addEventListener("click", () => {
   searchInput.focus();
 });
 
-fetch("recipes.json", { cache: "no-cache" })
-  .then(r => r.json())
-  .then(data => {
-    data.forEach(r => { originals[r.id] = { title: r.title, description: r.description }; Object.assign(r, edits[r.id] || {}); });
-    recipes = data; renderTabs(); renderGrid();
-  })
-  .catch(() => {
-    document.getElementById("emptyState").hidden = false;
-    document.getElementById("emptyState").innerHTML = "<strong>Couldn't load recipes</strong>Refresh the page to try again.";
-  });
+let lastLoaded = 0;
+let lastJson = "";
+function loadRecipes({ quiet = false } = {}) {
+  return fetch("recipes.json?t=" + Date.now(), { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(text => {
+      lastLoaded = Date.now();
+      if (text === lastJson) return false;
+      lastJson = text;
+      const data = JSON.parse(text);
+      data.forEach(r => { originals[r.id] = { title: r.title, description: r.description }; Object.assign(r, edits[r.id] || {}); });
+      recipes = data;
+      renderTabs(); renderGrid();
+      return true;
+    })
+    .catch(() => {
+      if (quiet) return false;
+      document.getElementById("emptyState").hidden = false;
+      document.getElementById("emptyState").innerHTML = "<strong>Couldn't load recipes</strong>Double-tap “Recipe Box” at the top to try again.";
+      return false;
+    });
+}
+loadRecipes();
+
+/* Double-tap the title to reload the whole site (new recipes and page updates) */
+const titleEl = document.getElementById("siteTitle");
+let lastTitleTap = 0;
+function hardRefresh() {
+  titleEl.classList.add("refreshing");
+  showToast("Refreshing…");
+  setTimeout(() => {
+    const url = new URL(location.href);
+    url.searchParams.set("r", Date.now());
+    location.replace(url.toString());
+  }, 250);
+}
+titleEl.addEventListener("pointerup", e => {
+  const now = Date.now();
+  if (now - lastTitleTap < 400) { e.preventDefault(); lastTitleTap = 0; hardRefresh(); }
+  else lastTitleTap = now;
+});
+titleEl.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hardRefresh(); } });
+// Drop the cache-busting ?r= from the address after reloading
+if (new URLSearchParams(location.search).has("r")) {
+  const clean = new URL(location.href); clean.searchParams.delete("r");
+  history.replaceState(null, "", clean.pathname + clean.search + clean.hash);
+}
+
+/* Coming back to the app: quietly pick up new recipes if it's been a few minutes */
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - lastLoaded > 2 * 60 * 1000) {
+    loadRecipes({ quiet: true }).then(changed => { if (changed) showToast("Recipes updated", { ms: 2500 }); });
+  }
+});
 </script>
 </body>
 </html>
