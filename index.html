@@ -84,6 +84,119 @@ h1.refreshing { opacity: 0.45; animation: titleNudge 0.4s ease; }
   padding: 16px 0; margin: 22px 0 28px;
   display: flex; flex-direction: column; gap: 12px;
 }
+header.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.title-block { min-width: 0; }
+.menu-btn {
+  position: relative; flex-shrink: 0; width: 46px; height: 46px; margin-top: 2px; border-radius: 999px;
+  border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer;
+  display: grid; place-items: center; -webkit-tap-highlight-color: transparent;
+}
+.menu-btn svg { width: 22px; height: 22px; }
+.menu-btn:hover { border-color: var(--ink-soft); }
+.menu-badge {
+  position: absolute; top: -3px; right: -3px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+  background: var(--sage); color: var(--card); font-size: 11px; font-weight: 700; display: grid; place-items: center;
+  box-shadow: 0 0 0 2px var(--paper); font-variant-numeric: tabular-nums;
+}
+
+/* Active filter summary under the search bar */
+.active-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--ink-soft); }
+.af-chip {
+  display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 12.5px; font-weight: 600;
+  background: var(--sage); color: var(--card); border: none; border-radius: 999px; padding: 5px 8px 5px 11px; cursor: pointer;
+}
+.af-chip span { font-size: 14px; line-height: 1; opacity: 0.85; }
+.af-sort { padding: 5px 4px; }
+.af-clear {
+  font-family: var(--font-body); font-size: 12.5px; color: var(--ink-soft); background: none; border: none;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 5px 4px;
+}
+
+/* Side drawer */
+.drawer-backdrop { position: fixed; inset: 0; background: rgba(20,17,13,0.45); z-index: 54; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 55; width: min(380px, 88vw);
+  background: var(--card); box-shadow: -12px 0 40px rgba(0,0,0,0.25);
+  display: flex; flex-direction: column; transform: translateX(105%); visibility: hidden;
+  transition: transform 0.28s cubic-bezier(.2, .8, .2, 1), visibility 0s linear 0.28s;
+  padding-top: env(safe-area-inset-top, 0px); padding-right: env(safe-area-inset-right, 0px);
+}
+.drawer.open { transform: none; visibility: visible; transition: transform 0.28s cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .drawer, .drawer.open { transition: none; } .drawer-backdrop { animation: none; } }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 8px 20px; }
+.drawer-head h2 { font-family: var(--font-display); font-size: 24px; margin: 0; }
+.drawer-close {
+  width: 40px; height: 40px; border-radius: 999px; border: none; background: none; color: var(--ink-soft);
+  font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+}
+.drawer-close:hover { background: var(--sage-soft); color: var(--ink); }
+.drawer-body { flex: 1; overflow-y: auto; padding: 4px 20px 20px; overscroll-behavior: contain; }
+.drawer-sec { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.drawer-sec:last-child { border-bottom: none; }
+.drawer-sec h3 {
+  display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sage);
+}
+.drawer-hint { font-size: 12.5px; color: var(--ink-soft); margin: -4px 0 12px; line-height: 1.4; }
+.text-btn {
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 600; text-transform: none; letter-spacing: 0;
+  color: var(--brick); background: none; border: none; cursor: pointer; padding: 4px 0;
+}
+.drawer-foot { padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--rule); }
+.drawer-done { width: 100%; font-family: var(--font-body); font-size: 15px; font-weight: 600; padding: 13px; border-radius: 8px; cursor: pointer; }
+
+.seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.seg button {
+  font-family: var(--font-body); font-size: 13.5px; font-weight: 500; color: var(--ink); background: transparent;
+  border: 1px solid var(--rule); border-radius: 8px; padding: 10px 8px; cursor: pointer;
+}
+.seg button[aria-checked="true"] { background: var(--sage); border-color: var(--sage); color: var(--card); font-weight: 600; }
+.seg-small button { padding: 9px 14px; }
+
+.tool-btn {
+  width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; color: var(--ink);
+  font-family: var(--font-body);
+}
+.tool-btn:hover { border-color: var(--ink-soft); }
+.tool-icon { font-size: 24px; line-height: 1; }
+.tool-text { flex: 1; display: grid; gap: 2px; }
+.tool-text b { font-size: 15px; }
+.tool-text small { font-size: 12.5px; color: var(--ink-soft); }
+.tool-arrow { font-size: 22px; color: var(--ink-soft); }
+
+/* Rice calculator */
+.rice-sub { font-size: 13.5px; color: var(--ink-soft); margin: 0 0 18px; }
+.rice-field { display: grid; gap: 8px; min-width: 0; }
+.rice-label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sage); }
+.rice-row { display: flex; gap: 18px; flex-wrap: wrap; margin: 18px 0; align-items: flex-start; }
+.rice-types { display: flex; flex-wrap: wrap; gap: 6px; }
+.rice-types button {
+  font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--ink); background: transparent;
+  border: 1px solid var(--rule); border-radius: 999px; padding: 7px 12px; cursor: pointer;
+}
+.rice-types button[aria-checked="true"] { background: var(--sage); border-color: var(--sage); color: var(--card); font-weight: 600; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; }
+.stepper button {
+  width: 44px; height: 40px; border: none; background: transparent; color: var(--ink); font-size: 20px; cursor: pointer;
+  font-family: var(--font-body);
+}
+@media (hover: hover) { .stepper button:hover { background: var(--sage-soft); } }
+.stepper button:active { background: var(--sage-soft); }
+.stepper button:disabled { color: var(--rule); cursor: default; background: transparent; }
+.stepper output { min-width: 40px; text-align: center; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rice-result {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-bottom: 6px;
+}
+.rice-stat { background: var(--paper); padding: 14px; display: grid; gap: 2px; min-width: 0; }
+.rice-stat.wide { grid-column: 1 / -1; }
+.rice-stat .k { font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); }
+.rice-stat .v { font-family: var(--font-display); font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rice-stat .s { font-size: 12.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.rice-stat.water .v { color: var(--sage); }
+.rice-stat.time .v { color: var(--brick); }
 .search-wrap {
   display: flex; align-items: center; gap: 8px;
   background: var(--card); border: 1px solid var(--rule); border-radius: 999px;
@@ -365,28 +478,23 @@ a.source-link:hover { text-decoration: underline; }
 <body>
 <div class="wrap">
   <header class="top">
-    <h1 id="siteTitle" tabindex="0" title="Double-tap to refresh">Recipe Box</h1>
-    <div class="tagline">Every recipe, kept in one place.</div>
+    <div class="title-block">
+      <h1 id="siteTitle" tabindex="0" title="Double-tap to refresh">Recipe Box</h1>
+      <div class="tagline">Every recipe, kept in one place.</div>
+    </div>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="menuDrawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="menu-badge" id="menuBadge" hidden></span>
+    </button>
   </header>
 
   <div class="controls">
-    <div class="search-row">
-      <div class="search-wrap" id="searchWrap">
-        <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.25" stroke="currentColor" stroke-width="1.6"/><path d="M14 14L17.5 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <input type="search" id="searchInput" placeholder="Search recipes…" aria-label="Search recipes">
-        <button class="clear-btn" id="clearSearch" aria-label="Clear search">&times;</button>
-      </div>
-      <label class="sort-wrap">
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 4v12M6 16l-3-3M6 16l3-3M14 16V4M14 4l-3 3M14 4l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <select id="sortSelect" aria-label="Sort recipes">
-          <option value="az">A–Z</option>
-          <option value="new">Newest</option>
-          <option value="quick">Quickest</option>
-          <option value="liked">Liked first</option>
-        </select>
-      </label>
+    <div class="search-wrap" id="searchWrap">
+      <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.25" stroke="currentColor" stroke-width="1.6"/><path d="M14 14L17.5 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input type="search" id="searchInput" placeholder="Search recipes…" aria-label="Search recipes">
+      <button class="clear-btn" id="clearSearch" aria-label="Clear search">&times;</button>
     </div>
-    <div class="tabs" id="tabs"></div>
+    <div class="active-filters" id="activeFilters" hidden></div>
   </div>
 
   <div class="removed-banner" id="removedBanner" hidden>
@@ -401,6 +509,77 @@ a.source-link:hover { text-decoration: underline; }
 </div>
 
 <div class="overlay" id="detailOverlay"><div class="panel" id="detailPanel"></div></div>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="menuDrawer" aria-label="Menu" aria-hidden="true" inert>
+  <div class="drawer-head">
+    <h2>Menu</h2>
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+  </div>
+  <div class="drawer-body">
+    <section class="drawer-sec">
+      <h3>Sort</h3>
+      <div class="seg" id="sortOptions" role="radiogroup" aria-label="Sort recipes">
+        <button type="button" role="radio" data-sort="az">A–Z</button>
+        <button type="button" role="radio" data-sort="new">Newest</button>
+        <button type="button" role="radio" data-sort="quick">Quickest</button>
+        <button type="button" role="radio" data-sort="liked">Liked first</button>
+      </div>
+    </section>
+    <section class="drawer-sec">
+      <h3>Filter <button type="button" class="text-btn" id="clearFilters" hidden>Clear</button></h3>
+      <p class="drawer-hint">Pick as many as you like. Whole30 and Slow Cooker narrow the list; categories add to it.</p>
+      <div class="tabs" id="tabs"></div>
+    </section>
+    <section class="drawer-sec">
+      <h3>Kitchen tools</h3>
+      <button type="button" class="tool-btn" id="openRice">
+        <span class="tool-icon" aria-hidden="true">🍚</span>
+        <span class="tool-text"><b>Rice calculator</b><small>Rice and water for any crowd</small></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </button>
+    </section>
+  </div>
+  <div class="drawer-foot">
+    <button type="button" class="btn-save drawer-done" id="drawerDone">Show recipes</button>
+  </div>
+</aside>
+
+<div class="overlay" id="riceOverlay">
+  <div class="panel rice-panel" role="dialog" aria-modal="true" aria-labelledby="riceTitle">
+    <button class="close" id="riceClose" aria-label="Close">&times;</button>
+    <h2 id="riceTitle">Rice Calculator</h2>
+    <p class="rice-sub">Stovetop, in a pot with a tight-fitting lid.</p>
+
+    <div class="rice-field">
+      <div class="rice-label">Rice</div>
+      <div class="rice-types" id="riceTypes" role="radiogroup" aria-label="Rice type"></div>
+    </div>
+
+    <div class="rice-row">
+      <div class="rice-field">
+        <div class="rice-label" id="peopleLabel">People</div>
+        <div class="stepper" role="group" aria-labelledby="peopleLabel">
+          <button type="button" id="peopleMinus" aria-label="Fewer people">−</button>
+          <output id="peopleCount" aria-live="polite">4</output>
+          <button type="button" id="peoplePlus" aria-label="More people">+</button>
+        </div>
+      </div>
+      <div class="rice-field">
+        <div class="rice-label">Portion</div>
+        <div class="seg seg-small" id="portionOptions" role="radiogroup" aria-label="Portion size">
+          <button type="button" role="radio" data-portion="side">Side</button>
+          <button type="button" role="radio" data-portion="main">Main</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rice-result" id="riceResult" aria-live="polite"></div>
+    <h3>Steps</h3>
+    <ol class="steps-list" id="riceSteps"></ol>
+    <div class="notes-text" id="riceNote" hidden></div>
+  </div>
+</div>
 
 <div class="overlay confirm-overlay" id="confirmOverlay">
   <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
@@ -684,6 +863,7 @@ function renderTabs() {
   ].sort((a, b) => a.value.localeCompare(b.value));
   tabs.innerHTML = `<div class="chip-row">${chip("all", "", "All", pool.length, none)}${
     items.map(i => chip(i.kind, i.value, i.value, i.count, i.on)).join("")}</div>`;
+  renderActiveFilters();
 }
 
 document.getElementById("tabs").addEventListener("click", e => {
@@ -718,6 +898,8 @@ function renderGrid() {
 
   grid.hidden = list.length === 0;
   empty.hidden = list.length !== 0;
+  const done = document.getElementById("drawerDone");
+  if (done) done.textContent = list.length ? `Show ${list.length} recipe${list.length === 1 ? "" : "s"}` : "No matches";
   empty.innerHTML = showingRemoved
     ? "<strong>Nothing removed</strong>Recipes you 👎 and remove will show up here."
     : "<strong>No recipes match</strong>Try a different search term or category.";
@@ -858,11 +1040,187 @@ document.getElementById("removedLink").addEventListener("click", () => {
   renderTabs(); renderGrid();
   window.scrollTo({ top: 0 });
 });
-const sortSelect = document.getElementById("sortSelect");
-sortSelect.value = SORTS[sortMode] ? sortMode : "az";
-sortSelect.addEventListener("change", e => {
-  sortMode = e.target.value; store.set("recipeBox.sort", sortMode); renderGrid();
+/* ---------- Sort (in the menu) ---------- */
+if (!SORTS[sortMode]) sortMode = "az";
+const SORT_LABELS = { az: "A–Z", new: "Newest", quick: "Quickest", liked: "Liked first" };
+function syncSortButtons() {
+  document.querySelectorAll("#sortOptions button").forEach(b => b.setAttribute("aria-checked", b.dataset.sort === sortMode));
+}
+document.getElementById("sortOptions").addEventListener("click", e => {
+  const b = e.target.closest("button[data-sort]");
+  if (!b) return;
+  sortMode = b.dataset.sort; store.set("recipeBox.sort", sortMode);
+  syncSortButtons(); renderActiveFilters(); renderGrid();
 });
+syncSortButtons();
+
+/* ---------- Active filter summary + menu badge ---------- */
+function renderActiveFilters() {
+  const box = document.getElementById("activeFilters");
+  const picked = [...[...selTags].map(v => ({ kind: "tag", v })), ...[...selTypes].map(v => ({ kind: "type", v }))]
+    .sort((a, b) => a.v.localeCompare(b.v));
+  const n = picked.length;
+  const badge = document.getElementById("menuBadge");
+  badge.hidden = n === 0; badge.textContent = n;
+  document.getElementById("menuBtn").setAttribute("aria-label", n ? `Open menu, ${n} filter${n > 1 ? "s" : ""} on` : "Open menu");
+  document.getElementById("clearFilters").hidden = n === 0;
+  const sortNote = sortMode !== "az" ? `<span class="af-sort">Sorted: ${SORT_LABELS[sortMode]}</span>` : "";
+  if (!n && !sortNote) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = picked.map(p =>
+    `<button type="button" class="af-chip" data-kind="${p.kind}" data-value="${escapeHtml(p.v)}" aria-label="Remove ${escapeHtml(p.v)} filter">${escapeHtml(p.v)}<span aria-hidden="true">×</span></button>`
+  ).join("") + sortNote + (n > 1 ? `<button type="button" class="af-clear" id="afClear">Clear all</button>` : "");
+}
+document.getElementById("activeFilters").addEventListener("click", e => {
+  const chip = e.target.closest(".af-chip");
+  if (chip) { (chip.dataset.kind === "tag" ? selTags : selTypes).delete(chip.dataset.value); renderTabs(); renderGrid(); return; }
+  if (e.target.id === "afClear") { selTags.clear(); selTypes.clear(); renderTabs(); renderGrid(); }
+});
+document.getElementById("clearFilters").addEventListener("click", () => { selTags.clear(); selTypes.clear(); renderTabs(); renderGrid(); });
+
+/* ---------- Menu drawer ---------- */
+const drawer = document.getElementById("menuDrawer");
+const drawerBackdrop = document.getElementById("drawerBackdrop");
+const menuBtn = document.getElementById("menuBtn");
+function openDrawer() {
+  drawerBackdrop.hidden = false;
+  drawer.inert = false; drawer.setAttribute("aria-hidden", "false");
+  drawer.classList.add("open"); menuBtn.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => document.getElementById("drawerClose").focus(), 50);
+}
+function closeDrawer(returnFocus = true) {
+  drawer.classList.remove("open"); drawerBackdrop.hidden = true;
+  drawer.inert = true; drawer.setAttribute("aria-hidden", "true"); menuBtn.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+  if (returnFocus) menuBtn.focus();
+}
+menuBtn.addEventListener("click", openDrawer);
+document.getElementById("drawerClose").addEventListener("click", () => closeDrawer());
+document.getElementById("drawerDone").addEventListener("click", () => { closeDrawer(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+drawerBackdrop.addEventListener("click", () => closeDrawer());
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (document.getElementById("riceOverlay").classList.contains("show")) closeRice();
+  else if (drawer.classList.contains("open")) closeDrawer();
+});
+
+/* ---------- Rice calculator ---------- */
+// ratio = cups water per cup dry rice; g = grams per cup dry; yield = cooked cups per cup dry
+const RICE = [
+  { id: "white",     name: "Long-grain white", ratio: 1.75, simmer: 18, rest: 10, g: 185, yield: 3,
+    note: "Packages often say 2 cups water per cup. 1¾ gives fluffier, separate grains." },
+  { id: "jasmine",   name: "Jasmine",          ratio: 1.25, simmer: 15, rest: 10, g: 185, yield: 3, rinse: true,
+    note: "Jasmine is naturally a little sticky. Use up to 1½ cups water per cup if you like it softer." },
+  { id: "basmati",   name: "Basmati",          ratio: 1.5,  simmer: 15, rest: 10, g: 180, yield: 3, rinse: true,
+    note: "For extra-long grains, soak the rinsed rice 20–30 minutes first and cut the water by a few tablespoons." },
+  { id: "brown",     name: "Brown",            ratio: 2.25, simmer: 45, rest: 10, g: 190, yield: 3, rinse: true,
+    note: "Brown rice needs the full 45 minutes. If it's still firm, add 2 tablespoons hot water and cook 5 more." },
+  { id: "short",     name: "Short-grain / sushi", ratio: 1.2, simmer: 15, rest: 10, g: 200, yield: 2.75, rinse: true,
+    note: "Rinse until the water runs nearly clear so it's sticky but not gummy." },
+  { id: "parboiled", name: "Parboiled",        ratio: 2.5,  simmer: 20, rest: 5,  g: 185, yield: 3.5,
+    note: "Parboiled (converted) rice stays firm and separate. No need to rinse." },
+  { id: "wild",      name: "Wild",             ratio: 3,    simmer: 50, rest: 5,  g: 160, yield: 3.5, rinse: true, drain: true,
+    note: "Wild rice is done when most grains have split open. Drain any water left in the pot." },
+  { id: "cauli",     name: "Cauliflower rice", cauli: true, cook: 7, gPerCup: 107,
+    note: "Whole30 friendly. Frozen works straight from the bag, just cook a few minutes longer." },
+];
+const PORTION = { side: { rice: 1 / 4, cauli: 1 }, main: { rice: 1 / 2, cauli: 1.5 } };
+const riceState = Object.assign({ type: "white", people: 4, portion: "side" }, store.get("recipeBox.rice", {}));
+
+function cupText(v) {
+  const q = fmtFrac(v, [1 / 4, 1 / 3]) || "¼";
+  return `${q} ${unitText("cup", q)}`;
+}
+function minutesText(m) { return formatDurationLabel(m * 60); }
+function riceTimerBtn(min, label) {
+  return `<button class="timer-btn" type="button" data-seconds="${min * 60}" data-label="${label}" aria-label="Start ${label} timer">⏱ ${label}</button>`;
+}
+
+function renderRice() {
+  const t = RICE.find(r => r.id === riceState.type) || RICE[0];
+  document.getElementById("riceTypes").innerHTML = RICE.map(r =>
+    `<button type="button" role="radio" data-type="${r.id}" aria-checked="${r.id === t.id}">${r.name}</button>`).join("");
+  document.querySelectorAll("#portionOptions button").forEach(b => b.setAttribute("aria-checked", b.dataset.portion === riceState.portion));
+  document.getElementById("peopleCount").textContent = riceState.people;
+  document.getElementById("peopleMinus").disabled = riceState.people <= 1;
+  document.getElementById("peoplePlus").disabled = riceState.people >= 20;
+
+  const result = document.getElementById("riceResult");
+  const steps = document.getElementById("riceSteps");
+  clearAllTimers(null);
+  if (t.cauli) {
+    const cups = riceState.people * PORTION[riceState.portion].cauli;
+    const grams = cups * t.gPerCup;
+    const bags = grams / 340;
+    result.innerHTML = `
+      <div class="rice-stat"><span class="k">Cauliflower rice</span><span class="v">${cupText(cups)}</span><span class="s">${fmtMetric(grams)} g · about ${fmtFrac(bags, [1 / 2]) || "½"} × 12 oz bag${bags > 1.25 ? "s" : ""}</span></div>
+      <div class="rice-stat water"><span class="k">Water</span><span class="v">None</span><span class="s">It cooks in its own moisture</span></div>
+      <div class="rice-stat time wide"><span class="k">Time</span><span class="v">~${minutesText(t.cook + 3)}</span><span class="s">5–7 min in the skillet, no lid</span></div>`;
+    const oil = fmtFrac(Math.max(1, cups / 3), [1 / 2]);
+    steps.innerHTML = [
+      `Heat ${oil} tbsp avocado oil in a large skillet over medium-high heat. Use two pans for more than about 6 cups so it browns instead of steams.`,
+      `Add ${cupText(cups)} cauliflower rice and spread it out. Cook, stirring now and then, until tender and the liquid has cooked off. ${riceTimerBtn(t.cook, "7 min")}`,
+      `Season with salt, plus garlic, lime, or herbs to match the meal. Leave it uncovered so it doesn't go soggy.`,
+    ].map(s => `<li>${s}</li>`).join("");
+  } else {
+    const cups = riceState.people * PORTION[riceState.portion].rice;
+    const water = cups * t.ratio;
+    const boil = Math.round(5 + Math.min(water, 12) * 0.6);
+    const total = boil + t.simmer + t.rest;
+    const salt = fmtFrac(cups / 2, [1 / 4]) || "¼";
+    result.innerHTML = `
+      <div class="rice-stat"><span class="k">${escapeHtml(t.name)} rice</span><span class="v">${cupText(cups)}</span><span class="s">${fmtMetric(cups * t.g)} g dry</span></div>
+      <div class="rice-stat water"><span class="k">Water</span><span class="v">${cupText(water)}</span><span class="s">${fmtMetric(water * 236.588)} ml · ${t.ratio % 1 ? fmtFrac(t.ratio, [1 / 4, 1 / 5]) : t.ratio} : 1</span></div>
+      <div class="rice-stat time wide"><span class="k">Time</span><span class="v">~${minutesText(total)}</span><span class="s">${t.simmer} min simmer + ${t.rest} min rest, plus bringing it to a boil · makes about ${cupText(cups * t.yield)} cooked</span></div>`;
+    const list = [];
+    if (t.rinse) list.push("Rinse the rice in a fine-mesh strainer under cold water until it runs mostly clear. Shake off the extra water.");
+    list.push(`Add ${cupText(cups)} rice, ${cupText(water)} water, and ${salt} tsp salt to a pot with a tight-fitting lid. Bring to a boil over high heat.`);
+    list.push(`Stir once, cover, and turn the heat to low. Simmer without lifting the lid. ${riceTimerBtn(t.simmer, t.simmer + " min")}`);
+    list.push(t.drain
+      ? `Drain any water left in the pot, then cover again off the heat. ${riceTimerBtn(t.rest, t.rest + " min")}`
+      : `Turn off the heat and let it sit, still covered. ${riceTimerBtn(t.rest, t.rest + " min")}`);
+    list.push("Fluff with a fork and serve.");
+    if (cups > 4) list.push("Big batch: use a wide pot so the rice is no more than about 2 inches deep, and add 2–3 minutes to the simmer if the center is still firm.");
+    steps.innerHTML = list.map(s => `<li>${s}</li>`).join("");
+  }
+  const note = document.getElementById("riceNote");
+  note.hidden = !t.note; note.textContent = t.note || "";
+  steps.querySelectorAll(".timer-btn").forEach(btn => btn.addEventListener("click", () => {
+    if (btn.dataset.running === "1") {
+      clearInterval(parseInt(btn.dataset.intervalId, 10)); activeTimers.delete(parseInt(btn.dataset.intervalId, 10)); resetTimerBtn(btn);
+    } else startTimer(btn);
+  }));
+  store.set("recipeBox.rice", riceState);
+}
+function openRice() {
+  closeDrawer(false);
+  renderRice();
+  document.getElementById("riceOverlay").classList.add("show");
+  document.body.style.overflow = "hidden";
+  requestWake();
+  setTimeout(() => document.getElementById("riceClose").focus(), 50);
+}
+function closeRice() {
+  document.getElementById("riceOverlay").classList.remove("show");
+  document.body.style.overflow = "";
+  clearAllTimers(document.getElementById("riceSteps"));
+  releaseWake();
+  menuBtn.focus();
+}
+document.getElementById("openRice").addEventListener("click", openRice);
+document.getElementById("riceClose").addEventListener("click", closeRice);
+document.getElementById("riceOverlay").addEventListener("click", e => { if (e.target.id === "riceOverlay") closeRice(); });
+document.getElementById("riceTypes").addEventListener("click", e => {
+  const b = e.target.closest("button[data-type]"); if (!b) return;
+  riceState.type = b.dataset.type; renderRice();
+});
+document.getElementById("portionOptions").addEventListener("click", e => {
+  const b = e.target.closest("button[data-portion]"); if (!b) return;
+  riceState.portion = b.dataset.portion; renderRice();
+});
+document.getElementById("peopleMinus").addEventListener("click", () => { riceState.people = Math.max(1, riceState.people - 1); renderRice(); });
+document.getElementById("peoplePlus").addEventListener("click", () => { riceState.people = Math.min(20, riceState.people + 1); renderRice(); });
 
 let wakeLock = null;
 async function requestWake() {
