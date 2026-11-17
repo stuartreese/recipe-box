@@ -1108,22 +1108,23 @@ document.addEventListener("keydown", e => {
 /* ---------- Rice calculator ---------- */
 // ratio = cups water per cup dry rice; g = grams per cup dry; yield = cooked cups per cup dry
 const RICE = [
-  { id: "white",     name: "Long-grain white", ratio: 1.75, simmer: 18, rest: 10, g: 185, yield: 3,
-    note: "Packages often say 2 cups water per cup. 1¾ gives fluffier, separate grains." },
-  { id: "jasmine",   name: "Jasmine",          ratio: 1.25, simmer: 15, rest: 10, g: 185, yield: 3, rinse: true,
-    note: "Jasmine is naturally a little sticky. Use up to 1½ cups water per cup if you like it softer." },
-  { id: "basmati",   name: "Basmati",          ratio: 1.5,  simmer: 15, rest: 10, g: 180, yield: 3, rinse: true,
-    note: "For extra-long grains, soak the rinsed rice 20–30 minutes first and cut the water by a few tablespoons." },
-  { id: "brown",     name: "Brown",            ratio: 2.25, simmer: 45, rest: 10, g: 190, yield: 3, rinse: true,
+  // Researched Nov 2026: USA Rice Federation, USU Extension, brand packages, and test-kitchen recipes.
+  { id: "white",     name: "Long-grain white", ratio: 1.75, simmer: 18, rest: 10, g: 195, yield: 3,
+    note: "Packages often say 2 cups water per cup. 1¾ gives fluffier, separate grains; use 2 if you like it softer." },
+  { id: "jasmine",   name: "Jasmine",          ratio: 1.5,  simmer: 18, rest: 10, g: 195, yield: 3, rinse: true,
+    note: "Skipping the rinse? Use about ¼ cup more water per cup of rice (1¾ total)." },
+  { id: "basmati",   name: "Basmati",          ratio: 1.75, simmer: 15, rest: 10, g: 190, yield: 3, rinse: true,
+    note: "For extra-long grains, soak the rinsed rice 20–30 minutes first and check it at 12 minutes. Skipping the rinse? Add about ¼ cup more water per cup." },
+  { id: "brown",     name: "Brown",            ratio: 2.25, simmer: 45, rest: 10, g: 195, yield: 3, rinse: true,
     note: "Brown rice needs the full 45 minutes. If it's still firm, add 2 tablespoons hot water and cook 5 more." },
-  { id: "short",     name: "Short-grain / sushi", ratio: 1.2, simmer: 15, rest: 10, g: 200, yield: 2.75, rinse: true,
-    note: "Rinse until the water runs nearly clear so it's sticky but not gummy." },
-  { id: "parboiled", name: "Parboiled",        ratio: 2.5,  simmer: 20, rest: 5,  g: 185, yield: 3.5,
-    note: "Parboiled (converted) rice stays firm and separate. No need to rinse." },
-  { id: "wild",      name: "Wild",             ratio: 3,    simmer: 50, rest: 5,  g: 160, yield: 3.5, rinse: true, drain: true,
-    note: "Wild rice is done when most grains have split open. Drain any water left in the pot." },
-  { id: "cauli",     name: "Cauliflower rice", cauli: true, cook: 7, gPerCup: 107,
-    note: "Whole30 friendly. Frozen works straight from the bag, just cook a few minutes longer." },
+  { id: "short",     name: "Short-grain / sushi", ratio: 1.2, soak: 30, simmer: 13, rest: 10, g: 200, yield: 3, rinse: true,
+    note: "The soak is what makes it tender and evenly cooked. For sushi, season with rice vinegar, sugar, and salt while it's warm." },
+  { id: "parboiled", name: "Parboiled",        ratio: 2.25, simmer: 20, rest: 5,  g: 195, yield: 4,
+    note: "Parboiled (converted) rice stays firm and separate. No need to rinse. Matches the Ben's Original box." },
+  { id: "wild",      name: "Wild",             ratio: 4,    simmer: 45, rest: 10, g: 160, yield: 3, rinse: true, drain: true,
+    note: "Done when most grains have split open and are tender but still chewy. Cultivated wild rice can take up to 60 minutes; hand-harvested cooks faster." },
+  { id: "cauli",     name: "Cauliflower rice", cauli: true, cook: 6, gPerCup: 107,
+    note: "Whole30 friendly. Frozen bags go straight into the pan, no thawing." },
 ];
 const PORTION = { side: { rice: 1 / 4, cauli: 1 }, main: { rice: 1 / 2, cauli: 1.5 } };
 const riceState = Object.assign({ type: "white", people: 4, portion: "side" }, store.get("recipeBox.rice", {}));
@@ -1156,27 +1157,33 @@ function renderRice() {
     result.innerHTML = `
       <div class="rice-stat"><span class="k">Cauliflower rice</span><span class="v">${cupText(cups)}</span><span class="s">${fmtMetric(grams)} g · about ${fmtFrac(bags, [1 / 2]) || "½"} × 12 oz bag${bags > 1.25 ? "s" : ""}</span></div>
       <div class="rice-stat water"><span class="k">Water</span><span class="v">None</span><span class="s">It cooks in its own moisture</span></div>
-      <div class="rice-stat time wide"><span class="k">Time</span><span class="v">~${minutesText(t.cook + 3)}</span><span class="s">5–7 min in the skillet, no lid</span></div>`;
+      <div class="rice-stat time wide"><span class="k">Time</span><span class="v">~${minutesText(t.cook + 3)}</span><span class="s">About 5 min covered if frozen, 5–7 min uncovered if fresh</span></div>`;
     const oil = fmtFrac(Math.max(1, cups / 3), [1 / 2]);
     steps.innerHTML = [
-      `Heat ${oil} tbsp avocado oil in a large skillet over medium-high heat. Use two pans for more than about 6 cups so it browns instead of steams.`,
-      `Add ${cupText(cups)} cauliflower rice and spread it out. Cook, stirring now and then, until tender and the liquid has cooked off. ${riceTimerBtn(t.cook, "7 min")}`,
-      `Season with salt, plus garlic, lime, or herbs to match the meal. Leave it uncovered so it doesn't go soggy.`,
+      `Heat ${oil} tbsp avocado oil in a large skillet over medium heat. Use two pans for more than about 6 cups.`,
+      `<b>Frozen:</b> add ${cupText(cups)} straight from the bag, cover, and cook until hot. ${riceTimerBtn(5, "5 min")} Then uncover and stir a minute or two so the extra moisture cooks off.`,
+      `<b>Fresh:</b> add it, spread it out, and cook uncovered, stirring now and then, until tender. ${riceTimerBtn(6, "6 min")}`,
+      `Season with salt, plus garlic, lime, or herbs to match the meal.`,
     ].map(s => `<li>${s}</li>`).join("");
   } else {
     const cups = riceState.people * PORTION[riceState.portion].rice;
     const water = cups * t.ratio;
     const boil = Math.round(5 + Math.min(water, 12) * 0.6);
-    const total = boil + t.simmer + t.rest;
+    const total = boil + (t.soak || 0) + t.simmer + t.rest;
     const salt = fmtFrac(cups / 2, [1 / 4]) || "¼";
     result.innerHTML = `
       <div class="rice-stat"><span class="k">${escapeHtml(t.name)} rice</span><span class="v">${cupText(cups)}</span><span class="s">${fmtMetric(cups * t.g)} g dry</span></div>
       <div class="rice-stat water"><span class="k">Water</span><span class="v">${cupText(water)}</span><span class="s">${fmtMetric(water * 236.588)} ml · ${t.ratio % 1 ? fmtFrac(t.ratio, [1 / 4, 1 / 5]) : t.ratio} : 1</span></div>
-      <div class="rice-stat time wide"><span class="k">Time</span><span class="v">~${minutesText(total)}</span><span class="s">${t.simmer} min simmer + ${t.rest} min rest, plus bringing it to a boil · makes about ${cupText(cups * t.yield)} cooked</span></div>`;
+      <div class="rice-stat time wide"><span class="k">Time</span><span class="v">~${minutesText(total)}</span><span class="s">${t.soak ? t.soak + " min soak + " : ""}${t.simmer} min simmer + ${t.rest} min rest, plus bringing it to a boil · makes about ${cupText(cups * t.yield)} cooked</span></div>`;
     const list = [];
     if (t.rinse) list.push("Rinse the rice in a fine-mesh strainer under cold water until it runs mostly clear. Shake off the extra water.");
-    list.push(`Add ${cupText(cups)} rice, ${cupText(water)} water, and ${salt} tsp salt to a pot with a tight-fitting lid. Bring to a boil over high heat.`);
-    list.push(`Stir once, cover, and turn the heat to low. Simmer without lifting the lid. ${riceTimerBtn(t.simmer, t.simmer + " min")}`);
+    if (t.soak) list.push(`Put ${cupText(cups)} rinsed rice, ${cupText(water)} water, and ${salt} tsp salt in a pot and let it soak. ${riceTimerBtn(t.soak, t.soak + " min")}`);
+    list.push(t.soak
+      ? "Cover with a tight-fitting lid and bring to a boil over medium-high heat."
+      : `Add ${cupText(cups)} rice, ${cupText(water)} water, and ${salt} tsp salt to a pot with a tight-fitting lid. Bring to a boil over high heat.`);
+    list.push(t.soak
+      ? `As soon as it boils, turn the heat to low. Simmer without lifting the lid or stirring. ${riceTimerBtn(t.simmer, t.simmer + " min")}`
+      : `Stir once, cover, and turn the heat to low. Simmer without lifting the lid. ${riceTimerBtn(t.simmer, t.simmer + " min")}`);
     list.push(t.drain
       ? `Drain any water left in the pot, then cover again off the heat. ${riceTimerBtn(t.rest, t.rest + " min")}`
       : `Turn off the heat and let it sit, still covered. ${riceTimerBtn(t.rest, t.rest + " min")}`);
