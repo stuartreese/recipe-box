@@ -2370,5 +2370,34 @@
     "totalMinutes": 65,
     "timeNote": "Prep includes chilling the dough 30 minutes. Bake time assumes two sheets of 12, one after the other.",
     "added": "2026-11-15T14:49:00Z"
+  },
+  {
+    "id": "r19",
+    "mealType": "Side",
+    "title": "Roasted Sweet Potato Wedges",
+    "description": "Crispy-edged sweet potato wedges with smoked paprika and garlic — a crowd-friendly side for pulled pork or burgers.",
+    "serves": "Serves 8–9",
+    "ingredients": [
+      "5 large sweet potatoes, scrubbed (no need to peel)",
+      "3 tbsp avocado oil",
+      "1½ tsp fine sea salt",
+      "1 tsp smoked paprika",
+      "1 tsp garlic powder",
+      "Ranch or honey, for dipping (optional)"
+    ],
+    "steps": [
+      "Preheat oven to 425°F and line 2 sheet pans with parchment.",
+      "Cut each sweet potato in half lengthwise, then each half into 4 wedges (8 per potato).",
+      "Toss wedges with avocado oil, salt, smoked paprika, and garlic powder.",
+      "Spread in a single layer across both pans, cut-side down, without crowding.",
+      "Roast 25–30 minutes, flipping halfway, until tender inside and caramelized at the edges.",
+      "Serve hot with ranch or honey for dipping, if you like."
+    ],
+    "notes": "Crowding the pan steams them instead of crisping, so use two pans for a full batch. For kids, season one pan with cinnamon and a pinch of salt instead of paprika. Whole30 as written (skip the honey dip).",
+    "whole30": true,
+    "added": "2026-11-21T21:10:00Z",
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "totalMinutes": 40
   }
 ]
