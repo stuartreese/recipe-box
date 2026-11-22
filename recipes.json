@@ -2536,5 +2536,53 @@
     "prepMinutes": 20,
     "cookMinutes": 45,
     "totalMinutes": 65
+  },
+  {
+    "id": "r23",
+    "mealType": "Dinner",
+    "title": "Creamy Garlic Parmesan Chicken Pasta",
+    "description": "Seared, herb-spiced chicken thighs over pasta in a garlic, sherry, and Parmesan cream sauce with a squeeze of lemon.",
+    "serves": "Serves 6",
+    "ingredients": [
+      "For the chicken:",
+      "2 lb boneless, skinless chicken thighs (about 6)",
+      "1 tsp garlic powder",
+      "1 tsp onion powder",
+      "2 tsp paprika",
+      "1 tsp dried thyme",
+      "1 tsp dried oregano",
+      "½–1 tsp crushed red pepper (to taste)",
+      "2 tbsp olive oil",
+      "Salt and freshly cracked black pepper",
+      "For the sauce:",
+      "1 shallot, minced",
+      "4 garlic cloves, minced",
+      "¼ cup sherry (or chicken broth or dry white wine)",
+      "½ cup heavy cream",
+      "Juice of ½ lemon",
+      "½ cup grated Parmesan",
+      "1 tbsp butter",
+      "Salt and freshly cracked black pepper",
+      "To finish:",
+      "12–16 oz pasta of your choice",
+      "2 tbsp chopped flat-leaf parsley, for garnish"
+    ],
+    "steps": [
+      "Cook the pasta in a large pot of well-salted boiling water until al dente, about 10 minutes. Save ½ cup of the pasta water, then drain.",
+      "Pat the chicken thighs dry, rub with the olive oil, and season all over with the garlic powder, onion powder, paprika, thyme, oregano, crushed red pepper, salt, and pepper.",
+      "Sear the thighs in a hot skillet over medium-high heat until browned and cooked through to 175°F, 5–6 minutes per side. Set aside on a cutting board to rest.",
+      "Lower the heat to medium. In the same skillet, sauté the shallot and garlic in the drippings until soft and fragrant, 1–2 minutes.",
+      "Deglaze with the sherry, scraping up the browned bits, and simmer until reduced by half, about 2 minutes.",
+      "Stir in the cream, lemon juice, Parmesan, butter, salt, and pepper. Simmer until slightly thickened, 2–3 minutes.",
+      "Toss the pasta in the sauce, adding splashes of the reserved pasta water until it's glossy and coats the noodles.",
+      "Slice the chicken, add it to the pasta, and top with parsley."
+    ],
+    "notes": "Thighs take a few minutes longer than breasts but stay juicy and are hard to overcook. Cooking them to 175°F instead of 165°F makes them more tender. The sauce is on the light side for a full pound of pasta, so use 12 oz or double the cream and Parmesan if you like it saucier. For the kids, use ½ tsp crushed red pepper or leave it out.",
+    "whole30": false,
+    "added": "2026-11-22T22:00:00Z",
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "totalMinutes": 35,
+    "sourceName": "a recipe shared on Instagram"
   }
 ]
