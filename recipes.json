@@ -2399,5 +2399,142 @@
     "prepMinutes": 10,
     "cookMinutes": 30,
     "totalMinutes": 40
+  },
+  {
+    "id": "r20",
+    "mealType": "Side",
+    "title": "Miso-Mushroom Green Bean Gratin with Crispy Shallots",
+    "description": "Classic green bean casserole rebuilt from scratch: browned mushroom cream with a little miso, homemade crispy shallots, and a Parmesan panko crust.",
+    "serves": "Serves 10",
+    "ingredients": [
+      "2½ lb green beans, trimmed and halved",
+      "4 large shallots, thinly sliced into rings",
+      "2 tbsp all-purpose flour (for dusting shallots)",
+      "1 cup neutral oil, for frying",
+      "1 lb cremini mushrooms, sliced",
+      "4 oz shiitake mushrooms, stems removed, sliced",
+      "4 tbsp unsalted butter",
+      "4 garlic cloves, minced",
+      "1 tbsp fresh thyme leaves",
+      "3 tbsp all-purpose flour (for sauce)",
+      "1½ cups chicken broth",
+      "1½ cups heavy cream",
+      "2 tbsp white miso paste",
+      "1 tsp kosher salt",
+      "½ tsp black pepper",
+      "¾ cup panko breadcrumbs",
+      "½ cup Parmesan, finely grated",
+      "2 tbsp butter, melted (for topping)"
+    ],
+    "steps": [
+      "Boil the green beans in heavily salted water until bright green and crisp-tender, about 4 minutes. Drain, plunge into ice water, then drain and pat dry.",
+      "Toss the shallots with 2 tbsp flour. Heat the oil in a small saucepan over medium heat and fry the shallots in 2 batches, stirring, until deep golden, about 4 minutes per batch. Drain on paper towels and salt lightly. Save 1 tbsp of the shallot oil.",
+      "Melt the butter with the reserved shallot oil in a large skillet over medium-high heat. Add both mushrooms in an even layer, let them sit a few minutes to brown, then stir and cook until well browned and the liquid has cooked off, about 10 minutes.",
+      "Add the garlic and thyme and cook 1 minute. Sprinkle the 3 tbsp flour over the mushrooms and stir 1 minute. Slowly whisk in the broth and cream and simmer, stirring, until thick enough to coat a spoon, about 5 minutes.",
+      "Take the pan off the heat. Whisk the miso with a ladle of the hot sauce in a small bowl until smooth, then stir it back in. Season with salt and pepper, tasting first since miso is salty.",
+      "Preheat oven to 375°F. Fold the beans and half the crispy shallots into the sauce and spread in a buttered 9x13 baking dish. Mix the panko, Parmesan, and melted butter in a small bowl.",
+      "Bake uncovered until bubbling at the edges, about 20 minutes.",
+      "Scatter the panko mixture over the top and bake until golden, about 10 minutes. Pile the remaining crispy shallots on top just before serving."
+    ],
+    "notes": "Make ahead for travel: blanch the beans, fry the shallots, and make the sauce up to 2 days ahead. Assemble in a foil pan and refrigerate. Pack the shallots and panko mix in separate airtight containers. If baking straight from the fridge, add 10 minutes to the first bake. Tastes familiar enough for traditionalists, but noticeably richer than the canned-soup version.",
+    "whole30": false,
+    "added": "2026-11-22T18:35:00Z",
+    "tags": [
+      "Holiday"
+    ],
+    "prepMinutes": 20,
+    "cookMinutes": 55,
+    "totalMinutes": 75
+  },
+  {
+    "id": "r21",
+    "mealType": "Side",
+    "title": "Gruyère & Caramelized Onion Green Bean Bake",
+    "description": "French onion soup meets green bean casserole: sweet caramelized onions and sherry in a Gruyère cream sauce, topped with crispy leeks.",
+    "serves": "Serves 10",
+    "ingredients": [
+      "2½ lb green beans, trimmed and halved",
+      "2 large yellow onions, thinly sliced",
+      "2 tbsp unsalted butter (for onions)",
+      "¼ cup dry sherry",
+      "3 garlic cloves, minced",
+      "3 tbsp unsalted butter (for sauce)",
+      "3 tbsp all-purpose flour",
+      "1½ cups whole milk",
+      "1 cup heavy cream",
+      "4 oz Gruyère, grated (for sauce)",
+      "1 tsp Dijon mustard",
+      "1 tsp fresh thyme leaves",
+      "Pinch of ground nutmeg",
+      "1 tsp kosher salt",
+      "½ tsp black pepper",
+      "2 oz Gruyère, grated (for topping)",
+      "2 leeks, white and light green parts, cut into thin 2-inch strips",
+      "½ cup neutral oil, for frying"
+    ],
+    "steps": [
+      "Melt 2 tbsp butter in a large skillet over medium-low heat. Add the onions and a pinch of salt and cook, stirring every few minutes, until deep golden and jammy, about 35 minutes. Add a splash of water if they start to stick.",
+      "Stir in the garlic for 30 seconds, then add the sherry and scrape up the browned bits. Cook until the sherry is mostly evaporated, about 2 minutes. Set the onions aside.",
+      "While the onions cook, boil the green beans in heavily salted water until crisp-tender, about 4 minutes. Drain, plunge into ice water, drain, and pat dry.",
+      "Melt 3 tbsp butter in a saucepan over medium heat, whisk in the flour, and cook 1 minute. Slowly whisk in the milk and cream and simmer, whisking, until thickened, about 5 minutes.",
+      "Off the heat, stir in 4 oz Gruyère until melted, then the Dijon, thyme, nutmeg, salt, and pepper.",
+      "Rinse and thoroughly dry the leeks. Heat the oil in a small skillet over medium-high and fry the leeks in batches until golden and crisp, 1 to 2 minutes per batch. Drain on paper towels and salt lightly.",
+      "Preheat oven to 375°F. Fold the beans and onions into the sauce and spread in a buttered 9x13 dish. Top with the remaining Gruyère and bake until bubbling and browned, about 25 minutes.",
+      "Pile the crispy leeks on top right before serving."
+    ],
+    "notes": "Caramelize the onions up to 3 days ahead. For travel, assemble in a foil pan without the top cheese and refrigerate. Add the Gruyère and bake on-site, then top with the leeks, packed separately. Cheesy and sweet with no canned-soup flavor, so it wins over people who don't usually eat green bean casserole.",
+    "whole30": false,
+    "added": "2026-11-22T18:35:00Z",
+    "tags": [
+      "Holiday"
+    ],
+    "prepMinutes": 15,
+    "cookMinutes": 75,
+    "totalMinutes": 90,
+    "timeNote": "Most of the time is caramelizing the onions, which can be done days ahead."
+  },
+  {
+    "id": "r22",
+    "mealType": "Side",
+    "title": "Brown Butter Green Beans with Smoked Gouda Cream & Hazelnuts",
+    "description": "A deconstructed green bean casserole: beans and roasted mushrooms over smoked gouda cream, finished with brown butter, toasted hazelnuts, and crispy shallots.",
+    "serves": "Serves 10",
+    "ingredients": [
+      "2½ lb thin green beans (haricots verts), trimmed",
+      "12 oz cremini mushrooms, quartered",
+      "2 tbsp olive oil",
+      "½ cup hazelnuts",
+      "3 large shallots, thinly sliced into rings",
+      "1 tbsp all-purpose flour (for dusting shallots)",
+      "¾ cup neutral oil, for frying",
+      "1½ cups heavy cream",
+      "1 garlic clove, grated",
+      "6 oz smoked gouda, finely grated",
+      "1 tsp cornstarch",
+      "6 tbsp unsalted butter",
+      "1 lemon, zested",
+      "1 tsp kosher salt",
+      "½ tsp black pepper",
+      "½ tsp flaky sea salt, to finish"
+    ],
+    "steps": [
+      "Toast the hazelnuts on a sheet pan at 350°F until fragrant and the skins crack, about 10 minutes. Rub in a towel to remove most of the skins, then roughly chop.",
+      "Raise the oven to 425°F. Toss the mushrooms with olive oil and a pinch of salt and roast until browned and crisp-edged, about 20 minutes, stirring once.",
+      "Toss the shallots with the flour. Fry in the neutral oil over medium heat in 2 batches until deep golden, about 4 minutes per batch. Drain on paper towels and salt lightly.",
+      "Simmer the cream with the garlic in a saucepan until slightly reduced, about 5 minutes. Toss the gouda with the cornstarch, then whisk it into the cream off the heat a handful at a time until smooth. Season with half the salt and keep warm on low.",
+      "Boil the green beans in heavily salted water until crisp-tender, about 3 minutes. Drain well.",
+      "In a large skillet over medium heat, melt the butter and keep swirling until it foams, smells nutty, and the milk solids turn golden brown, about 5 minutes. Stir in the hazelnuts.",
+      "Add the beans and mushrooms to the skillet and toss in the brown butter until hot and glossy. Season with the remaining salt and the pepper.",
+      "Spread the gouda cream across a large platter. Pile the beans, mushrooms, and hazelnuts on top, then finish with the crispy shallots, lemon zest, and flaky salt."
+    ],
+    "notes": "Best assembled right before serving. To make ahead, toast the nuts, fry the shallots, roast the mushrooms, and blanch the beans; pack separately and reheat the gouda cream gently on the stove. The most impressive presentation of the three, but the furthest from a traditional casserole.",
+    "whole30": false,
+    "added": "2026-11-22T18:35:00Z",
+    "tags": [
+      "Holiday"
+    ],
+    "prepMinutes": 20,
+    "cookMinutes": 45,
+    "totalMinutes": 65
   }
 ]
