@@ -2582,7 +2582,6 @@
     "added": "2026-11-22T22:00:00Z",
     "prepMinutes": 10,
     "cookMinutes": 25,
-    "totalMinutes": 35,
-    "sourceName": "a recipe shared on Instagram"
+    "totalMinutes": 35
   }
 ]
