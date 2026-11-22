@@ -472,6 +472,61 @@ a.source-link:hover { text-decoration: underline; }
 
 .empty { text-align: center; padding: 50px 20px; color: var(--ink-soft); font-size: 14px; }
 .empty strong { display: block; font-family: var(--font-display); font-size: 19px; color: var(--ink); margin-bottom: 6px; font-weight: 600; }
+.timer-dock {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 65; display: flex; flex-direction: column; gap: 6px; width: min(360px, calc(100% - 32px));
+}
+.dock-item {
+  display: flex; align-items: center; gap: 10px; background: var(--ink); color: var(--paper);
+  border-radius: 999px; padding: 7px 6px 7px 16px; box-shadow: 0 8px 24px var(--shadow); font-size: 13px;
+}
+.dock-time { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 44px; color: var(--gold); }
+.dock-ctx { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dock-x {
+  width: 30px; height: 30px; border-radius: 999px; border: none; background: transparent; color: inherit;
+  font-size: 18px; line-height: 1; cursor: pointer; opacity: 0.75;
+}
+.dock-x:hover { opacity: 1; }
+.alarm {
+  position: fixed; inset: 0; z-index: 90; background: rgba(20,17,13,0.6); display: grid; place-items: center;
+  padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
+}
+.alarm-card {
+  width: 100%; max-width: 340px; background: var(--card); border-radius: 16px; padding: 28px 22px 20px; text-align: center;
+  border: 3px solid var(--brick); animation: alarmPulse 1.6s ease-in-out infinite;
+}
+@keyframes alarmPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(168,68,46,0.55); } 50% { box-shadow: 0 0 0 16px rgba(168,68,46,0); } }
+.alarm-bell { font-size: 52px; line-height: 1; animation: ring 1.6s ease-in-out infinite; transform-origin: 50% 10%; }
+@keyframes ring { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-16deg); } 20%, 40% { transform: rotate(16deg); } }
+@media (prefers-reduced-motion: reduce) { .alarm-card, .alarm-bell { animation: none; } }
+.alarm-card h2 { font-family: var(--font-display); font-size: 28px; margin: 10px 0 4px; }
+.alarm-ctx { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+.alarm-len { font-size: 13px; color: var(--ink-soft); margin: 0 0 20px; }
+.alarm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.alarm-actions button { font-family: var(--font-body); font-size: 16px; font-weight: 700; border-radius: 10px; padding: 14px; cursor: pointer; }
+.ing-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 22px 0 4px; }
+.ing-head h3 { margin: 0 !important; }
+.scaler { display: inline-flex; align-items: center; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; }
+.scaler button {
+  width: 38px; height: 34px; border: none; background: transparent; color: var(--ink); font-size: 18px; cursor: pointer;
+  font-family: var(--font-body); -webkit-tap-highlight-color: transparent;
+}
+.scaler button:active { background: var(--sage-soft); }
+.scaler button:disabled { color: var(--rule); cursor: default; }
+.scaler output { padding: 0 6px; font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ing-hint { display: block; margin: 0 0 8px; }
+.scale-note { font-size: 12.5px; color: var(--brick); background: rgba(168,68,46,0.08); border-radius: 6px; padding: 8px 10px; margin: 0 0 10px; line-height: 1.4; }
+.edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.edit-form select {
+  width: 100%; font-family: var(--font-body); font-size: 16px; color: var(--ink); background: var(--card);
+  border: 1px solid var(--rule); border-radius: 4px; padding: 9px 11px; text-transform: none; letter-spacing: 0; font-weight: 400;
+}
+.edit-tags { border: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.edit-tags legend { font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; padding: 0; }
+.edit-form label.check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.edit-form label.check input { width: 18px; height: 18px; accent-color: var(--sage); }
+.edit-tags input[type="text"] { flex: 1 1 100%; }
+.field-hint { display: block; font-size: 12px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink-soft); }
 </style>
 
 </head>
@@ -593,6 +648,21 @@ a.source-link:hover { text-decoration: underline; }
   </div>
 </div>
 
+<div class="timer-dock" id="timerDock" hidden aria-live="polite" aria-label="Running timers"></div>
+
+<div class="alarm" id="alarm" role="alertdialog" aria-modal="true" aria-labelledby="alarmTitle" hidden>
+  <div class="alarm-card">
+    <div class="alarm-bell" aria-hidden="true">⏰</div>
+    <h2 id="alarmTitle">Time's up</h2>
+    <p class="alarm-ctx" id="alarmCtx"></p>
+    <p class="alarm-len" id="alarmLen"></p>
+    <div class="alarm-actions">
+      <button type="button" class="btn-secondary" id="alarmSnooze">+1 min</button>
+      <button type="button" class="btn-danger" id="alarmStop">Stop</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" hidden>
   <span id="toastText"></span>
   <button type="button" id="toastUndo">Undo</button>
@@ -637,8 +707,8 @@ function escapeHtml(str) {
 }
 
 /* ---------- Tap-to-convert measurements ---------- */
-const FRAC = { "½": 1/2, "⅓": 1/3, "⅔": 2/3, "¼": 1/4, "¾": 3/4, "⅛": 1/8 };
-const QTY_RE = /^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?\s?[½⅓⅔¼¾⅛]|\d+(?:\.\d+)?|[½⅓⅔¼¾⅛])\s*(fl\.? oz|cups?|tablespoons?|tbsp|teaspoons?|tsp|ounces?|oz|pounds?|lbs?|kilograms?|kg|grams?|g|milliliters?|ml|liters?|l)\b\.?/i;
+const FRAC = { "½": 1/2, "⅓": 1/3, "⅔": 2/3, "¼": 1/4, "¾": 3/4, "⅛": 1/8, "⅜": 3/8, "⅝": 5/8, "⅞": 7/8 };
+const QTY_RE = /^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?\s?[½⅓⅔¼¾⅛⅜⅝⅞]|\d+(?:\.\d+)?|[½⅓⅔¼¾⅛⅜⅝⅞])\s*(fl\.? oz|cups?|tablespoons?|tbsp|teaspoons?|tsp|ounces?|oz|pounds?|lbs?|kilograms?|kg|grams?|g|milliliters?|ml|liters?|l)\b\.?/i;
 const UNIT_ALIAS = { cup: "cup", cups: "cup", tablespoon: "tbsp", tablespoons: "tbsp", tbsp: "tbsp", teaspoon: "tsp", teaspoons: "tsp", tsp: "tsp",
   "fl oz": "floz", "fl. oz": "floz", ounce: "oz", ounces: "oz", oz: "oz", pound: "lb", pounds: "lb", lb: "lb", lbs: "lb",
   kilogram: "kg", kilograms: "kg", kg: "kg", gram: "g", grams: "g", g: "g", milliliter: "ml", milliliters: "ml", ml: "ml", liter: "l", liters: "l", l: "l" };
@@ -658,7 +728,7 @@ function parseQty(s) {
   s = s.trim();
   let m = s.match(/^(\d+)\s+(\d+)\/(\d+)$/); if (m) return +m[1] + m[2] / m[3];
   m = s.match(/^(\d+)\/(\d+)$/); if (m) return m[1] / m[2];
-  m = s.match(/^(\d+(?:\.\d+)?)?\s?([½⅓⅔¼¾⅛])$/); if (m) return (m[1] ? +m[1] : 0) + FRAC[m[2]];
+  m = s.match(/^(\d+(?:\.\d+)?)?\s?([½⅓⅔¼¾⅛⅜⅝⅞])$/); if (m) return (m[1] ? +m[1] : 0) + FRAC[m[2]];
   return parseFloat(s);
 }
 function fmtFrac(v, steps) {
@@ -735,7 +805,7 @@ function renderIngredient(text) {
 }
 
 function parseDuration(text) {
-  const m = text.match(/(\d+)(?:\s*(?:-|–|to)\s*(\d+))?\s*(hours?|hrs?|minutes?|mins?)\b/i);
+  const m = text.match(/(\d+)(?:\s*(?:-|–|to)\s*(\d+))?\s*(?:more\s+)?(hours?|hrs?|minutes?|mins?)\b/i);
   if (!m) return null;
   const a = parseInt(m[1], 10);
   const b = m[2] ? parseInt(m[2], 10) : a;
@@ -768,43 +838,146 @@ function estimateTotalTime(steps) {
   return found ? `~${formatDurationLabel(total)}` : null;
 }
 
-const activeTimers = new Set();
+/* ---------- Timers: tracked by end time, keep running after a recipe closes ---------- */
+const timers = new Map(); // key -> { end, seconds, label, ctx, done, ack }
+let tickId = null, alarmKey = null, audioCtx = null, beepId = null, buzzId = null, flashId = null;
+const baseTitle = document.title;
 
-function resetTimerBtn(btn) {
-  delete btn.dataset.running;
-  btn.classList.remove("running", "done");
-  btn.textContent = `⏱ ${btn.dataset.label}`;
+function timerBtnHtml(key, seconds, label, ctx) {
+  return `<button class="timer-btn" type="button" data-key="${escapeHtml(key)}" data-seconds="${seconds}" data-label="${escapeHtml(label)}" data-ctx="${escapeHtml(ctx)}">⏱ ${escapeHtml(label)}</button>`;
 }
-
+function remainingSec(t) { return Math.max(0, Math.ceil((t.end - Date.now()) / 1000)); }
+function clockText(sec) {
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
+}
+function syncTimerButtons() {
+  document.querySelectorAll(".timer-btn[data-key]").forEach(btn => {
+    const t = timers.get(btn.dataset.key);
+    btn.classList.toggle("running", !!t && !t.done);
+    btn.classList.toggle("done", !!t && t.done);
+    btn.textContent = !t ? `⏱ ${btn.dataset.label}` : t.done ? "Done ✓" : clockText(remainingSec(t));
+    btn.setAttribute("aria-label", !t ? `Start ${btn.dataset.label} timer` : t.done ? "Timer done. Tap to clear" : `Cancel timer, ${clockText(remainingSec(t))} left`);
+  });
+}
 function startTimer(btn) {
-  let remaining = parseInt(btn.dataset.seconds, 10);
-  btn.dataset.running = "1";
-  btn.classList.add("running");
-  btn.classList.remove("done");
-  btn.textContent = formatTime(remaining);
-  const id = setInterval(() => {
-    remaining--;
-    if (remaining <= 0) {
-      clearInterval(id);
-      activeTimers.delete(id);
-      delete btn.dataset.running;
-      btn.classList.remove("running");
-      btn.classList.add("done");
-      btn.textContent = "Done";
-      if (navigator.vibrate) { try { navigator.vibrate([200, 100, 200]); } catch (e) {} }
-      return;
-    }
-    btn.textContent = formatTime(remaining);
-  }, 1000);
-  btn.dataset.intervalId = id;
-  activeTimers.add(id);
+  unlockAudio();
+  askNotify();
+  const seconds = parseInt(btn.dataset.seconds, 10);
+  timers.set(btn.dataset.key, { end: Date.now() + seconds * 1000, seconds, label: btn.dataset.label, ctx: btn.dataset.ctx, done: false, ack: false });
+  ensureTick(); refreshTimers(); updateWake();
+}
+function cancelTimer(key) {
+  timers.delete(key);
+  if (alarmKey === key) stopAlarm(true);
+  refreshTimers(); updateWake();
+}
+function ensureTick() { if (!tickId) tickId = setInterval(tick, 500); }
+function tick() {
+  let running = 0;
+  timers.forEach((t, key) => {
+    if (t.done) return;
+    if (Date.now() >= t.end) { t.done = true; if (!alarmKey) fireAlarm(key); }
+    else running++;
+  });
+  if (!running && tickId) { clearInterval(tickId); tickId = null; }
+  refreshTimers();
+}
+function refreshTimers() { syncTimerButtons(); renderDock(); }
+
+/* Floating dock of running timers */
+function renderDock() {
+  const dock = document.getElementById("timerDock");
+  const live = [...timers.entries()].filter(([, t]) => !t.done).sort((a, b) => a[1].end - b[1].end);
+  const keys = live.map(([k]) => k).join("|");
+  if (dock.dataset.keys !== keys) {
+    dock.dataset.keys = keys;
+    dock.innerHTML = live.map(([k, t]) =>
+      `<div class="dock-item" data-key="${escapeHtml(k)}"><span class="dock-time"></span><span class="dock-ctx">${escapeHtml(t.ctx)}</span><button type="button" class="dock-x" data-cancel="${escapeHtml(k)}" aria-label="Cancel ${escapeHtml(t.ctx)} timer">×</button></div>`).join("");
+  }
+  dock.hidden = live.length === 0;
+  dock.querySelectorAll(".dock-item").forEach(el => {
+    const t = timers.get(el.dataset.key);
+    if (t) el.querySelector(".dock-time").textContent = clockText(remainingSec(t));
+  });
 }
 
-function clearAllTimers(panel) {
-  activeTimers.forEach(id => clearInterval(id));
-  activeTimers.clear();
-  if (panel) panel.querySelectorAll(".timer-btn").forEach(resetTimerBtn);
+/* Alarm: on-screen alert, repeating chime, vibration, tab title flash */
+function unlockAudio() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    g.gain.value = 0; o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.02);
+  } catch (e) { /* no audio */ }
 }
+function chime() {
+  if (!audioCtx) return;
+  try {
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    [[0, 880], [0.22, 880], [0.44, 1175]].forEach(([d, f]) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, now + d);
+      g.gain.exponentialRampToValueAtTime(0.5, now + d + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + d + 0.2);
+      o.connect(g); g.connect(audioCtx.destination); o.start(now + d); o.stop(now + d + 0.22);
+    });
+  } catch (e) { /* ignore */ }
+}
+function askNotify() {
+  try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
+}
+function fireAlarm(key) {
+  const t = timers.get(key);
+  if (!t) return;
+  alarmKey = key;
+  document.getElementById("alarmCtx").textContent = t.ctx;
+  document.getElementById("alarmLen").textContent = `${t.label} timer`;
+  document.getElementById("alarm").hidden = false;
+  document.getElementById("alarmStop").focus();
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  chime(); clearInterval(beepId); beepId = setInterval(chime, 1600);
+  const buzz = () => { try { navigator.vibrate && navigator.vibrate([400, 150, 400]); } catch (e) {} };
+  buzz(); clearInterval(buzzId); buzzId = setInterval(buzz, 1600);
+  let on = false; clearInterval(flashId);
+  flashId = setInterval(() => { on = !on; document.title = on ? "⏰ Time's up!" : baseTitle; }, 900);
+  setTimeout(() => { if (alarmKey === key) { clearInterval(beepId); clearInterval(buzzId); } }, 3 * 60 * 1000);
+  try {
+    if (document.hidden && "Notification" in window && Notification.permission === "granted") new Notification("⏰ Time's up", { body: t.ctx });
+  } catch (e) { /* not supported here */ }
+}
+function stopAlarm(silentOnly) {
+  clearInterval(beepId); clearInterval(buzzId); clearInterval(flashId);
+  beepId = buzzId = flashId = null;
+  document.title = baseTitle;
+  try { navigator.vibrate && navigator.vibrate(0); } catch (e) {}
+  try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch (e) {}
+  const t = timers.get(alarmKey);
+  if (t && !silentOnly) t.ack = true;
+  alarmKey = null;
+  document.getElementById("alarm").hidden = true;
+  // Another timer finished meanwhile? Show it next.
+  const next = [...timers.entries()].find(([, x]) => x.done && !x.ack);
+  if (next) fireAlarm(next[0]);
+}
+document.getElementById("alarmStop").addEventListener("click", () => { stopAlarm(); refreshTimers(); updateWake(); });
+document.getElementById("alarmSnooze").addEventListener("click", () => {
+  const t = timers.get(alarmKey);
+  if (t) { t.end = Date.now() + 60 * 1000; t.done = false; t.ack = false; t.label = "1 min"; }
+  stopAlarm(true); ensureTick(); refreshTimers();
+});
+document.addEventListener("click", e => {
+  const x = e.target.closest(".dock-x");
+  if (x) { cancelTimer(x.dataset.cancel); return; }
+  const btn = e.target.closest(".timer-btn[data-key]");
+  if (!btn) return;
+  e.stopPropagation();
+  if (timers.has(btn.dataset.key)) cancelTimer(btn.dataset.key); else startTimer(btn);
+});
+// Phones pause pages in the background; catch up the moment the app is visible again.
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { tick(); updateWake(); } });
 
 function isHeading(s) { return /:$/.test(s) && s.length < 60; }
 function totalSeconds(r) {
@@ -1134,8 +1307,9 @@ function cupText(v) {
   return `${q} ${unitText("cup", q)}`;
 }
 function minutesText(m) { return formatDurationLabel(m * 60); }
-function riceTimerBtn(min, label) {
-  return `<button class="timer-btn" type="button" data-seconds="${min * 60}" data-label="${label}" aria-label="Start ${label} timer">⏱ ${label}</button>`;
+function riceTimerBtn(min, label, what) {
+  const t = RICE.find(r => r.id === riceState.type) || RICE[0];
+  return timerBtnHtml(`rice:${t.id}:${what}`, min * 60, label, `${t.name}${t.cauli ? "" : " rice"} · ${what}`);
 }
 
 function renderRice() {
@@ -1149,7 +1323,6 @@ function renderRice() {
 
   const result = document.getElementById("riceResult");
   const steps = document.getElementById("riceSteps");
-  clearAllTimers(null);
   if (t.cauli) {
     const cups = riceState.people * PORTION[riceState.portion].cauli;
     const grams = cups * t.gPerCup;
@@ -1161,8 +1334,8 @@ function renderRice() {
     const oil = fmtFrac(Math.max(1, cups / 3), [1 / 2]);
     steps.innerHTML = [
       `Heat ${oil} tbsp avocado oil in a large skillet over medium heat. Use two pans for more than about 6 cups.`,
-      `<b>Frozen:</b> add ${cupText(cups)} straight from the bag, cover, and cook until hot. ${riceTimerBtn(5, "5 min")} Then uncover and stir a minute or two so the extra moisture cooks off.`,
-      `<b>Fresh:</b> add it, spread it out, and cook uncovered, stirring now and then, until tender. ${riceTimerBtn(6, "6 min")}`,
+      `<b>Frozen:</b> add ${cupText(cups)} straight from the bag, cover, and cook until hot. ${riceTimerBtn(5, "5 min", "frozen")} Then uncover and stir a minute or two so the extra moisture cooks off.`,
+      `<b>Fresh:</b> add it, spread it out, and cook uncovered, stirring now and then, until tender. ${riceTimerBtn(6, "6 min", "fresh")}`,
       `Season with salt, plus garlic, lime, or herbs to match the meal.`,
     ].map(s => `<li>${s}</li>`).join("");
   } else {
@@ -1177,27 +1350,23 @@ function renderRice() {
       <div class="rice-stat time wide"><span class="k">Time</span><span class="v">~${minutesText(total)}</span><span class="s">${t.soak ? t.soak + " min soak + " : ""}${t.simmer} min simmer + ${t.rest} min rest, plus bringing it to a boil · makes about ${cupText(cups * t.yield)} cooked</span></div>`;
     const list = [];
     if (t.rinse) list.push("Rinse the rice in a fine-mesh strainer under cold water until it runs mostly clear. Shake off the extra water.");
-    if (t.soak) list.push(`Put ${cupText(cups)} rinsed rice, ${cupText(water)} water, and ${salt} tsp salt in a pot and let it soak. ${riceTimerBtn(t.soak, t.soak + " min")}`);
+    if (t.soak) list.push(`Put ${cupText(cups)} rinsed rice, ${cupText(water)} water, and ${salt} tsp salt in a pot and let it soak. ${riceTimerBtn(t.soak, t.soak + " min", "soak")}`);
     list.push(t.soak
       ? "Cover with a tight-fitting lid and bring to a boil over medium-high heat."
       : `Add ${cupText(cups)} rice, ${cupText(water)} water, and ${salt} tsp salt to a pot with a tight-fitting lid. Bring to a boil over high heat.`);
     list.push(t.soak
-      ? `As soon as it boils, turn the heat to low. Simmer without lifting the lid or stirring. ${riceTimerBtn(t.simmer, t.simmer + " min")}`
-      : `Stir once, cover, and turn the heat to low. Simmer without lifting the lid. ${riceTimerBtn(t.simmer, t.simmer + " min")}`);
+      ? `As soon as it boils, turn the heat to low. Simmer without lifting the lid or stirring. ${riceTimerBtn(t.simmer, t.simmer + " min", "simmer")}`
+      : `Stir once, cover, and turn the heat to low. Simmer without lifting the lid. ${riceTimerBtn(t.simmer, t.simmer + " min", "simmer")}`);
     list.push(t.drain
-      ? `Drain any water left in the pot, then cover again off the heat. ${riceTimerBtn(t.rest, t.rest + " min")}`
-      : `Turn off the heat and let it sit, still covered. ${riceTimerBtn(t.rest, t.rest + " min")}`);
+      ? `Drain any water left in the pot, then cover again off the heat. ${riceTimerBtn(t.rest, t.rest + " min", "rest")}`
+      : `Turn off the heat and let it sit, still covered. ${riceTimerBtn(t.rest, t.rest + " min", "rest")}`);
     list.push("Fluff with a fork and serve.");
     if (cups > 4) list.push("Big batch: use a wide pot so the rice is no more than about 2 inches deep, and add 2–3 minutes to the simmer if the center is still firm.");
     steps.innerHTML = list.map(s => `<li>${s}</li>`).join("");
   }
   const note = document.getElementById("riceNote");
   note.hidden = !t.note; note.textContent = t.note || "";
-  steps.querySelectorAll(".timer-btn").forEach(btn => btn.addEventListener("click", () => {
-    if (btn.dataset.running === "1") {
-      clearInterval(parseInt(btn.dataset.intervalId, 10)); activeTimers.delete(parseInt(btn.dataset.intervalId, 10)); resetTimerBtn(btn);
-    } else startTimer(btn);
-  }));
+  syncTimerButtons();
   store.set("recipeBox.rice", riceState);
 }
 function openRice() {
@@ -1211,8 +1380,7 @@ function openRice() {
 function closeRice() {
   document.getElementById("riceOverlay").classList.remove("show");
   document.body.style.overflow = "";
-  clearAllTimers(document.getElementById("riceSteps"));
-  releaseWake();
+  updateWake();
   menuBtn.focus();
 }
 document.getElementById("openRice").addEventListener("click", openRice);
@@ -1242,17 +1410,105 @@ async function releaseWake() {
     if (wakeLock) { await wakeLock.release(); wakeLock = null; }
   } catch (e) { /* ignore */ }
 }
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && document.getElementById("detailOverlay").classList.contains("show")) {
-    requestWake();
+function updateWake() {
+  const open = document.getElementById("detailOverlay").classList.contains("show") ||
+    document.getElementById("riceOverlay").classList.contains("show");
+  const running = [...timers.values()].some(t => !t.done);
+  if (open || running) { if (!wakeLock) requestWake(); } else releaseWake();
+}
+
+/* ---------- Serving scaler ---------- */
+const QP = "\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:\\.\\d+)?\\s?[½⅓⅔¼¾⅛⅜⅝⅞]|\\d+(?:\\.\\d+)?|[½⅓⅔¼¾⅛⅜⅝⅞]";
+const LEAD_RE = new RegExp(`^(${QP})(?:(\\s*(?:–|-|to)\\s*)(${QP}))?(?=[\\s(,]|$)`);
+const MULTS = [0.5, 1, 1.5, 2, 3, 4];
+let scale = { id: null, n: null, f: 1 };
+
+function servesBase(r) {
+  const m = (r.serves || "").match(/\d+(?:\.\d+)?(?:\s?[½⅓⅔¼¾⅛])?/);
+  if (!m || /[½⅓⅔¼¾⅛.]/.test(m[0])) return null;
+  const n = parseInt(m[0], 10);
+  return n >= 2 ? n : null;
+}
+function servesStep(base) { return base >= 12 ? Math.max(1, Math.round(base / 4)) : 1; }
+function fmtScaled(v, rest) {
+  if (/^\s*(g|grams?|ml|milliliters?)\b/i.test(rest)) return fmtMetric(v);
+  if (/^\s*(large |medium |small )?eggs?\b/i.test(rest)) return String(Math.max(1, Math.round(v)));
+  if (v >= 20) return String(Math.round(v));
+  if (v >= 5) return fmtFrac(v, [1 / 2]);
+  if (v >= 1) return fmtFrac(v, [1 / 4, 1 / 3]);
+  if (v < 0.19) return "⅛";
+  return fmtFrac(v, [1 / 4, 1 / 3]);
+}
+function singular(q) { return q === "1" || /^[⅛¼⅓⅜½⅝⅔¾⅞]$/.test(q); }
+function scaleIngredient(text, f) {
+  if (f === 1 || isHeading(text)) return text;
+  const m = text.match(LEAD_RE);
+  if (!m) return text;
+  let rest = text.slice(m[0].length);
+  const a = fmtScaled(parseQty(m[1]) * f, rest);
+  const b = m[3] ? fmtScaled(parseQty(m[3]) * f, rest) : null;
+  const last = b || a;
+  rest = rest.replace(/^(\s*\S+\s*\()(\d+(?:\.\d+)?)(\s*(?:g|ml)\))/i, (x, pre, n, post) => pre + fmtMetric(parseFloat(n) * f) + post)
+             .replace(/^(\s*)(cups?)\b/i, (x, sp) => sp + (singular(last) ? "cup" : "cups"))
+             .replace(/^(\s*)(eggs?)\b/i, (x, sp) => sp + (last === "1" ? "egg" : "eggs"))
+             .replace(/^(\s*)(large|medium|small)\s+(eggs?)\b/i, (x, sp, sz) => `${sp}${sz} ${last === "1" ? "egg" : "eggs"}`);
+  return a + (b ? m[2] + b : "") + rest;
+}
+function scaledServes(r) {
+  const base = servesBase(r);
+  if (!base) return scale.f === 1 ? r.serves || "" : `${fmtFrac(scale.f, [1 / 2]) || scale.f}× batch`;
+  if (scale.n === base) return r.serves;
+  if (/^serves/i.test(r.serves)) return `Serves ${scale.n}`;
+  return r.serves.replace(/\d+(?:\s*[–-]\s*\d+)?/, String(scale.n));
+}
+function renderScaler(r) {
+  const base = servesBase(r);
+  const label = document.getElementById("scaleLabel");
+  if (!label) return;
+  label.textContent = scaledServes(r) || "1× batch";
+  const minus = document.getElementById("scaleMinus"), plus = document.getElementById("scalePlus");
+  if (base) {
+    const step = servesStep(base);
+    minus.disabled = scale.n - step < step; plus.disabled = scale.n + step > base * 6;
+  } else {
+    const i = MULTS.indexOf(scale.f);
+    minus.disabled = i <= 0; plus.disabled = i >= MULTS.length - 1;
   }
-});
+  document.getElementById("scaleReset").hidden = scale.f === 1;
+  document.getElementById("scaleNote").hidden = scale.f === 1;
+  document.getElementById("ingList").innerHTML = r.ingredients.map(i => renderIngredient(scaleIngredient(i, scale.f))).join("");
+}
+function stepScale(r, dir) {
+  const base = servesBase(r);
+  if (base) {
+    const step = servesStep(base);
+    scale.n = Math.min(base * 6, Math.max(step, scale.n + dir * step));
+    scale.f = scale.n / base;
+  } else {
+    const i = Math.min(MULTS.length - 1, Math.max(0, MULTS.indexOf(scale.f) + dir));
+    scale.f = MULTS[i];
+  }
+  renderScaler(r);
+}
+
+/* ---------- Recipe view ---------- */
+function stepsHtml(r) {
+  let n = 0;
+  return r.steps.map((s, idx) => {
+    if (isHeading(s)) return `<li class="list-head">${escapeHtml(s.replace(/:$/, ""))}</li>`;
+    n++;
+    const dur = parseDuration(s);
+    const btn = dur ? timerBtnHtml(`${r.id}:${idx}`, dur.seconds, dur.label, `${r.title} · step ${n}`) : "";
+    return `<li value="${n}"><span class="step-text">${escapeHtml(s)}</span>${btn}</li>`;
+  }).join("");
+}
 
 function openDetail(id) {
   const r = recipes.find(x => x.id === id);
   if (!r) return;
   const panel = document.getElementById("detailPanel");
-  clearAllTimers(null);
+  const base = servesBase(r);
+  if (scale.id !== id) scale = { id, n: base, f: 1 };
   panel.innerHTML = `
     <button class="close" aria-label="Close">&times;</button>
     <h2>${escapeHtml(r.title)}</h2>
@@ -1263,99 +1519,167 @@ function openDetail(id) {
     ${timeHtml(r)}
     <div class="action-bar">
       ${removed.has(r.id) ? "" : votesHtml(r)}
-      ${edits[r.id] ? `<span class="edited-note">Edited</span>` : ""}
+      ${edits[r.id] ? `<span class="edited-note">Edited</span><button type="button" class="text-btn" id="copyEdit">Copy changes</button>` : ""}
       <button type="button" class="edit-btn" id="editBtn">
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.5 2.5l3 3L5 14H2v-3l8.5-8.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
         Edit
       </button>
     </div>
-    <form class="edit-form" id="editForm" hidden>
-      <label>Name<input type="text" id="editTitle" autocomplete="off" maxlength="120"></label>
-      <label>Description<textarea id="editDesc" maxlength="300"></textarea></label>
+    <div id="editMount"></div>
+    <div id="viewBody">
+      <div class="desc-text">${escapeHtml(r.description || "")}</div>
+      <div class="ing-head">
+        <h3>Ingredients</h3>
+        <div class="scaler" role="group" aria-label="Adjust servings">
+          <button type="button" id="scaleMinus" aria-label="Fewer servings">−</button>
+          <output id="scaleLabel" aria-live="polite"></output>
+          <button type="button" id="scalePlus" aria-label="More servings">+</button>
+        </div>
+      </div>
+      <p class="h3-hint ing-hint">Tap an amount to convert units. <button type="button" class="text-btn" id="scaleReset" hidden>Reset servings</button></p>
+      <p class="scale-note" id="scaleNote" hidden>Ingredients are scaled. Amounts in the steps, pan sizes, and times are for the original recipe.</p>
+      <ul id="ingList"></ul>
+      <h3>Steps</h3>
+      <ol class="steps-list">${stepsHtml(r)}</ol>
+      ${r.notes ? `<div class="notes-text">${escapeHtml(r.notes)}</div>` : ""}
+      ${r.source ? `<a class="source-link" href="${escapeHtml(r.source)}" target="_blank" rel="noopener">View original recipe ↗</a>`
+        : r.sourceName ? `<div class="source-link">From ${escapeHtml(r.sourceName)}</div>` : ""}
+    </div>
+  `;
+  panel.querySelector(".close").addEventListener("click", closeDetail);
+  panel.querySelector("#ingList").addEventListener("click", e => {
+    const btn = e.target.closest(".qty"); if (!btn) return;
+    const opts = JSON.parse(decodeURIComponent(btn.dataset.opts));
+    const next = (parseInt(btn.dataset.idx, 10) + 1) % opts.length;
+    btn.dataset.idx = next; btn.textContent = opts[next];
+    btn.classList.toggle("converted", next !== 0);
+  });
+  panel.querySelector("#scaleMinus").addEventListener("click", () => stepScale(r, -1));
+  panel.querySelector("#scalePlus").addEventListener("click", () => stepScale(r, 1));
+  panel.querySelector("#scaleReset").addEventListener("click", () => { scale = { id, n: base, f: 1 }; renderScaler(r); });
+  renderScaler(r);
+  syncTimerButtons();
+  const copy = panel.querySelector("#copyEdit");
+  if (copy) copy.addEventListener("click", () => copyRecipe(r));
+  panel.querySelector("#editBtn").addEventListener("click", () => openEditForm(r));
+  document.getElementById("detailOverlay").classList.add("show");
+  requestWake();
+}
+
+/* ---------- Full edit (saved on this device) ---------- */
+const EDIT_FIELDS = ["title", "description", "mealType", "serves", "prepMinutes", "cookMinutes", "whole30", "tags", "ingredients", "steps", "notes"];
+function snapshot(r) {
+  const o = {};
+  EDIT_FIELDS.concat("totalMinutes").forEach(f => { if (r[f] !== undefined) o[f] = JSON.parse(JSON.stringify(r[f])); });
+  return o;
+}
+function norm(f, v) {
+  if (f === "tags" || f === "ingredients" || f === "steps") return JSON.stringify(v || []);
+  if (f === "whole30") return String(!!v);
+  if (f === "prepMinutes" || f === "cookMinutes") return v == null || v === "" ? "" : String(v);
+  return String(v || "");
+}
+function openEditForm(r) {
+  const panel = document.getElementById("detailPanel");
+  const tagNames = [...new Set(recipes.flatMap(x => x.tags || []).concat(r.tags || []))].sort();
+  const lines = a => escapeHtml((a || []).join("\n"));
+  panel.querySelector("#editBtn").hidden = true;
+  panel.querySelector("#viewBody").hidden = true;
+  panel.querySelector("#editMount").innerHTML = `
+    <form class="edit-form" id="editForm" novalidate>
+      <label>Name<input type="text" id="eTitle" autocomplete="off" maxlength="120" value="${escapeHtml(r.title)}"></label>
+      <label>Description<textarea id="eDesc" maxlength="300" rows="2">${escapeHtml(r.description || "")}</textarea></label>
+      <div class="edit-grid">
+        <label>Category<select id="eType">${MEAL_TYPES.map(t => `<option${t === r.mealType ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+        <label>Serves<input type="text" id="eServes" maxlength="60" value="${escapeHtml(r.serves || "")}" placeholder="Serves 4"></label>
+        <label>Prep (min)<input type="number" id="ePrep" min="0" max="2880" inputmode="numeric" value="${r.prepMinutes ?? ""}"></label>
+        <label>Cook (min)<input type="number" id="eCook" min="0" max="2880" inputmode="numeric" value="${r.cookMinutes ?? ""}"></label>
+      </div>
+      <fieldset class="edit-tags"><legend>Tags</legend>
+        <label class="check"><input type="checkbox" id="eW30"${r.whole30 ? " checked" : ""}> Whole30</label>
+        ${tagNames.map(t => `<label class="check"><input type="checkbox" class="eTag" value="${escapeHtml(t)}"${(r.tags || []).includes(t) ? " checked" : ""}> ${escapeHtml(t)}</label>`).join("")}
+        <input type="text" id="eNewTags" placeholder="New tag, e.g. Sheet Pan" maxlength="60" aria-label="New tags, separated by commas">
+      </fieldset>
+      <label>Ingredients <span class="field-hint">One per line. End a line with a colon for a section, like “For the sauce:”</span><textarea id="eIng" rows="9">${lines(r.ingredients)}</textarea></label>
+      <label>Steps <span class="field-hint">One per line. Times like “20 minutes” get a timer.</span><textarea id="eSteps" rows="9">${lines(r.steps)}</textarea></label>
+      <label>Notes<textarea id="eNotes" rows="3">${escapeHtml(r.notes || "")}</textarea></label>
       <div class="form-error" id="editError" hidden>Give the recipe a name before saving.</div>
       <div class="form-actions">
         <button type="submit" class="btn-save">Save</button>
         <button type="button" class="btn-secondary" id="editCancel">Cancel</button>
         ${edits[r.id] ? `<button type="button" class="btn-reset" id="editReset">Reset to original</button>` : ""}
       </div>
-    </form>
-    <div class="desc-text">${escapeHtml(r.description || "")}</div>
-    <h3>Ingredients <span class="h3-hint">· tap an amount to convert</span></h3>
-    <ul>${r.ingredients.map(renderIngredient).join("")}</ul>
-    <h3>Steps</h3>
-    <ol class="steps-list">${(() => { let n = 0; return r.steps.map(s => {
-      if (isHeading(s)) return `<li class="list-head">${escapeHtml(s.replace(/:$/, ""))}</li>`;
-      n++;
-      const dur = parseDuration(s);
-      const btn = dur ? `<button class="timer-btn" type="button" data-seconds="${dur.seconds}" data-label="${escapeHtml(dur.label)}" aria-label="Start timer, ${escapeHtml(dur.label)}">⏱ ${escapeHtml(dur.label)}</button>` : "";
-      return `<li value="${n}"><span class="step-text">${escapeHtml(s)}</span>${btn}</li>`;
-    }).join(""); })()}</ol>
-    ${r.notes ? `<div class="notes-text">${escapeHtml(r.notes)}</div>` : ""}
-    ${r.source ? `<a class="source-link" href="${escapeHtml(r.source)}" target="_blank" rel="noopener">View original recipe ↗</a>`
-      : r.sourceName ? `<div class="source-link">From ${escapeHtml(r.sourceName)}</div>` : ""}
-  `;
-  panel.querySelector(".close").addEventListener("click", closeDetail);
-  panel.querySelectorAll(".qty").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const opts = JSON.parse(decodeURIComponent(btn.dataset.opts));
-      const next = (parseInt(btn.dataset.idx, 10) + 1) % opts.length;
-      btn.dataset.idx = next;
-      btn.textContent = opts[next];
-      btn.classList.toggle("converted", next !== 0);
-    });
-  });
-  panel.querySelectorAll(".timer-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (btn.dataset.running === "1") {
-        clearInterval(parseInt(btn.dataset.intervalId, 10));
-        activeTimers.delete(parseInt(btn.dataset.intervalId, 10));
-        resetTimerBtn(btn);
-      } else {
-        startTimer(btn);
-      }
-    });
-  });
-  document.getElementById("detailOverlay").classList.add("show");
-  wireEditForm(panel, r);
-  requestWake();
-}
-
-/* ---------- Edit name / description (saved on this device) ---------- */
-function wireEditForm(panel, r) {
+    </form>`;
   const form = panel.querySelector("#editForm");
-  const btn = panel.querySelector("#editBtn");
-  const title = panel.querySelector("#editTitle");
-  const desc = panel.querySelector("#editDesc");
-  btn.addEventListener("click", () => {
-    title.value = r.title; desc.value = r.description || "";
-    form.hidden = false; btn.hidden = true;
-    title.focus();
-  });
-  panel.querySelector("#editCancel").addEventListener("click", () => { form.hidden = true; btn.hidden = false; });
+  panel.querySelector("#eTitle").focus();
+  panel.querySelector("#editCancel").addEventListener("click", () => openDetail(r.id));
+  const reset = panel.querySelector("#editReset");
+  if (reset) reset.addEventListener("click", () => { delete edits[r.id]; applyEdit(r); scale.id = null; openDetail(r.id); showToast("Reset to the original recipe"); });
   form.addEventListener("submit", e => {
     e.preventDefault();
-    const t = title.value.trim(), d = desc.value.trim();
-    if (!t) { panel.querySelector("#editError").hidden = false; title.focus(); return; }
-    const orig = originals[r.id];
-    const change = {};
-    if (t !== orig.title) change.title = t;
-    if (d !== (orig.description || "")) change.description = d;
+    const v = id => panel.querySelector(id).value;
+    const title = v("#eTitle").trim();
+    if (!title) { panel.querySelector("#editError").hidden = false; panel.querySelector("#eTitle").focus(); return; }
+    const num = s => { const n = parseInt(s, 10); return isNaN(n) ? undefined : Math.max(0, n); };
+    const split = s => s.split("\n").map(x => x.trim()).filter(Boolean);
+    const tags = [...panel.querySelectorAll(".eTag:checked")].map(x => x.value)
+      .concat(v("#eNewTags").split(",").map(x => x.trim()).filter(Boolean).filter(x => x.toLowerCase() !== "whole30"));
+    const val = {
+      title, description: v("#eDesc").trim(), mealType: v("#eType"), serves: v("#eServes").trim(),
+      prepMinutes: num(v("#ePrep")), cookMinutes: num(v("#eCook")), whole30: panel.querySelector("#eW30").checked,
+      tags: [...new Set(tags)], ingredients: split(v("#eIng")), steps: split(v("#eSteps")), notes: v("#eNotes").trim(),
+    };
+    const orig = originals[r.id], change = {};
+    EDIT_FIELDS.forEach(f => { if (norm(f, val[f]) !== norm(f, orig[f])) change[f] = val[f]; });
     if (Object.keys(change).length) edits[r.id] = change; else delete edits[r.id];
     applyEdit(r);
+    scale.id = null;
     openDetail(r.id);
+    showToast(Object.keys(change).length ? "Saved on this device" : "No changes");
   });
-  const reset = panel.querySelector("#editReset");
-  if (reset) reset.addEventListener("click", () => { delete edits[r.id]; applyEdit(r); openDetail(r.id); });
+}
+function applyEditSilently(r) {
+  const e = edits[r.id] || {};
+  Object.assign(r, JSON.parse(JSON.stringify(e)));
+  if ("prepMinutes" in e || "cookMinutes" in e) {
+    const t = (r.prepMinutes || 0) + (r.cookMinutes || 0);
+    if (t) r.totalMinutes = t; else delete r.totalMinutes;
+  }
 }
 function applyEdit(r) {
-  Object.assign(r, originals[r.id], edits[r.id] || {});
+  const e = edits[r.id] || {};
+  EDIT_FIELDS.concat("totalMinutes").forEach(f => delete r[f]);
+  Object.assign(r, JSON.parse(JSON.stringify(originals[r.id])), JSON.parse(JSON.stringify(e)));
+  if ("prepMinutes" in e || "cookMinutes" in e) {
+    const t = (r.prepMinutes || 0) + (r.cookMinutes || 0);
+    if (t) r.totalMinutes = t; else delete r.totalMinutes;
+  }
+  if (!r.tags || !r.tags.length) delete r.tags;
   store.set("recipeBox.edits", edits);
-  renderGrid();
+  renderTabs(); renderGrid();
 }
+function copyRecipe(r) {
+  const out = { id: r.id };
+  ["mealType", "title", "description", "serves", "whole30", "tags", "ingredients", "steps", "notes", "prepMinutes", "cookMinutes", "totalMinutes"]
+    .forEach(f => { if (r[f] !== undefined) out[f] = r[f]; });
+  const text = JSON.stringify(out, null, 2);
+  const done = () => showToast("Copied. Paste it to Claude to save it for every device");
+  try {
+    navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  } catch (e) { fallbackCopy(text, done); }
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+  ok ? done() : showToast("Couldn't copy on this device");
+}
+
 function closeDetail() {
   document.getElementById("detailOverlay").classList.remove("show");
-  clearAllTimers(document.getElementById("detailPanel"));
-  releaseWake();
+  updateWake();
 }
 
 document.getElementById("detailOverlay").addEventListener("click", e => { if (e.target.id === "detailOverlay") closeDetail(); });
@@ -1386,7 +1710,7 @@ function loadRecipes({ quiet = false } = {}) {
       if (text === lastJson) return false;
       lastJson = text;
       const data = JSON.parse(text);
-      data.forEach(r => { originals[r.id] = { title: r.title, description: r.description }; Object.assign(r, edits[r.id] || {}); });
+      data.forEach(r => { originals[r.id] = snapshot(r); if (edits[r.id]) applyEditSilently(r); });
       recipes = data;
       renderTabs(); renderGrid();
       return true;
