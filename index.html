@@ -154,6 +154,7 @@ header.top { display: flex; align-items: flex-start; justify-content: space-betw
 .seg button[aria-checked="true"] { background: var(--sage); border-color: var(--sage); color: var(--card); font-weight: 600; }
 .seg-small button { padding: 9px 14px; }
 
+#openMeat { margin-top: 8px; }
 .tool-btn {
   width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
   background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; color: var(--ink);
@@ -587,6 +588,32 @@ a.source-link:hover { text-decoration: underline; }
 body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
 body.cooking .timer-dock { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 body.cooking .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+.meat-unit { display: inline-grid; grid-template-columns: repeat(2, 64px); margin-bottom: 14px; }
+.meat-group { margin-bottom: 12px; }
+.meat-group-name { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sage); margin-bottom: 6px; }
+.meat-result { margin-top: 18px; scroll-margin-top: 12px; }
+.meat-name { font-family: var(--font-display) !important; font-size: 24px !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--ink) !important; margin: 0 0 10px !important; }
+.meat-rows { display: grid; gap: 8px; }
+.meat-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; background: var(--paper);
+}
+.meat-row.rec { border-color: var(--sage); box-shadow: inset 4px 0 0 var(--sage); }
+.meat-lvl { display: grid; gap: 2px; min-width: 0; flex: 1 1 140px; }
+.meat-lvl b { font-size: 15.5px; }
+.rec-tag { font-size: 11.5px; font-weight: 700; color: var(--sage); }
+.meat-look { font-size: 12.5px; color: var(--ink-soft); }
+.meat-look .below { color: var(--brick); }
+.meat-temps { display: flex; gap: 16px; }
+.meat-temps div { display: grid; text-align: right; }
+.meat-temps .k { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+.meat-temps .v { font-family: var(--font-display); font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meat-row.rec .meat-temps div:first-child .v { color: var(--sage); }
+.meat-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.meat-facts div { display: grid; gap: 2px; background: var(--paper); border-radius: 8px; padding: 10px 12px; }
+.meat-facts .k { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+.meat-facts .v { font-size: 14.5px; font-weight: 600; }
+.meat-src { font-size: 12px; color: var(--ink-soft); margin: 16px 0 0; line-height: 1.45; }
 </style>
 
 </head>
@@ -625,6 +652,21 @@ body.cooking .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 
 <div class="overlay" id="detailOverlay"><div class="panel" id="detailPanel"></div></div>
 
+<div class="overlay" id="meatOverlay">
+  <div class="panel rice-panel" role="dialog" aria-modal="true" aria-labelledby="meatTitle">
+    <button class="close" id="meatClose" aria-label="Close">&times;</button>
+    <h2 id="meatTitle">Meat Temperatures</h2>
+    <p class="rice-sub">Pick a cut. <b>Pull at</b> is when to take it off the heat; it keeps cooking to <b>Done at</b> while it rests.</p>
+    <div class="seg seg-small meat-unit" id="meatUnit" role="radiogroup" aria-label="Temperature unit">
+      <button type="button" role="radio" data-unit="F">°F</button>
+      <button type="button" role="radio" data-unit="C">°C</button>
+    </div>
+    <div id="meatPicker"></div>
+    <div class="meat-result" id="meatResult" aria-live="polite"></div>
+    <p class="meat-src">Temperatures from USDA safe minimums and ThermoWorks and America's Test Kitchen doneness guides. Measure the thickest part, away from bone.</p>
+  </div>
+</div>
+
 <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
 <aside class="drawer" id="menuDrawer" aria-label="Menu" aria-hidden="true" inert>
   <div class="drawer-head">
@@ -651,6 +693,11 @@ body.cooking .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
       <button type="button" class="tool-btn" id="openRice">
         <span class="tool-icon" aria-hidden="true">🍚</span>
         <span class="tool-text"><b>Rice calculator</b><small>Rice and water for any crowd</small></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="tool-btn" id="openMeat">
+        <span class="tool-icon" aria-hidden="true">🌡️</span>
+        <span class="tool-text"><b>Meat temperatures</b><small>Doneness and pull temps by cut</small></span>
         <span class="tool-arrow" aria-hidden="true">›</span>
       </button>
     </section>
@@ -1936,6 +1983,171 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") cookGo(1);
   else if (e.key === "ArrowLeft") cookGo(-1);
 });
+
+/* ---------- Meat temperature guide ---------- */
+// Temps in °F. final = done temp after resting; pull = take it off the heat (carryover finishes it).
+// Sources: USDA FSIS safe minimums; ThermoWorks, America's Test Kitchen doneness and carryover guidance.
+const STEAK = [
+  { name: "Rare", pull: 120, final: 125, look: "Cool red center" },
+  { name: "Medium rare", pull: 128, final: 133, look: "Warm red-pink center" },
+  { name: "Medium", pull: 135, final: 140, look: "Pink center" },
+  { name: "Medium well", pull: 145, final: 150, look: "Slight pink" },
+  { name: "Well done", pull: 155, final: 160, look: "No pink" },
+];
+const ROAST = [
+  { name: "Rare", pull: 115, final: 125, look: "Cool red center" },
+  { name: "Medium rare", pull: 120, final: 130, look: "Warm red-pink center" },
+  { name: "Medium", pull: 130, final: 140, look: "Pink center" },
+  { name: "Medium well", pull: 140, final: 150, look: "Slight pink" },
+  { name: "Well done", pull: 150, final: 160, look: "No pink" },
+];
+const lvl = (arr, rec) => arr.map(l => ({ ...l, rec: l.name === rec }));
+const MEATS = [
+  { group: "Beef steaks", items: [
+    { id: "ribeye", name: "Ribeye", usda: 145, rest: "5–10 min", levels: lvl(STEAK, "Medium rare"), note: "Marbled enough that medium still eats well. Pull about 5° early; thick steaks carry over more." },
+    { id: "strip", name: "NY strip", usda: 145, rest: "5–10 min", levels: lvl(STEAK, "Medium rare"), note: "Leaner than ribeye, so overcooking shows fast." },
+    { id: "filet", name: "Filet mignon", usda: 145, rest: "5–10 min", levels: lvl(STEAK, "Medium rare"), note: "Very lean and tender. Best rare to medium rare." },
+    { id: "sirloin", name: "Sirloin", usda: 145, rest: "5–10 min", levels: lvl(STEAK, "Medium rare") },
+    { id: "flank", name: "Flank / skirt", usda: 145, rest: "5–10 min", levels: lvl(STEAK, "Medium rare"), note: "Thin and fast. Slice thinly against the grain." },
+    { id: "tritip", name: "Tri-tip", usda: 145, rest: "10–15 min", levels: lvl(STEAK, "Medium rare"), note: "The grain changes direction partway through. Slice each half against its grain." },
+  ]},
+  { group: "Beef roasts & BBQ", items: [
+    { id: "primerib", name: "Prime rib", usda: 145, rest: "20–30 min", levels: lvl(ROAST, "Medium rare"), note: "Big roasts keep rising 5–10° while resting, so pull earlier than a steak." },
+    { id: "brisket", name: "Brisket", usda: 145, rest: "1–2 hr, wrapped", levels: [{ name: "Probe tender", pull: [200, 205], final: [200, 205], rec: true, look: "Probe slides in like butter" }], note: "Done by feel, not just the number. Check the thickest part of the flat. Expect a stall around 150–170°." },
+    { id: "chuck", name: "Chuck roast", usda: 145, rest: "10–15 min", levels: [{ name: "Fork tender", pull: [195, 205], final: [195, 205], rec: true, look: "Shreds easily with a fork" }], note: "For pot roast or slow cooker. Time and tenderness matter more than the exact temperature." },
+    { id: "shortribs", name: "Short ribs", usda: 145, rest: "20–30 min", levels: [{ name: "Probe tender", pull: [200, 205], final: [200, 205], rec: true, look: "Meat pulls from the bone" }], note: "Smoked or braised. Done when a probe meets almost no resistance." },
+    { id: "burger", name: "Burgers / ground beef", usda: 160, rest: "None needed", levels: [{ name: "Done", pull: 160, final: 160, rec: true, look: "No pink" }], note: "Grinding spreads surface bacteria through the meat, so cook ground beef all the way to 160°F, especially for kids." },
+  ]},
+  { group: "Pork", items: [
+    { id: "tenderloin", name: "Pork tenderloin", usda: 145, rest: "5–10 min", levels: [
+      { name: "Medium", pull: 140, final: 145, rec: true, look: "Blush of pink, juicy" },
+      { name: "Medium well", pull: 145, final: 150, look: "Faint pink" },
+      { name: "Well done", pull: 155, final: 160, look: "No pink, firmer" }], note: "A little pink at 145°F is safe and keeps lean pork from drying out." },
+    { id: "chops", name: "Pork chops", usda: 145, rest: "5 min", levels: [
+      { name: "Medium", pull: 140, final: 145, rec: true, look: "Blush of pink, juicy" },
+      { name: "Medium well", pull: 145, final: 150, look: "Faint pink" },
+      { name: "Well done", pull: 155, final: 160, look: "No pink, firmer" }] },
+    { id: "butt", name: "Pork shoulder / butt", usda: 145, rest: "1 hr, wrapped", levels: [
+      { name: "Sliceable", pull: [185, 190], final: [185, 190], look: "Holds together for slicing" },
+      { name: "Pulled", pull: [195, 205], final: [195, 205], rec: true, look: "Bone wiggles free, shreds easily" }], note: "For pulled pork, go by tenderness: the bone should twist out cleanly." },
+    { id: "ribs", name: "Pork ribs", usda: 145, rest: "10 min", levels: [{ name: "Tender", pull: [195, 203], final: [195, 203], rec: true, look: "Rack bends and the surface cracks" }], note: "Hard to probe between bones. Use the bend test: lift one end and the meat should crack on top." },
+    { id: "sausage", name: "Sausage / ground pork", usda: 160, rest: "None needed", levels: [{ name: "Done", pull: 160, final: 160, rec: true, look: "No pink, juices clear" }] },
+    { id: "ham", name: "Ham", usda: 140, rest: "10–15 min", levels: [
+      { name: "Precooked, reheated", pull: 140, final: 140, rec: true, look: "Hot through" },
+      { name: "Fresh or raw ham", pull: 145, final: 145, look: "Rest 3 min" }], note: "Most store hams are precooked: 140°F if packaged in a USDA-inspected plant, 165°F for any other precooked ham. Fresh (raw) ham needs 145°F and a 3-minute rest." },
+  ]},
+  { group: "Chicken", items: [
+    { id: "cbreast", name: "Chicken breast", usda: 165, rest: "5 min", levels: [{ name: "Done", pull: 160, final: 165, rec: true, look: "Opaque, juices clear" }], note: "Pull at 160°F and let it rest up to 165°F, or cook straight to 165°F. Check it hits 165°F after resting." },
+    { id: "cthigh", name: "Chicken thighs", usda: 165, rest: "5 min", levels: [
+      { name: "Safe", pull: 165, final: 165, look: "Done but a bit chewy" },
+      { name: "Best texture", pull: [175, 185], final: [175, 185], rec: true, look: "Tender, connective tissue melted" }], note: "Dark meat is safe at 165°F but gets more tender the higher you take it." },
+    { id: "wings", name: "Chicken wings", usda: 165, rest: "None needed", levels: [
+      { name: "Safe", pull: 165, final: 165, look: "Done" },
+      { name: "Best texture", pull: [175, 190], final: [175, 190], rec: true, look: "Crisp skin, tender meat" }] },
+    { id: "wholechicken", name: "Whole chicken", usda: 165, rest: "15–20 min", levels: [
+      { name: "Breast", pull: 160, final: 165, rec: true, look: "Thickest part, no bone" },
+      { name: "Thigh", pull: 175, final: 175, look: "Between thigh and body" }], note: "Check both. The breast is usually done before the thighs." },
+  ]},
+  { group: "Turkey", items: [
+    { id: "wholeturkey", name: "Whole turkey", usda: 165, rest: "30–40 min", levels: [
+      { name: "Breast", pull: 160, final: 165, rec: true, look: "Thickest part, no bone" },
+      { name: "Thigh", pull: [170, 175], final: [170, 175], look: "Innermost thigh" }], note: "Check the breast, the innermost thigh, and the wing joint. Stuffing cooked inside the bird must reach 165°F too." },
+    { id: "tbreast", name: "Turkey breast", usda: 165, rest: "15–20 min", levels: [{ name: "Done", pull: 160, final: 165, rec: true, look: "Juices clear" }] },
+    { id: "groundturkey", name: "Ground turkey", usda: 165, rest: "None needed", levels: [{ name: "Done", pull: 165, final: 165, rec: true, look: "No pink" }] },
+  ]},
+  { group: "Lamb", items: [
+    { id: "lambchops", name: "Lamb chops / rack", usda: 145, rest: "5–10 min", levels: lvl(STEAK, "Medium rare") },
+    { id: "lambleg", name: "Leg of lamb", usda: 145, rest: "15–20 min", levels: lvl(ROAST, "Medium rare"), note: "Like any roast, it keeps rising 5–10° while it rests." },
+  ]},
+  { group: "Seafood", items: [
+    { id: "salmon", name: "Salmon", usda: 145, rest: "2–3 min", levels: [
+      { name: "Medium rare", pull: 120, final: 125, rec: true, look: "Slightly translucent center" },
+      { name: "Medium", pull: 128, final: 133, look: "Mostly opaque" },
+      { name: "Well done", pull: 140, final: 145, look: "Opaque, flakes easily" }], note: "Wild salmon is leaner; many cooks pull it closer to 115–120°F." },
+    { id: "whitefish", name: "White fish (cod, halibut, mahi)", usda: 145, rest: "2–3 min", levels: [
+      { name: "Just cooked", pull: 135, final: 140, rec: true, look: "Opaque, just flakes" },
+      { name: "Well done", pull: 140, final: 145, look: "Flakes easily" }], note: "Halibut is lean and dries out fast. Cod is a little more forgiving." },
+    { id: "tuna", name: "Tuna steak", usda: 145, rest: "2 min", levels: [
+      { name: "Rare (seared)", pull: 110, final: 115, rec: true, look: "Red center, seared outside" },
+      { name: "Medium rare", pull: 120, final: 125, look: "Pink center" },
+      { name: "Medium", pull: 130, final: 135, look: "Mostly opaque" },
+      { name: "Well done", pull: 140, final: 145, look: "Opaque, firmer" }], note: "Rare tuna should be sushi-grade or labeled for raw eating." },
+    { id: "shrimp", name: "Shrimp", usda: 145, rest: "None needed", levels: [{ name: "Done", pull: 135, final: 140, rec: true, look: "Pink, opaque, loose C shape" }], note: "Shrimp overcook in seconds. A tight O shape means overcooked." },
+  ]},
+  { group: "Game", items: [
+    { id: "venison", name: "Venison (backstrap, tenderloin)", usda: 160, rest: "5–10 min", levels: [
+      { name: "Rare", pull: 120, final: 125, look: "Deep red center" },
+      { name: "Medium rare", pull: 125, final: 130, rec: true, look: "Red-pink center" },
+      { name: "Medium", pull: 130, final: 135, look: "Pink center" },
+      { name: "Well done", pull: 155, final: 160, look: "No pink" }], note: "USDA lists 160°F for venison. Hunters and chefs usually cook tender cuts to medium rare because the meat is very lean. Ground venison should always reach 160°F." },
+    { id: "duck", name: "Duck breast", usda: 165, rest: "5–10 min", levels: [
+      { name: "Medium rare", pull: 128, final: 133, rec: true, look: "Rosy pink" },
+      { name: "Medium", pull: 135, final: 140, look: "Pink" },
+      { name: "Well done", pull: 160, final: 165, look: "No pink" }], note: "Duck breast is red meat in texture and is usually served medium rare. USDA's minimum for all poultry is 165°F." },
+  ]},
+];
+const meatState = Object.assign({ id: "ribeye", unit: "F" }, store.get("recipeBox.meat", {}));
+function tempText(v) {
+  const c = x => Math.round((x - 32) * 5 / 9);
+  const f = x => meatState.unit === "C" ? c(x) : x;
+  return Array.isArray(v) ? `${f(v[0])}–${f(v[1])}°${meatState.unit}` : `${f(v)}°${meatState.unit}`;
+}
+function hiOf(v) { return Array.isArray(v) ? v[1] : v; }
+function renderMeat() {
+  const all = MEATS.flatMap(g => g.items);
+  const m = all.find(x => x.id === meatState.id) || all[0];
+  document.querySelectorAll("#meatUnit button").forEach(b => b.setAttribute("aria-checked", b.dataset.unit === meatState.unit));
+  document.getElementById("meatPicker").innerHTML = MEATS.map(g => `
+    <div class="meat-group"><div class="meat-group-name">${g.group}</div>
+      <div class="rice-types">${g.items.map(i => `<button type="button" role="radio" data-meat="${i.id}" aria-checked="${i.id === m.id}">${escapeHtml(i.name)}</button>`).join("")}</div>
+    </div>`).join("");
+  const rows = m.levels.map(l => {
+    const same = JSON.stringify(l.pull) === JSON.stringify(l.final);
+    const below = hiOf(l.final) < m.usda;
+    return `<div class="meat-row${l.rec ? " rec" : ""}">
+      <div class="meat-lvl"><b>${escapeHtml(l.name)}</b>${l.rec ? `<span class="rec-tag">★ Recommended</span>` : ""}<span class="meat-look">${escapeHtml(l.look || "")}${below ? ` · <span class="below">below USDA minimum</span>` : ""}</span></div>
+      <div class="meat-temps">
+        ${same ? `<div><span class="k">Cook to</span><span class="v">${tempText(l.final)}</span></div>`
+          : `<div><span class="k">Pull at</span><span class="v">${tempText(l.pull)}</span></div>
+        <div><span class="k">Done at</span><span class="v">${tempText(l.final)}</span></div>`}
+      </div>
+    </div>`;
+  }).join("");
+  document.getElementById("meatResult").innerHTML = `
+    <h3 class="meat-name">${escapeHtml(m.name)}</h3>
+    <div class="meat-rows">${rows}</div>
+    <div class="meat-facts">
+      <div><span class="k">USDA safe minimum</span><span class="v">${tempText(m.usda)}${m.usda === 145 && !["salmon", "whitefish", "tuna", "shrimp", "ham"].includes(m.id) ? " + 3 min rest" : ""}</span></div>
+      <div><span class="k">Rest</span><span class="v">${escapeHtml(m.rest)}</span></div>
+    </div>
+    ${m.note ? `<div class="notes-text">${escapeHtml(m.note)}</div>` : ""}`;
+  store.set("recipeBox.meat", meatState);
+}
+function openMeat() {
+  closeDrawer(false);
+  renderMeat();
+  document.getElementById("meatOverlay").classList.add("show");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => document.getElementById("meatClose").focus(), 50);
+}
+function closeMeat() {
+  document.getElementById("meatOverlay").classList.remove("show");
+  document.body.style.overflow = "";
+  menuBtn.focus();
+}
+document.getElementById("openMeat").addEventListener("click", openMeat);
+document.getElementById("meatClose").addEventListener("click", closeMeat);
+document.getElementById("meatOverlay").addEventListener("click", e => { if (e.target.id === "meatOverlay") closeMeat(); });
+document.getElementById("meatPicker").addEventListener("click", e => {
+  const b = e.target.closest("button[data-meat]"); if (!b) return;
+  meatState.id = b.dataset.meat; renderMeat();
+  document.getElementById("meatResult").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+document.getElementById("meatUnit").addEventListener("click", e => {
+  const b = e.target.closest("button[data-unit]"); if (!b) return;
+  meatState.unit = b.dataset.unit; renderMeat();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("meatOverlay").classList.contains("show")) closeMeat(); });
 
 </script>
 </body>

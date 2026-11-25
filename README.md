@@ -2,8 +2,9 @@
 
 Static recipe site deployed on Vercel.
 
-- `index.html` — the page (cards, search, category filters, step timers, screen wake lock)
+- `index.html` — the whole app (search, filters, recipe view, cooking mode, timers, kitchen tools)
 - `recipes.json` — every recipe lives here
+- `CLAUDE.md` — full project notes and a handoff prompt for new Claude sessions
 
 ## Adding a recipe
 
