@@ -74,6 +74,7 @@ Stuart often sends recipes as a JSON object, a JSON array, a pasted list, a scre
 - **Timers:** tracked by end time, keep running across steps and after closing (floating dock at the bottom), alarm screen with chime, title flash, vibration where supported, +1 min/Stop.
 - **Double-tap the "Recipe Box" title** to force-refresh (Home Screen apps don't reload on their own). The app also quietly re-checks `recipes.json` when it returns to the foreground.
 - Screen wake lock while a recipe, cooking mode, a tool, or a running timer is open.
+- **Sideways cover:** iPhone web apps can't lock orientation (no manifest `orientation` or `screen.orientation.lock` on iOS), so a CSS-only `.rotate-cover` asks to turn the phone upright in landscape on touch phones. The app keeps running underneath. The timer alarm (z-index 90) still shows above it.
 
 ## Design and UI rules
 
