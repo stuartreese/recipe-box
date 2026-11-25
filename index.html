@@ -99,6 +99,24 @@ header.top { display: flex; align-items: flex-start; justify-content: space-betw
   box-shadow: 0 0 0 2px var(--paper); font-variant-numeric: tabular-nums;
 }
 
+/* Compact sticky bar: slides in once the main search scrolls away */
+.mini-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 41;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--rule); box-shadow: 0 6px 18px var(--shadow);
+  transform: translateY(-100%); opacity: 0; visibility: hidden;
+  transition: transform 0.28s cubic-bezier(.2, .8, .2, 1), opacity 0.2s ease, visibility 0s linear 0.28s;
+}
+.mini-bar.show { transform: none; opacity: 1; visibility: visible; transition: transform 0.28s cubic-bezier(.2, .8, .2, 1), opacity 0.2s ease; }
+.mini-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+.mini-bar .search-wrap { flex: 1 1 auto; min-width: 0; padding: 6px 12px; }
+.mini-bar .search-wrap input { padding: 0; }
+.mini-bar .menu-btn { width: 38px; height: 38px; margin-top: 0; }
+.mini-bar .menu-btn svg { width: 19px; height: 19px; }
+@media (prefers-reduced-motion: reduce) { .mini-bar, .mini-bar.show { transition: opacity 0.15s ease, visibility 0s; transform: none; } }
+
 /* Active filter summary under the search bar */
 .active-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--ink-soft); }
 .af-chip {
@@ -644,6 +662,19 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
 
 </head>
 <body>
+<div class="mini-bar" id="miniBar" aria-hidden="true" inert>
+  <div class="mini-inner">
+    <div class="search-wrap" id="miniSearchWrap">
+      <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.25" stroke="currentColor" stroke-width="1.6"/><path d="M14 14L17.5 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input type="search" id="miniSearch" placeholder="Search recipes…" aria-label="Search recipes">
+      <button class="clear-btn" id="miniClear" aria-label="Clear search">&times;</button>
+    </div>
+    <button type="button" class="menu-btn" id="miniMenuBtn" aria-label="Open menu" aria-controls="menuDrawer">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="menu-badge" id="miniBadge" hidden></span>
+    </button>
+  </div>
+</div>
 <div class="wrap">
   <header class="top">
     <div class="title-block">
@@ -1395,6 +1426,7 @@ function renderActiveFilters() {
   const n = picked.length;
   const badge = document.getElementById("menuBadge");
   badge.hidden = n === 0; badge.textContent = n;
+  const mb = document.getElementById("miniBadge"); mb.hidden = n === 0; mb.textContent = n;
   document.getElementById("menuBtn").setAttribute("aria-label", n ? `Open menu, ${n} filter${n > 1 ? "s" : ""} on` : "Open menu");
   document.getElementById("clearFilters").hidden = n === 0;
   const sortNote = sortMode !== "az" ? `<span class="af-sort">Sorted: ${SORT_LABELS[sortMode]}</span>` : "";
@@ -1415,6 +1447,10 @@ document.getElementById("clearFilters").addEventListener("click", () => { selTag
 const drawer = document.getElementById("menuDrawer");
 const drawerBackdrop = document.getElementById("drawerBackdrop");
 const menuBtn = document.getElementById("menuBtn");
+function focusMenu() {
+  const mini = document.getElementById("miniBar").classList.contains("show");
+  document.getElementById(mini ? "miniMenuBtn" : "menuBtn").focus({ preventScroll: true });
+}
 function openDrawer() {
   drawerBackdrop.hidden = false;
   drawer.inert = false; drawer.setAttribute("aria-hidden", "false");
@@ -1426,7 +1462,7 @@ function closeDrawer(returnFocus = true) {
   drawer.classList.remove("open"); drawerBackdrop.hidden = true;
   drawer.inert = true; drawer.setAttribute("aria-hidden", "true"); menuBtn.setAttribute("aria-expanded", "false");
   document.body.style.overflow = "";
-  if (returnFocus) menuBtn.focus();
+  if (returnFocus) focusMenu();
 }
 menuBtn.addEventListener("click", openDrawer);
 document.getElementById("drawerClose").addEventListener("click", () => closeDrawer());
@@ -1541,7 +1577,7 @@ function closeRice() {
   document.getElementById("riceOverlay").classList.remove("show");
   document.body.style.overflow = "";
   updateWake();
-  menuBtn.focus();
+  focusMenu();
 }
 document.getElementById("openRice").addEventListener("click", openRice);
 document.getElementById("riceClose").addEventListener("click", closeRice);
@@ -1852,17 +1888,33 @@ document.getElementById("detailOverlay").addEventListener("click", e => { if (e.
 const searchInput = document.getElementById("searchInput");
 const searchWrap = document.getElementById("searchWrap");
 const clearSearch = document.getElementById("clearSearch");
-searchInput.addEventListener("input", e => {
-  searchTerm = e.target.value.trim();
+const miniSearch = document.getElementById("miniSearch");
+const miniWrap = document.getElementById("miniSearchWrap");
+function setSearch(v) {
+  searchInput.value = v; miniSearch.value = v;
+  searchTerm = v.trim();
   searchWrap.classList.toggle("has-text", searchTerm.length > 0);
+  miniWrap.classList.toggle("has-text", searchTerm.length > 0);
   renderGrid();
-});
-clearSearch.addEventListener("click", () => {
-  searchInput.value = "";
-  searchTerm = "";
-  searchWrap.classList.remove("has-text");
-  renderGrid();
-  searchInput.focus();
+}
+searchInput.addEventListener("input", e => setSearch(e.target.value));
+miniSearch.addEventListener("input", e => setSearch(e.target.value));
+clearSearch.addEventListener("click", () => { setSearch(""); searchInput.focus(); });
+document.getElementById("miniClear").addEventListener("click", () => { setSearch(""); miniSearch.focus(); });
+document.getElementById("miniMenuBtn").addEventListener("click", () => openDrawer());
+
+// Show the compact bar once the main search bar has scrolled out of view
+const miniBar = document.getElementById("miniBar");
+function setMini(on) {
+  if (miniBar.classList.contains("show") === on) return;
+  if (!on && document.activeElement === miniSearch) return; // don't yank it away mid-typing
+  miniBar.classList.toggle("show", on);
+  miniBar.inert = !on; miniBar.setAttribute("aria-hidden", String(!on));
+}
+new IntersectionObserver(([en]) => setMini(!en.isIntersecting && en.boundingClientRect.top < 0))
+  .observe(searchWrap);
+miniSearch.addEventListener("blur", () => {
+  const r = searchWrap.getBoundingClientRect(); if (r.bottom > 0) setMini(false);
 });
 
 let lastLoaded = 0;
@@ -2181,7 +2233,7 @@ function openMeat() {
 function closeMeat() {
   document.getElementById("meatOverlay").classList.remove("show");
   document.body.style.overflow = "";
-  menuBtn.focus();
+  focusMenu();
 }
 document.getElementById("openMeat").addEventListener("click", openMeat);
 document.getElementById("meatClose").addEventListener("click", closeMeat);

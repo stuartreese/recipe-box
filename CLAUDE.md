@@ -66,7 +66,7 @@ Stuart often sends recipes as a JSON object, a JSON array, a pasted list, a scre
 
 ## Features in `index.html` (so you don't rebuild them)
 
-- **Home:** search (title, description, ingredients), active-filter chips under search, card grid.
+- **Home:** search (title, description, ingredients), active-filter chips under search, card grid. Scrolling past the search bar slides in a compact sticky bar (`#miniBar`) with its own search box (kept in sync via `setSearch`) and menu button.
 - **☰ menu (side drawer):** Sort (A–Z, Newest, Quickest, Liked first), Filter chips in one alphabetical row (tags narrow with AND, categories widen with OR), Kitchen tools.
 - **Kitchen tools:** Rice calculator (8 types, researched ratios and times) and Meat temperatures (32 cuts in one grouped dropdown, not chips, so the temps stay near the top; pull and done temps, USDA minimums, rest times, °F/°C).
 - **Recipe view:** tags, prep/cook line, 👍/👎 (👎 asks to confirm, then hides it on that device with Undo and a Removed recipes view), Edit (every field, saved per device, with "Copy changes" so Stuart can paste edits back to Claude), servings stepper that scales ingredient amounts, tap an amount to convert units, step timers.
