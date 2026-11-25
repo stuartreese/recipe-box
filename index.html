@@ -49,6 +49,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* stop iOS enlarging text after rotating */
 body {
   background: var(--paper);
   color: var(--ink);
