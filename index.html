@@ -604,10 +604,18 @@ a.source-link:hover { text-decoration: underline; }
   padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
 }
 body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
-.meat-unit { display: inline-grid; grid-template-columns: repeat(2, 64px); margin-bottom: 14px; }
+.meat-bar { display: flex; gap: 10px; align-items: stretch; }
+.meat-unit { display: inline-grid; grid-template-columns: repeat(2, 52px); flex-shrink: 0; }
+.meat-pick { position: relative; flex: 1 1 auto; min-width: 0; display: block; }
+.meat-pick::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; margin-top: -6px;
+  border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(45deg); pointer-events: none; }
+.meat-pick select { appearance: none; -webkit-appearance: none; width: 100%; height: 100%; min-height: 44px; font-family: var(--font-body);
+  font-size: 16px; font-weight: 600; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px;
+  padding: 10px 40px 10px 16px; cursor: pointer; text-overflow: ellipsis; }
+.meat-pick select:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
 .meat-group { margin-bottom: 12px; }
 .meat-group-name { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sage); margin-bottom: 6px; }
-.meat-result { margin-top: 18px; scroll-margin-top: 12px; }
+.meat-result { margin-top: 14px; scroll-margin-top: 12px; }
 .meat-name { font-family: var(--font-display) !important; font-size: 24px !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--ink) !important; margin: 0 0 10px !important; }
 .meat-rows { display: grid; gap: 8px; }
 .meat-row {
@@ -673,11 +681,13 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
     <button class="close" id="meatClose" aria-label="Close">&times;</button>
     <h2 id="meatTitle">Meat Temperatures</h2>
     <p class="rice-sub">Pick a cut. <b>Pull at</b> is when to take it off the heat; it keeps cooking to <b>Done at</b> while it rests.</p>
-    <div class="seg seg-small meat-unit" id="meatUnit" role="radiogroup" aria-label="Temperature unit">
-      <button type="button" role="radio" data-unit="F">°F</button>
-      <button type="button" role="radio" data-unit="C">°C</button>
+    <div class="meat-bar">
+      <label class="meat-pick"><select id="meatPicker" aria-label="Cut of meat"></select></label>
+      <div class="seg seg-small meat-unit" id="meatUnit" role="radiogroup" aria-label="Temperature unit">
+        <button type="button" role="radio" data-unit="F">°F</button>
+        <button type="button" role="radio" data-unit="C">°C</button>
+      </div>
     </div>
-    <div id="meatPicker"></div>
     <div class="meat-result" id="meatResult" aria-live="polite"></div>
     <p class="meat-src">Temperatures from USDA safe minimums and ThermoWorks and America's Test Kitchen doneness guides. Measure the thickest part, away from bone.</p>
   </div>
@@ -2134,10 +2144,8 @@ function renderMeat() {
   const all = MEATS.flatMap(g => g.items);
   const m = all.find(x => x.id === meatState.id) || all[0];
   document.querySelectorAll("#meatUnit button").forEach(b => b.setAttribute("aria-checked", b.dataset.unit === meatState.unit));
-  document.getElementById("meatPicker").innerHTML = MEATS.map(g => `
-    <div class="meat-group"><div class="meat-group-name">${g.group}</div>
-      <div class="rice-types">${g.items.map(i => `<button type="button" role="radio" data-meat="${i.id}" aria-checked="${i.id === m.id}">${escapeHtml(i.name)}</button>`).join("")}</div>
-    </div>`).join("");
+  document.getElementById("meatPicker").innerHTML = MEATS.map(g =>
+    `<optgroup label="${escapeHtml(g.group)}">${g.items.map(i => `<option value="${i.id}"${i.id === m.id ? " selected" : ""}>${escapeHtml(i.name)}</option>`).join("")}</optgroup>`).join("");
   const rows = m.levels.map(l => {
     const same = JSON.stringify(l.pull) === JSON.stringify(l.final);
     const below = hiOf(l.final) < m.usda;
@@ -2151,7 +2159,6 @@ function renderMeat() {
     </div>`;
   }).join("");
   document.getElementById("meatResult").innerHTML = `
-    <h3 class="meat-name">${escapeHtml(m.name)}</h3>
     <div class="meat-rows">${rows}</div>
     <div class="meat-facts">
       <div><span class="k">USDA safe minimum</span><span class="v">${tempText(m.usda)}${m.usda === 145 && !["salmon", "whitefish", "tuna", "shrimp", "ham"].includes(m.id) ? " + 3 min rest" : ""}</span></div>
@@ -2175,10 +2182,8 @@ function closeMeat() {
 document.getElementById("openMeat").addEventListener("click", openMeat);
 document.getElementById("meatClose").addEventListener("click", closeMeat);
 document.getElementById("meatOverlay").addEventListener("click", e => { if (e.target.id === "meatOverlay") closeMeat(); });
-document.getElementById("meatPicker").addEventListener("click", e => {
-  const b = e.target.closest("button[data-meat]"); if (!b) return;
-  meatState.id = b.dataset.meat; renderMeat();
-  document.getElementById("meatResult").scrollIntoView({ behavior: "smooth", block: "start" });
+document.getElementById("meatPicker").addEventListener("change", e => {
+  meatState.id = e.target.value; renderMeat();
 });
 document.getElementById("meatUnit").addEventListener("click", e => {
   const b = e.target.closest("button[data-unit]"); if (!b) return;
