@@ -527,6 +527,66 @@ a.source-link:hover { text-decoration: underline; }
 .edit-form label.check input { width: 18px; height: 18px; accent-color: var(--sage); }
 .edit-tags input[type="text"] { flex: 1 1 100%; }
 .field-hint { display: block; font-size: 12px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink-soft); }
+.start-cook {
+  width: 100%; margin: 0 0 6px; padding: 14px; border-radius: 10px; border: none; cursor: pointer;
+  background: var(--sage); color: var(--card); font-family: var(--font-body); font-size: 16px; font-weight: 700;
+}
+.start-cook:hover { filter: brightness(1.05); }
+.cook {
+  position: fixed; inset: 0; z-index: 60; background: var(--paper); display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.cook-top {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px max(14px, env(safe-area-inset-right, 0px)) 10px max(10px, env(safe-area-inset-left, 0px));
+}
+.cook-x {
+  width: 42px; height: 42px; flex-shrink: 0; border-radius: 999px; border: 1px solid var(--rule); background: var(--card);
+  color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+}
+.cook-head { flex: 1; min-width: 0; }
+.cook-title { font-family: var(--font-display); font-weight: 700; font-size: 17px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cook-count { font-size: 12.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.cook-ing-btn {
+  flex-shrink: 0; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; color: var(--ink);
+  background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 9px 14px; cursor: pointer;
+}
+.cook-ing-btn[aria-expanded="true"] { background: var(--sage); border-color: var(--sage); color: var(--card); }
+.cook-bar { height: 4px; background: var(--rule); }
+.cook-bar span { display: block; height: 100%; background: var(--sage); transition: width 0.25s ease; }
+.cook-ing {
+  max-height: 55vh; overflow-y: auto; background: var(--card); border-bottom: 1px solid var(--rule);
+  padding: 12px max(20px, env(safe-area-inset-right, 0px)) 14px max(20px, env(safe-area-inset-left, 0px));
+  box-shadow: 0 10px 20px var(--shadow); position: relative; z-index: 2;
+}
+.cook-serves { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--sage); margin-bottom: 6px; }
+.cook-ing ul { padding-left: 20px; margin: 0; }
+.cook-ing li { font-size: 15px; line-height: 1.55; margin-bottom: 3px; }
+.cook-ing li.list-head { list-style: none; margin: 12px 0 2px -20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
+.cook-ing li.list-head:first-child { margin-top: 0; }
+.cook-body {
+  flex: 1; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 18px;
+  padding: 24px max(24px, env(safe-area-inset-right, 0px)) 24px max(24px, env(safe-area-inset-left, 0px));
+  max-width: 720px; width: 100%; margin: 0 auto;
+}
+.cook-section { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brick); }
+.cook-num {
+  width: 46px; height: 46px; border-radius: 999px; background: var(--sage); color: var(--card);
+  display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 22px;
+}
+.cook-text { font-family: var(--font-display); font-size: clamp(22px, 5.6vw, 30px); line-height: 1.35; margin: 0; text-wrap: pretty; }
+.cook-timer .timer-btn { font-size: 20px; padding: 14px 24px; border-radius: 999px; }
+.cook-next { font-size: 14px; color: var(--ink-soft); line-height: 1.45; border-top: 1px solid var(--rule); padding-top: 14px; }
+.cook-next span { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+.cook-foot {
+  display: grid; grid-template-columns: 1fr 2fr; gap: 10px; border-top: 1px solid var(--rule); background: var(--paper);
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+}
+.cook-foot button { font-family: var(--font-body); font-size: 17px; font-weight: 700; border-radius: 12px; padding: 16px; cursor: pointer; }
+.cook-foot button:disabled { opacity: 0.4; cursor: default; }
+body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
+body.cooking .timer-dock { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+body.cooking .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 </style>
 
 </head>
@@ -645,6 +705,24 @@ a.source-link:hover { text-decoration: underline; }
       <button type="button" class="btn-secondary" id="confirmKeep">Keep it</button>
       <button type="button" class="btn-danger" id="confirmRemove">Remove</button>
     </div>
+  </div>
+</div>
+
+<div class="cook" id="cook" role="dialog" aria-modal="true" aria-labelledby="cookTitle" hidden>
+  <div class="cook-top">
+    <button type="button" class="cook-x" id="cookClose" aria-label="Exit cooking mode">&times;</button>
+    <div class="cook-head"><div class="cook-title" id="cookTitle"></div><div class="cook-count" id="cookCount"></div></div>
+    <button type="button" class="cook-ing-btn" id="cookIngBtn" aria-expanded="false" aria-controls="cookIng">Ingredients <span class="chev" aria-hidden="true">▾</span></button>
+  </div>
+  <div class="cook-bar" aria-hidden="true"><span id="cookBar"></span></div>
+  <div class="cook-ing" id="cookIng" hidden>
+    <div class="cook-serves" id="cookServes"></div>
+    <ul id="cookIngList"></ul>
+  </div>
+  <div class="cook-body" id="cookBody" aria-live="polite"></div>
+  <div class="cook-foot">
+    <button type="button" class="btn-secondary" id="cookPrev">Back</button>
+    <button type="button" class="btn-save" id="cookNext">Next</button>
   </div>
 </div>
 
@@ -888,7 +966,8 @@ function refreshTimers() { syncTimerButtons(); renderDock(); }
 /* Floating dock of running timers */
 function renderDock() {
   const dock = document.getElementById("timerDock");
-  const live = [...timers.entries()].filter(([, t]) => !t.done).sort((a, b) => a[1].end - b[1].end);
+  const onScreen = typeof cookOpen === "function" && cookOpen() && cook.r ? `${cook.r.id}:${cook.steps[cook.i].idx}` : null;
+  const live = [...timers.entries()].filter(([k, t]) => !t.done && k !== onScreen).sort((a, b) => a[1].end - b[1].end);
   const keys = live.map(([k]) => k).join("|");
   if (dock.dataset.keys !== keys) {
     dock.dataset.keys = keys;
@@ -1187,7 +1266,9 @@ document.getElementById("toastUndo").addEventListener("click", () => {
 });
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
+  if (!document.getElementById("alarm").hidden) return;
   if (document.getElementById("confirmOverlay").classList.contains("show")) closeConfirm();
+  else if (cookOpen()) closeCook();
   else if (document.getElementById("detailOverlay").classList.contains("show")) closeDetail();
 });
 
@@ -1412,7 +1493,7 @@ async function releaseWake() {
 }
 function updateWake() {
   const open = document.getElementById("detailOverlay").classList.contains("show") ||
-    document.getElementById("riceOverlay").classList.contains("show");
+    document.getElementById("riceOverlay").classList.contains("show") || cookOpen();
   const running = [...timers.values()].some(t => !t.done);
   if (open || running) { if (!wakeLock) requestWake(); } else releaseWake();
 }
@@ -1448,6 +1529,8 @@ function scaleIngredient(text, f) {
   const a = fmtScaled(parseQty(m[1]) * f, rest);
   const b = m[3] ? fmtScaled(parseQty(m[3]) * f, rest) : null;
   const last = b || a;
+  const plural = (w, one) => one ? w.replace(/s$/i, "") : (/s$/i.test(w) ? w : w + "s");
+  rest = rest.replace(/^(\s*)(tablespoons?|teaspoons?|pounds?|ounces?)\b/i, (x, sp, w) => sp + plural(w, singular(last)));
   rest = rest.replace(/^(\s*\S+\s*\()(\d+(?:\.\d+)?)(\s*(?:g|ml)\))/i, (x, pre, n, post) => pre + fmtMetric(parseFloat(n) * f) + post)
              .replace(/^(\s*)(cups?)\b/i, (x, sp) => sp + (singular(last) ? "cup" : "cups"))
              .replace(/^(\s*)(eggs?)\b/i, (x, sp) => sp + (last === "1" ? "egg" : "eggs"))
@@ -1528,6 +1611,7 @@ function openDetail(id) {
     <div id="editMount"></div>
     <div id="viewBody">
       <div class="desc-text">${escapeHtml(r.description || "")}</div>
+      ${r.steps.some(x => !isHeading(x)) ? `<button type="button" class="start-cook" id="startCook">${cookPos[r.id] ? `▶ Resume cooking · step ${buildCookSteps(r)[cookPos[r.id]]?.n || 1}` : "▶ Start cooking"}</button>` : ""}
       <div class="ing-head">
         <h3>Ingredients</h3>
         <div class="scaler" role="group" aria-label="Adjust servings">
@@ -1562,6 +1646,8 @@ function openDetail(id) {
   const copy = panel.querySelector("#copyEdit");
   if (copy) copy.addEventListener("click", () => copyRecipe(r));
   panel.querySelector("#editBtn").addEventListener("click", () => openEditForm(r));
+  const sc = panel.querySelector("#startCook");
+  if (sc) sc.addEventListener("click", () => openCook(r));
   document.getElementById("detailOverlay").classList.add("show");
   requestWake();
 }
@@ -1633,7 +1719,7 @@ function openEditForm(r) {
     EDIT_FIELDS.forEach(f => { if (norm(f, val[f]) !== norm(f, orig[f])) change[f] = val[f]; });
     if (Object.keys(change).length) edits[r.id] = change; else delete edits[r.id];
     applyEdit(r);
-    scale.id = null;
+    scale.id = null; delete cookPos[r.id];
     openDetail(r.id);
     showToast(Object.keys(change).length ? "Saved on this device" : "No changes");
   });
@@ -1754,6 +1840,103 @@ document.addEventListener("visibilitychange", () => {
     loadRecipes({ quiet: true }).then(changed => { if (changed) showToast("Recipes updated", { ms: 2500 }); });
   }
 });
+/* ---------- Cooking mode: one step per screen ---------- */
+let cook = { r: null, steps: [], i: 0 };
+const cookPos = {};
+function cookOpen() { return !document.getElementById("cook").hidden; }
+function buildCookSteps(r) {
+  const out = []; let section = "", n = 0;
+  r.steps.forEach((s, idx) => {
+    if (isHeading(s)) { section = s.replace(/:$/, ""); return; }
+    n++; out.push({ text: s, idx, n, section });
+  });
+  return out;
+}
+function openCook(r) {
+  const steps = buildCookSteps(r);
+  if (!steps.length) return;
+  cook = { r, steps, i: Math.min(cookPos[r.id] || 0, steps.length - 1) };
+  document.getElementById("cookTitle").textContent = r.title;
+  renderCookIngredients();
+  setCookIng(false);
+  document.getElementById("cook").hidden = false;
+  document.body.classList.add("cooking");
+  renderCookStep();
+  updateWake();
+  setTimeout(() => document.getElementById("cookNext").focus(), 50);
+}
+function closeCook() {
+  if (cook.r) cookPos[cook.r.id] = cook.i;
+  document.getElementById("cook").hidden = true;
+  document.body.classList.remove("cooking");
+  updateWake(); renderDock();
+  const start = document.getElementById("startCook");
+  if (start) { start.textContent = cook.i > 0 ? `▶ Resume cooking · step ${cook.steps[cook.i].n}` : "▶ Start cooking"; start.focus(); }
+}
+function renderCookIngredients() {
+  const r = cook.r;
+  const f = scale.id === r.id ? scale.f : 1;
+  document.getElementById("cookServes").textContent = f === 1 ? (r.serves || "") : `${scaledServes(r)} (scaled)`;
+  document.getElementById("cookIngList").innerHTML = r.ingredients.map(i => renderIngredient(scaleIngredient(i, f))).join("");
+}
+function setCookIng(open) {
+  const btn = document.getElementById("cookIngBtn");
+  document.getElementById("cookIng").hidden = !open;
+  btn.setAttribute("aria-expanded", String(open));
+  btn.querySelector(".chev").textContent = open ? "▴" : "▾";
+}
+function renderCookStep() {
+  const { r, steps, i } = cook;
+  const s = steps[i], next = steps[i + 1];
+  const dur = parseDuration(s.text);
+  document.getElementById("cookCount").textContent = `Step ${s.n} of ${steps.length}`;
+  document.getElementById("cookBar").style.width = `${((i + 1) / steps.length) * 100}%`;
+  const body = document.getElementById("cookBody");
+  body.innerHTML = `
+    ${s.section ? `<div class="cook-section">${escapeHtml(s.section)}</div>` : ""}
+    <div class="cook-num" aria-hidden="true">${s.n}</div>
+    <p class="cook-text">${escapeHtml(s.text)}</p>
+    ${dur ? `<div class="cook-timer">${timerBtnHtml(`${r.id}:${s.idx}`, dur.seconds, dur.label, `${r.title} · step ${s.n}`)}</div>` : ""}
+    ${next ? `<div class="cook-next"><span>Up next</span>${escapeHtml(next.text)}</div>` : `<div class="cook-next last"><span>Last step</span>Tap Done when you're finished.</div>`}`;
+  body.scrollTop = 0;
+  const prev = document.getElementById("cookPrev"), nxt = document.getElementById("cookNext");
+  prev.disabled = i === 0;
+  nxt.textContent = next ? "Next" : "Done";
+  syncTimerButtons(); renderDock();
+}
+function cookGo(d) {
+  const j = cook.i + d;
+  if (j < 0) return;
+  if (j >= cook.steps.length) { cook.i = 0; closeCook(); cookPos[cook.r.id] = 0; const s = document.getElementById("startCook"); if (s) s.textContent = "▶ Start cooking"; showToast("Enjoy!", { ms: 2500 }); return; }
+  cook.i = j; renderCookStep();
+}
+document.getElementById("cookPrev").addEventListener("click", () => cookGo(-1));
+document.getElementById("cookNext").addEventListener("click", () => cookGo(1));
+document.getElementById("cookClose").addEventListener("click", closeCook);
+document.getElementById("cookIngBtn").addEventListener("click", () => setCookIng(document.getElementById("cookIng").hidden));
+document.getElementById("cookIngList").addEventListener("click", e => {
+  const btn = e.target.closest(".qty"); if (!btn) return;
+  const opts = JSON.parse(decodeURIComponent(btn.dataset.opts));
+  const next = (parseInt(btn.dataset.idx, 10) + 1) % opts.length;
+  btn.dataset.idx = next; btn.textContent = opts[next]; btn.classList.toggle("converted", next !== 0);
+});
+(() => {
+  const body = document.getElementById("cookBody");
+  let x0 = null, y0 = null;
+  body.addEventListener("touchstart", e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+  body.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 50) cookGo(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+document.addEventListener("keydown", e => {
+  if (!cookOpen() || !document.getElementById("alarm").hidden) return;
+  if (e.key === "ArrowRight") cookGo(1);
+  else if (e.key === "ArrowLeft") cookGo(-1);
+});
+
 </script>
 </body>
 </html>
