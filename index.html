@@ -538,15 +538,19 @@ a.source-link:hover { text-decoration: underline; }
   padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .cook-top {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px max(14px, env(safe-area-inset-right, 0px)) 10px max(10px, env(safe-area-inset-left, 0px));
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  padding: 14px max(14px, env(safe-area-inset-right, 0px)) 4px max(20px, env(safe-area-inset-left, 0px));
+}
+.cook-sub {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 4px max(14px, env(safe-area-inset-right, 0px)) 12px max(20px, env(safe-area-inset-left, 0px));
 }
 .cook-x {
   width: 42px; height: 42px; flex-shrink: 0; border-radius: 999px; border: 1px solid var(--rule); background: var(--card);
   color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center;
 }
 .cook-head { flex: 1; min-width: 0; }
-.cook-title { font-family: var(--font-display); font-weight: 700; font-size: 17px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cook-title { flex: 1; min-width: 0; font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1.2; text-wrap: balance; padding-top: 6px; }
 .cook-count { font-size: 12.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .cook-ing-btn {
   flex-shrink: 0; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; color: var(--ink);
@@ -567,7 +571,7 @@ a.source-link:hover { text-decoration: underline; }
 .cook-ing li.list-head:first-child { margin-top: 0; }
 .cook-body {
   flex: 1; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 18px;
-  padding: 24px max(24px, env(safe-area-inset-right, 0px)) 24px max(24px, env(safe-area-inset-left, 0px));
+  padding: 24px max(36px, env(safe-area-inset-right, 0px)) 24px max(36px, env(safe-area-inset-left, 0px));
   max-width: 720px; width: 100%; margin: 0 auto;
 }
 .cook-section { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brick); }
@@ -579,15 +583,27 @@ a.source-link:hover { text-decoration: underline; }
 .cook-timer .timer-btn { font-size: 20px; padding: 14px 24px; border-radius: 999px; }
 .cook-next { font-size: 14px; color: var(--ink-soft); line-height: 1.45; border-top: 1px solid var(--rule); padding-top: 14px; }
 .cook-next span { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
-.cook-foot {
-  display: grid; grid-template-columns: 1fr 2fr; gap: 10px; border-top: 1px solid var(--rule); background: var(--paper);
-  padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+.cook-stage { position: relative; flex: 1; min-height: 0; display: flex; }
+.cook-body { cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.cook-edge {
+  position: absolute; top: 0; bottom: 0; width: 28px; border: none; background: transparent; cursor: pointer;
+  display: grid; place-items: center; color: var(--ink-soft); font-size: 30px; line-height: 1; padding: 0; opacity: 0.55;
+  -webkit-tap-highlight-color: transparent;
 }
-.cook-foot button { font-family: var(--font-body); font-size: 17px; font-weight: 700; border-radius: 12px; padding: 16px; cursor: pointer; }
-.cook-foot button:disabled { opacity: 0.4; cursor: default; }
+.cook-edge.prev { left: env(safe-area-inset-left, 0px); }
+.cook-edge.next { right: env(safe-area-inset-right, 0px); }
+.cook-edge.flash { animation: edgeFlash 0.35s ease; }
+@keyframes edgeFlash { 0% { opacity: 1; color: var(--sage); } 100% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .cook-edge.flash { animation: none; } }
+.cook-finish {
+  align-self: stretch; margin-top: 6px; padding: 16px; border-radius: 12px; border: none; cursor: pointer;
+  background: var(--sage); color: var(--card); font-family: var(--font-body); font-size: 17px; font-weight: 700;
+}
+.cook-hint {
+  text-align: center; font-size: 13px; color: var(--ink-soft); border-top: 1px solid var(--rule);
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+}
 body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
-body.cooking .timer-dock { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
-body.cooking .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 .meat-unit { display: inline-grid; grid-template-columns: repeat(2, 64px); margin-bottom: 14px; }
 .meat-group { margin-bottom: 12px; }
 .meat-group-name { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sage); margin-bottom: 6px; }
@@ -757,8 +773,11 @@ body.cooking .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 
 <div class="cook" id="cook" role="dialog" aria-modal="true" aria-labelledby="cookTitle" hidden>
   <div class="cook-top">
+    <div class="cook-title" id="cookTitle"></div>
     <button type="button" class="cook-x" id="cookClose" aria-label="Exit cooking mode">&times;</button>
-    <div class="cook-head"><div class="cook-title" id="cookTitle"></div><div class="cook-count" id="cookCount"></div></div>
+  </div>
+  <div class="cook-sub">
+    <div class="cook-count" id="cookCount"></div>
     <button type="button" class="cook-ing-btn" id="cookIngBtn" aria-expanded="false" aria-controls="cookIng">Ingredients <span class="chev" aria-hidden="true">▾</span></button>
   </div>
   <div class="cook-bar" aria-hidden="true"><span id="cookBar"></span></div>
@@ -766,11 +785,12 @@ body.cooking .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
     <div class="cook-serves" id="cookServes"></div>
     <ul id="cookIngList"></ul>
   </div>
-  <div class="cook-body" id="cookBody" aria-live="polite"></div>
-  <div class="cook-foot">
-    <button type="button" class="btn-secondary" id="cookPrev">Back</button>
-    <button type="button" class="btn-save" id="cookNext">Next</button>
+  <div class="cook-stage">
+    <div class="cook-body" id="cookBody" aria-live="polite"></div>
+    <button type="button" class="cook-edge prev" id="cookPrev" aria-label="Previous step"><span aria-hidden="true">‹</span></button>
+    <button type="button" class="cook-edge next" id="cookNext" aria-label="Next step"><span aria-hidden="true">›</span></button>
   </div>
+  <div class="cook-hint" id="cookHint" hidden>Tap the right side for the next step, the left side to go back.</div>
 </div>
 
 <div class="timer-dock" id="timerDock" hidden aria-live="polite" aria-label="Running timers"></div>
@@ -1910,7 +1930,9 @@ function openCook(r) {
   document.body.classList.add("cooking");
   renderCookStep();
   updateWake();
-  setTimeout(() => document.getElementById("cookNext").focus(), 50);
+  let seen = false; try { seen = localStorage.getItem("recipeBox.cookHint") === "1"; } catch (e) {}
+  document.getElementById("cookHint").hidden = seen;
+  setTimeout(() => document.getElementById("cookClose").focus(), 50);
 }
 function closeCook() {
   if (cook.r) cookPos[cook.r.id] = cook.i;
@@ -1944,22 +1966,37 @@ function renderCookStep() {
     <div class="cook-num" aria-hidden="true">${s.n}</div>
     <p class="cook-text">${escapeHtml(s.text)}</p>
     ${dur ? `<div class="cook-timer">${timerBtnHtml(`${r.id}:${s.idx}`, dur.seconds, dur.label, `${r.title} · step ${s.n}`)}</div>` : ""}
-    ${next ? `<div class="cook-next"><span>Up next</span>${escapeHtml(next.text)}</div>` : `<div class="cook-next last"><span>Last step</span>Tap Done when you're finished.</div>`}`;
+    ${next ? `<div class="cook-next"><span>Up next</span>${escapeHtml(next.text)}</div>` : `<button type="button" class="cook-finish" id="cookFinish">Finish cooking</button>`}`;
   body.scrollTop = 0;
-  const prev = document.getElementById("cookPrev"), nxt = document.getElementById("cookNext");
-  prev.disabled = i === 0;
-  nxt.textContent = next ? "Next" : "Done";
+  document.getElementById("cookPrev").hidden = i === 0;
+  document.getElementById("cookNext").hidden = !next;
+  const fin = document.getElementById("cookFinish");
+  if (fin) fin.addEventListener("click", finishCook);
   syncTimerButtons(); renderDock();
+}
+function finishCook() {
+  cook.i = 0; closeCook(); cookPos[cook.r.id] = 0;
+  const s = document.getElementById("startCook"); if (s) s.textContent = "▶ Start cooking";
+  showToast("Enjoy!", { ms: 2500 });
 }
 function cookGo(d) {
   const j = cook.i + d;
-  if (j < 0) return;
-  if (j >= cook.steps.length) { cook.i = 0; closeCook(); cookPos[cook.r.id] = 0; const s = document.getElementById("startCook"); if (s) s.textContent = "▶ Start cooking"; showToast("Enjoy!", { ms: 2500 }); return; }
+  if (j < 0 || j >= cook.steps.length) return;
   cook.i = j; renderCookStep();
+  const flash = document.getElementById(d > 0 ? "cookNext" : "cookPrev");
+  flash.classList.remove("flash"); void flash.offsetWidth; flash.classList.add("flash");
+  const hint = document.getElementById("cookHint");
+  if (!hint.hidden) { hint.hidden = true; try { localStorage.setItem("recipeBox.cookHint", "1"); } catch (e) {} }
 }
 document.getElementById("cookPrev").addEventListener("click", () => cookGo(-1));
 document.getElementById("cookNext").addEventListener("click", () => cookGo(1));
 document.getElementById("cookClose").addEventListener("click", closeCook);
+document.getElementById("cookBody").addEventListener("click", e => {
+  if (e.target.closest("button, a")) return;
+  if (window.getSelection && String(window.getSelection())) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  cookGo(e.clientX - r.left < r.width / 3 ? -1 : 1);
+});
 document.getElementById("cookIngBtn").addEventListener("click", () => setCookIng(document.getElementById("cookIng").hidden));
 document.getElementById("cookIngList").addEventListener("click", e => {
   const btn = e.target.closest(".qty"); if (!btn) return;
