@@ -284,12 +284,18 @@ button:focus-visible, .card:focus-visible, .tab:focus-visible { outline: 2px sol
 .vote {
   position: relative; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--rule);
   background: transparent; cursor: pointer; font-size: 17px; line-height: 1; display: grid; place-items: center;
-  filter: grayscale(1); opacity: 0.6; transition: filter 0.2s ease, opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  opacity: 0.75; transition: filter 0.2s ease, opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
-.vote:hover { opacity: 0.9; filter: grayscale(0.4); }
+.vote:hover { opacity: 1; }
 .vote.on { filter: none; opacity: 1; background: var(--sage-soft); border-color: var(--sage); }
-.vote .face { display: inline-block; }
+.vote .face { display: inline-flex; color: var(--ink-soft); }
+.vote .face .ico { width: 18px; height: 18px; }
+.vote.on .face { color: var(--sage); }
+.vote.on .face .ico path { fill: var(--sage-soft); }
+.timer-btn .ico { width: 1.05em; height: 1.05em; vertical-align: -0.15em; margin-right: 0.35em; }
+.timer-btn span { vertical-align: baseline; }
+.alarm-bell { color: var(--brick); }
 .vote.pop .face { animation: votePop 0.5s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes votePop {
   0% { transform: scale(1) rotate(0); }
@@ -343,7 +349,7 @@ button:focus-visible, .card:focus-visible, .tab:focus-visible { outline: 2px sol
 }
 @keyframes dialogIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .dialog { animation: none; } }
-.dialog-emoji { font-size: 34px; line-height: 1; margin-bottom: 10px; }
+.dialog-emoji { line-height: 1; margin-bottom: 10px; color: var(--brick); }
 .dialog h2 { font-family: var(--font-display); font-size: 21px; font-weight: 700; margin: 0 0 6px; text-wrap: balance; }
 .dialog p { font-size: 14px; color: var(--ink-soft); margin: 0 0 20px; line-height: 1.45; }
 .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -660,7 +666,7 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
 .meat-facts .v { font-size: 14.5px; font-weight: 600; }
 .meat-src { font-size: 12px; color: var(--ink-soft); margin: 16px 0 0; line-height: 1.45; }
 /* ================= Cookbook view (menu › View) ================= */
-.cb-only, .ti-art { display: none; }
+.cb-only { display: none; }
 :root[data-view="cookbook"] {
   --paper: #EFE7CF; --card: #F6F0DC; --ink: #2A3A17; --ink-soft: #5A6345; --rule: #C9BE9C;
   --brick: #A4462A; --brick-dark: #7F3219; --sage: #3F5A2A; --sage-soft: #E2DAC0; --gold: #8A5E12;
@@ -674,7 +680,6 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
     --shadow: rgba(0, 0, 0, 0.45);
   }
 }
-[data-view="cookbook"] .ti-emoji { display: none; }
 [data-view="cookbook"] .ti-art, [data-view="cookbook"] .cb-only { display: flex; }
 [data-view="cookbook"] body { font-size: 17px; }
 [data-view="cookbook"] header.top { flex-direction: column; align-items: center; text-align: center; position: relative; }
@@ -729,6 +734,7 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
 [data-view="cookbook"] .drawer-head h2 { font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
 [data-view="cookbook"] .drawer-sec h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
 [data-view="cookbook"] .tool-icon { color: var(--ink); }
+[data-view="cookbook"] .dock-time { color: inherit; font-weight: 600; }
 
 /* Sideways phone: cover the app and ask to turn it upright (iPhone can't lock orientation for web apps) */
 .rotate-cover { display: none; }
@@ -842,12 +848,12 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
     <section class="drawer-sec">
       <h3>Kitchen tools</h3>
       <button type="button" class="tool-btn" id="openRice">
-        <span class="tool-icon" aria-hidden="true"><span class="ti-emoji">🍚</span><span class="ti-art" data-art="Rice bowl"></span></span>
+        <span class="tool-icon" aria-hidden="true"><span class="ti-art" data-art="Rice bowl"></span></span>
         <span class="tool-text"><b>Rice calculator</b><small>Rice and water for any crowd</small></span>
         <span class="tool-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-btn" id="openMeat">
-        <span class="tool-icon" aria-hidden="true"><span class="ti-emoji">🌡️</span><span class="ti-art" data-art="Thermometer"></span></span>
+        <span class="tool-icon" aria-hidden="true"><span class="ti-art" data-art="Thermometer"></span></span>
         <span class="tool-text"><b>Meat temperatures</b><small>Doneness and pull temps by cut</small></span>
         <span class="tool-arrow" aria-hidden="true">›</span>
       </button>
@@ -896,7 +902,7 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
 
 <div class="overlay confirm-overlay" id="confirmOverlay">
   <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
-    <div class="dialog-emoji" aria-hidden="true">👎</div>
+    <div class="dialog-emoji" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(180 12 12)"><path d="M7 11v9H4.5a.5.5 0 01-.5-.5v-8a.5.5 0 01.5-.5H7zm0 0l3.6-6.6c.3-.5.8-.6 1.3-.4 1 .4 1.5 1.5 1.2 2.6L12.5 10H18a2 2 0 012 2.4l-1.3 6A2 2 0 0116.7 20H7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></g></svg></div>
     <h2 id="confirmTitle">Remove this recipe?</h2>
     <p id="confirmText"></p>
     <div class="dialog-actions">
@@ -932,7 +938,7 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
 
 <div class="alarm" id="alarm" role="alertdialog" aria-modal="true" aria-labelledby="alarmTitle" hidden>
   <div class="alarm-card">
-    <div class="alarm-bell" aria-hidden="true">⏰</div>
+    <div class="alarm-bell" aria-hidden="true"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" aria-hidden="true"><path d="M14 33V22a10 10 0 0120 0v11l3 4H11z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 41a4 4 0 008 0M24 8v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
     <h2 id="alarmTitle">Time's up</h2>
     <p class="alarm-ctx" id="alarmCtx"></p>
     <p class="alarm-len" id="alarmLen"></p>
@@ -1124,7 +1130,7 @@ let tickId = null, alarmKey = null, audioCtx = null, beepId = null, buzzId = nul
 const baseTitle = document.title;
 
 function timerBtnHtml(key, seconds, label, ctx) {
-  return `<button class="timer-btn" type="button" data-key="${escapeHtml(key)}" data-seconds="${seconds}" data-label="${escapeHtml(label)}" data-ctx="${escapeHtml(ctx)}">⏱ ${escapeHtml(label)}</button>`;
+  return `<button class="timer-btn" type="button" data-key="${escapeHtml(key)}" data-seconds="${seconds}" data-label="${escapeHtml(label)}" data-ctx="${escapeHtml(ctx)}"><svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 9.5V13l2.5 1.8M10 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>${escapeHtml(label)}</span></button>`;
 }
 function remainingSec(t) { return Math.max(0, Math.ceil((t.end - Date.now()) / 1000)); }
 function clockText(sec) {
@@ -1136,7 +1142,7 @@ function syncTimerButtons() {
     const t = timers.get(btn.dataset.key);
     btn.classList.toggle("running", !!t && !t.done);
     btn.classList.toggle("done", !!t && t.done);
-    btn.textContent = !t ? `⏱ ${btn.dataset.label}` : t.done ? "Done ✓" : clockText(remainingSec(t));
+    btn.innerHTML = !t ? `<svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 9.5V13l2.5 1.8M10 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>${escapeHtml(btn.dataset.label)}</span>` : t.done ? "Done" : clockText(remainingSec(t));
     btn.setAttribute("aria-label", !t ? `Start ${btn.dataset.label} timer` : t.done ? "Timer done. Tap to clear" : `Cancel timer, ${clockText(remainingSec(t))} left`);
   });
 }
@@ -1223,10 +1229,10 @@ function fireAlarm(key) {
   const buzz = () => { try { navigator.vibrate && navigator.vibrate([400, 150, 400]); } catch (e) {} };
   buzz(); clearInterval(buzzId); buzzId = setInterval(buzz, 1600);
   let on = false; clearInterval(flashId);
-  flashId = setInterval(() => { on = !on; document.title = on ? "⏰ Time's up!" : baseTitle; }, 900);
+  flashId = setInterval(() => { on = !on; document.title = on ? "Time's up!" : baseTitle; }, 900);
   setTimeout(() => { if (alarmKey === key) { clearInterval(beepId); clearInterval(buzzId); } }, 3 * 60 * 1000);
   try {
-    if (document.hidden && "Notification" in window && Notification.permission === "granted") new Notification("⏰ Time's up", { body: t.ctx });
+    if (document.hidden && "Notification" in window && Notification.permission === "granted") new Notification("Time's up", { body: t.ctx });
   } catch (e) { /* not supported here */ }
 }
 function stopAlarm(silentOnly) {
@@ -1281,8 +1287,8 @@ function timeHtml(r) {
 function votesHtml(r) {
   const on = likes.has(r.id);
   return `<div class="votes">
-    <button type="button" class="vote up${on ? " on" : ""}" data-vote="up" data-id="${escapeHtml(r.id)}" aria-pressed="${on}" aria-label="${on ? "Unlike" : "Like"} ${escapeHtml(r.title)}"><span class="face">👍</span></button>
-    <button type="button" class="vote down" data-vote="down" data-id="${escapeHtml(r.id)}" aria-label="Remove ${escapeHtml(r.title)}"><span class="face">👎</span></button>
+    <button type="button" class="vote up${on ? " on" : ""}" data-vote="up" data-id="${escapeHtml(r.id)}" aria-pressed="${on}" aria-label="${on ? "Unlike" : "Like"} ${escapeHtml(r.title)}"><span class="face"><svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 11v9H4.5a.5.5 0 01-.5-.5v-8a.5.5 0 01.5-.5H7zm0 0l3.6-6.6c.3-.5.8-.6 1.3-.4 1 .4 1.5 1.5 1.2 2.6L12.5 10H18a2 2 0 012 2.4l-1.3 6A2 2 0 0116.7 20H7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></button>
+    <button type="button" class="vote down" data-vote="down" data-id="${escapeHtml(r.id)}" aria-label="Remove ${escapeHtml(r.title)}"><span class="face"><svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(180 12 12)"><path d="M7 11v9H4.5a.5.5 0 01-.5-.5v-8a.5.5 0 01.5-.5H7zm0 0l3.6-6.6c.3-.5.8-.6 1.3-.4 1 .4 1.5 1.5 1.2 2.6L12.5 10H18a2 2 0 012 2.4l-1.3 6A2 2 0 0116.7 20H7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></g></svg></span></button>
   </div>`;
 }
 
@@ -1374,7 +1380,7 @@ function cbEntry(r) {
   const time = totalSeconds(r) ? formatDurationLabel(totalSeconds(r)) : "";
   const meta = [time, r.whole30 ? "Whole30" : "", ...(r.tags || [])].filter(Boolean).join(" · ");
   return `<div class="card cb-entry" data-id="${escapeHtml(r.id)}" tabindex="0" role="button">
-    <span class="cb-title">${escapeHtml(r.title)}${likes.has(r.id) ? ` <span class="cb-liked" aria-label="Liked">♥</span>` : ""}</span>
+    <span class="cb-title">${escapeHtml(r.title)}${likes.has(r.id) ? ` <span class="cb-liked" aria-label="Liked">♥\uFE0E</span>` : ""}</span>
     <span class="cb-meta">${escapeHtml(meta)}</span></div>`;
 }
 const CB_ORN = `<div class="cb-orn" aria-hidden="true"><span></span><i></i><span></span></div>`;
@@ -1413,7 +1419,7 @@ function renderGrid() {
   const done = document.getElementById("drawerDone");
   if (done) done.textContent = list.length ? `Show ${list.length} recipe${list.length === 1 ? "" : "s"}` : "No matches";
   empty.innerHTML = showingRemoved
-    ? "<strong>Nothing removed</strong>Recipes you 👎 and remove will show up here."
+    ? "<strong>Nothing removed</strong>Recipes you remove will show up here."
     : "<strong>No recipes match</strong>Try a different search term or category.";
   document.getElementById("removedBanner").hidden = !showingRemoved;
   const link = document.getElementById("removedLink");
@@ -1434,11 +1440,11 @@ function renderGrid() {
   `).join("");
 }
 
-/* ---------- 👍 / 👎 ---------- */
+/* ---------- Like / remove ---------- */
 function burst(btn, emoji) {
   btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop");
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const up = emoji === "👍";
+  const up = emoji === "up";
   const colors = up ? ["var(--sage)", "var(--gold)", "var(--brick)"] : ["var(--ink-soft)", "var(--rule)", "var(--brick)"];
   const b = document.createElement("span");
   b.className = "burst";
@@ -1450,7 +1456,7 @@ function burst(btn, emoji) {
     const dist = 24 + Math.random() * 16;
     const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 4;
     const style = `--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px;--rot:${Math.round((Math.random() - 0.5) * 120)}deg;--d:${(Math.random() * 0.06).toFixed(2)}s;--c:${colors[i % colors.length]}`;
-    html += i % 3 === 0 ? `<span class="p mini" style="${style}">${emoji}</span>` : `<span class="p dot" style="${style}"></span>`;
+    html += `<span class="p dot" style="${style}"></span>`;
   }
   b.innerHTML = html;
   btn.appendChild(b);
@@ -1468,12 +1474,12 @@ function syncVoteButtons(id) {
 function handleVote(btn) {
   const id = btn.dataset.id;
   if (btn.dataset.vote === "up") {
-    if (likes.has(id)) { likes.delete(id); } else { likes.add(id); burst(btn, "👍"); }
+    if (likes.has(id)) { likes.delete(id); } else { likes.add(id); burst(btn, "up"); }
     saveVotes();
     syncVoteButtons(id);
     if (sortMode === "liked") setTimeout(renderGrid, 650);
   } else {
-    burst(btn, "👎");
+    burst(btn, "down");
     setTimeout(() => openConfirm(id), 320);
   }
 }
@@ -1879,7 +1885,7 @@ function openDetail(id) {
     <div id="editMount"></div>
     <div id="viewBody">
       <div class="desc-text">${escapeHtml(r.description || "")}</div>
-      ${r.steps.some(x => !isHeading(x)) ? `<button type="button" class="start-cook" id="startCook">${cookPos[r.id] ? `▶ Resume cooking · step ${buildCookSteps(r)[cookPos[r.id]]?.n || 1}` : "▶ Start cooking"}</button>` : ""}
+      ${r.steps.some(x => !isHeading(x)) ? `<button type="button" class="start-cook" id="startCook">${cookPos[r.id] ? `Resume cooking · step ${buildCookSteps(r)[cookPos[r.id]]?.n || 1}` : "Start cooking"}</button>` : ""}
       <div class="ing-head">
         <h3>Ingredients</h3>
         <div class="scaler" role="group" aria-label="Adjust servings">
@@ -2157,7 +2163,7 @@ function closeCook() {
   document.body.classList.remove("cooking");
   updateWake(); renderDock();
   const start = document.getElementById("startCook");
-  if (start) { start.textContent = cook.i > 0 ? `▶ Resume cooking · step ${cook.steps[cook.i].n}` : "▶ Start cooking"; start.focus(); }
+  if (start) { start.textContent = cook.i > 0 ? `Resume cooking · step ${cook.steps[cook.i].n}` : "Start cooking"; start.focus(); }
 }
 function renderCookIngredients() {
   const r = cook.r;
@@ -2196,7 +2202,7 @@ function renderCookStep() {
 }
 function finishCook() {
   cook.i = 0; closeCook(); cookPos[cook.r.id] = 0;
-  const s = document.getElementById("startCook"); if (s) s.textContent = "▶ Start cooking";
+  const s = document.getElementById("startCook"); if (s) s.textContent = "Start cooking";
   showToast("Enjoy!", { ms: 2500 });
 }
 function cookGo(d) {
@@ -2360,7 +2366,7 @@ function renderMeat() {
     const same = JSON.stringify(l.pull) === JSON.stringify(l.final);
     const below = hiOf(l.final) < m.usda;
     return `<div class="meat-row${l.rec ? " rec" : ""}">
-      <div class="meat-lvl"><b>${escapeHtml(l.name)}</b>${l.rec ? `<span class="rec-tag">★ Recommended</span>` : ""}<span class="meat-look">${escapeHtml(l.look || "")}${below ? ` · <span class="below">below USDA minimum</span>` : ""}</span></div>
+      <div class="meat-lvl"><b>${escapeHtml(l.name)}</b>${l.rec ? `<span class="rec-tag">Recommended</span>` : ""}<span class="meat-look">${escapeHtml(l.look || "")}${below ? ` · <span class="below">below USDA minimum</span>` : ""}</span></div>
       <div class="meat-temps">
         ${same ? `<div><span class="k">Cook to</span><span class="v">${tempText(l.final)}</span></div>`
           : `<div><span class="k">Pull at</span><span class="v">${tempText(l.pull)}</span></div>
