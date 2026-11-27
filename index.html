@@ -1,16 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-view="cookbook">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Recipe Box">
-<meta name="theme-color" content="#F6F1E6">
+<meta name="theme-color" content="#EFE7CF">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <title>Recipe Box</title>
-<script>try{if(JSON.parse(localStorage.getItem("recipeBox.view"))==="cookbook")document.documentElement.dataset.view="cookbook"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -827,13 +826,6 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
   </div>
   <div class="drawer-body">
     <section class="drawer-sec">
-      <h3>View</h3>
-      <div class="seg" id="viewOptions" role="radiogroup" aria-label="Look of the app">
-        <button type="button" role="radio" data-view="classic">Classic</button>
-        <button type="button" role="radio" data-view="cookbook">Cookbook</button>
-      </div>
-    </section>
-    <section class="drawer-sec">
       <h3>Sort</h3>
       <div class="seg" id="sortOptions" role="radiogroup" aria-label="Sort recipes">
         <button type="button" role="radio" data-sort="az">A–Z</button>
@@ -1370,19 +1362,12 @@ function roman(n) {
   let out = ""; [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].forEach(([v, sym]) => { while (n >= v) { out += sym; n -= v; } });
   return out;
 }
-let viewMode = store.get("recipeBox.view", "classic") === "cookbook" ? "cookbook" : "classic";
-const isBook = () => viewMode === "cookbook";
+// Cookbook is the only look now (Classic was retired Nov 2026). isBook() stays so the code paths read clearly.
+const isBook = () => true;
 function applyView() {
-  document.documentElement.dataset.view = viewMode;
-  document.querySelectorAll("#viewOptions button").forEach(b => b.setAttribute("aria-checked", b.dataset.view === viewMode));
   const tc = document.querySelector('meta[name="theme-color"]');
   if (tc) tc.content = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim() || tc.content;
 }
-document.getElementById("viewOptions").addEventListener("click", e => {
-  const b = e.target.closest("button[data-view]"); if (!b) return;
-  viewMode = b.dataset.view; store.set("recipeBox.view", viewMode);
-  applyView(); renderGrid();
-});
 document.querySelectorAll(".ti-art").forEach(el => { el.innerHTML = artSvg(el.dataset.art, 34); });
 applyView();
 function cbEntry(r) {
