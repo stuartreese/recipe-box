@@ -10,6 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <title>Recipe Box</title>
+<script>try{var t=JSON.parse(localStorage.getItem("recipeBox.theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -166,6 +167,7 @@ header.top { display: flex; align-items: flex-start; justify-content: space-betw
 .drawer-done { width: 100%; font-family: var(--font-body); font-size: 15px; font-weight: 600; padding: 13px; border-radius: 8px; cursor: pointer; }
 
 .seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+#themeOptions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .seg button {
   font-family: var(--font-body); font-size: 13.5px; font-weight: 500; color: var(--ink); background: transparent;
   border: 1px solid var(--rule); border-radius: 8px; padding: 10px 8px; cursor: pointer;
@@ -680,11 +682,22 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
     --shadow: rgba(0, 0, 0, 0.45);
   }
 }
+:root[data-view="cookbook"][data-theme="dark"] {
+  --paper: #1B2113; --card: #232A19; --ink: #EFE7CF; --ink-soft: #BDB795; --rule: #3F4731;
+    --brick: #E3926C; --brick-dark: #C9764F; --sage: #AFC48F; --sage-soft: #2E3622; --gold: #D8B064;
+    --shadow: rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+:root[data-view="cookbook"][data-theme="light"] { color-scheme: light; }
 [data-view="cookbook"] .ti-art, [data-view="cookbook"] .cb-only { display: flex; }
 [data-view="cookbook"] body { font-size: 17px; }
 [data-view="cookbook"] header.top { flex-direction: column; align-items: center; text-align: center; position: relative; }
 [data-view="cookbook"] header.top .title-block { display: flex; flex-direction: column; align-items: center; }
-[data-view="cookbook"] header.top .menu-btn { position: absolute; right: 0; top: 0; }
+[data-view="cookbook"] header.top .menu-btn { position: absolute; right: -8px; top: -10px; }
+[data-view="cookbook"] .menu-btn, [data-view="cookbook"] .mini-bar .menu-btn { border: none; background: transparent; }
+[data-view="cookbook"] .menu-btn:hover { background: transparent; }
+@media (hover: hover) { [data-view="cookbook"] .menu-btn:hover { opacity: 0.7; } }
+[data-view="cookbook"] .menu-btn svg { width: 24px; height: 24px; }
 [data-view="cookbook"] h1#siteTitle { font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(40px, 12vw, 58px); line-height: 0.95; max-width: 6.2ch; }
 [data-view="cookbook"] .tagline { font-style: italic; font-size: 17px; }
 [data-view="cookbook"] .search-wrap { background: transparent; border: none; border-bottom: 1.5px solid var(--ink); border-radius: 0; box-shadow: none; }
@@ -831,6 +844,14 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
     <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
   </div>
   <div class="drawer-body">
+    <section class="drawer-sec">
+      <h3>Appearance</h3>
+      <div class="seg" id="themeOptions" role="radiogroup" aria-label="Light or dark">
+        <button type="button" role="radio" data-theme-opt="light">Light</button>
+        <button type="button" role="radio" data-theme-opt="dark">Dark</button>
+        <button type="button" role="radio" data-theme-opt="auto">Match phone</button>
+      </div>
+    </section>
     <section class="drawer-sec">
       <h3>Sort</h3>
       <div class="seg" id="sortOptions" role="radiogroup" aria-label="Sort recipes">
@@ -1374,8 +1395,20 @@ function applyView() {
   const tc = document.querySelector('meta[name="theme-color"]');
   if (tc) tc.content = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim() || tc.content;
 }
+let themeMode = store.get("recipeBox.theme", "auto");
+function applyTheme() {
+  if (themeMode === "light" || themeMode === "dark") document.documentElement.dataset.theme = themeMode;
+  else delete document.documentElement.dataset.theme;
+  document.querySelectorAll("#themeOptions button").forEach(b => b.setAttribute("aria-checked", b.dataset.themeOpt === themeMode));
+  applyView();
+}
+document.getElementById("themeOptions").addEventListener("click", e => {
+  const b = e.target.closest("button[data-theme-opt]"); if (!b) return;
+  themeMode = b.dataset.themeOpt; store.set("recipeBox.theme", themeMode); applyTheme();
+});
+if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyView());
 document.querySelectorAll(".ti-art").forEach(el => { el.innerHTML = artSvg(el.dataset.art, 34); });
-applyView();
+applyTheme();
 function cbEntry(r) {
   const time = totalSeconds(r) ? formatDurationLabel(totalSeconds(r)) : "";
   const meta = [time, r.whole30 ? "Whole30" : "", ...(r.tags || [])].filter(Boolean).join(" · ");
