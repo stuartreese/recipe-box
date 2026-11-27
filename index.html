@@ -10,9 +10,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <title>Recipe Box</title>
+<script>try{if(JSON.parse(localStorage.getItem("recipeBox.view"))==="cookbook")document.documentElement.dataset.view="cookbook"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* Layout: masthead, filter tabs, responsive card grid, overlay panel for full recipe detail */
 :root {
@@ -659,6 +660,77 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
 .meat-facts .k { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
 .meat-facts .v { font-size: 14.5px; font-weight: 600; }
 .meat-src { font-size: 12px; color: var(--ink-soft); margin: 16px 0 0; line-height: 1.45; }
+/* ================= Cookbook view (menu › View) ================= */
+.cb-only, .ti-art { display: none; }
+:root[data-view="cookbook"] {
+  --paper: #EFE7CF; --card: #F6F0DC; --ink: #2A3A17; --ink-soft: #5A6345; --rule: #C9BE9C;
+  --brick: #A4462A; --brick-dark: #7F3219; --sage: #3F5A2A; --sage-soft: #E2DAC0; --gold: #8A5E12;
+  --shadow: rgba(42, 58, 23, 0.14);
+  --font-display: 'Bodoni Moda', Didot, Georgia, serif; --font-body: 'EB Garamond', Garamond, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-view="cookbook"]:not([data-theme="light"]) {
+    --paper: #1B2113; --card: #232A19; --ink: #EFE7CF; --ink-soft: #BDB795; --rule: #3F4731;
+    --brick: #E3926C; --brick-dark: #C9764F; --sage: #AFC48F; --sage-soft: #2E3622; --gold: #D8B064;
+    --shadow: rgba(0, 0, 0, 0.45);
+  }
+}
+[data-view="cookbook"] .ti-emoji { display: none; }
+[data-view="cookbook"] .ti-art, [data-view="cookbook"] .cb-only { display: flex; }
+[data-view="cookbook"] body { font-size: 17px; }
+[data-view="cookbook"] header.top { flex-direction: column; align-items: center; text-align: center; position: relative; }
+[data-view="cookbook"] header.top .title-block { display: flex; flex-direction: column; align-items: center; }
+[data-view="cookbook"] header.top .menu-btn { position: absolute; right: 0; top: 0; }
+[data-view="cookbook"] h1#siteTitle { font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(40px, 12vw, 58px); line-height: 0.95; max-width: 6.2ch; }
+[data-view="cookbook"] .tagline { font-style: italic; font-size: 17px; }
+[data-view="cookbook"] .search-wrap { background: transparent; border: none; border-bottom: 1.5px solid var(--ink); border-radius: 0; box-shadow: none; }
+[data-view="cookbook"] .mini-bar .search-wrap { border-bottom-width: 1.5px; }
+[data-view="cookbook"] .search-wrap input { font-family: var(--font-body); font-size: 18px; }
+.grid.cb-index { display: flex; flex-direction: column; align-items: center; gap: 26px; padding-top: 8px; }
+.cb-chapter { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 520px; }
+.cb-art { display: flex; justify-content: center; align-items: flex-end; gap: 4px; color: var(--ink); }
+.cb-name { font-family: var(--font-display); font-weight: 500; font-size: 26px; letter-spacing: 0.1em; text-transform: uppercase; margin: 2px 0 0; text-align: center; }
+.cb-count { font-style: italic; font-size: 15px; color: var(--ink-soft); margin-top: -6px; }
+.cb-list { display: flex; flex-direction: column; width: 100%; margin-top: 4px; }
+.grid.cb-index .card.cb-entry {
+  background: transparent; border: none; border-radius: 6px; box-shadow: none; padding: 9px 8px; gap: 1px;
+  align-items: center; text-align: center; transform: none;
+}
+.grid.cb-index .card.cb-entry:hover { background: var(--sage-soft); transform: none; box-shadow: none; }
+.grid.cb-index .card.cb-entry:active { background: var(--sage-soft); }
+.cb-title { font-size: 19px; line-height: 1.2; text-wrap: balance; }
+.cb-liked { color: var(--brick); font-size: 14px; }
+.cb-meta { font-style: italic; font-size: 14.5px; color: var(--ink-soft); }
+.cb-orn { display: flex; align-items: center; gap: 10px; color: var(--ink-soft); }
+.cb-orn span { width: 64px; border-top: 1px solid currentColor; opacity: 0.7; }
+.cb-orn i { width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); opacity: 0.8; }
+/* recipe panel */
+[data-view="cookbook"] .panel .cb-art { margin: 6px 0 4px; }
+[data-view="cookbook"] .panel h2 { font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em; text-align: center; padding: 0 30px; font-size: 27px; line-height: 1.08; }
+[data-view="cookbook"] .panel .meta-row, [data-view="cookbook"] .panel .time-line { justify-content: center; text-align: center; }
+[data-view="cookbook"] .panel .time-note, [data-view="cookbook"] .panel .desc-text { text-align: center; font-style: italic; font-size: 17px; }
+[data-view="cookbook"] .panel h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+[data-view="cookbook"] .panel li { font-size: 17.5px; line-height: 1.5; }
+[data-view="cookbook"] .panel ol.steps-list li::marker { font-family: var(--font-display); font-weight: 500; }
+[data-view="cookbook"] .panel li.list-head { font-style: italic; }
+[data-view="cookbook"] .panel .notes-text { font-size: 16.5px; }
+[data-view="cookbook"] .tag { font-family: var(--font-body); font-size: 14px; font-style: italic; letter-spacing: 0; text-transform: none; }
+/* cooking mode */
+.cook-art { display: none; }
+[data-view="cookbook"] .cook-main { align-items: center; text-align: center; }
+[data-view="cookbook"] .cook-art { display: flex; justify-content: center; color: var(--ink); }
+[data-view="cookbook"] .cook-num { width: auto; height: auto; background: none; color: var(--ink); font-weight: 500; font-size: 40px; border-radius: 0; }
+[data-view="cookbook"] .cook-text { font-family: var(--font-body); font-size: clamp(25px, 6.6vw, 32px); line-height: 1.3; }
+[data-view="cookbook"] .cook-title { font-family: var(--font-display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; font-size: 17px; line-height: 1.2; }
+[data-view="cookbook"] .cook-count { font-style: italic; font-size: 16px; }
+[data-view="cookbook"] .cook-next { text-align: center; font-style: italic; font-size: 16px; border-top-color: var(--ink); }
+[data-view="cookbook"] .cook-next span { font-family: var(--font-display); font-style: normal; font-weight: 500; letter-spacing: 0.14em; }
+[data-view="cookbook"] .cook-timer .timer-btn { background: transparent; border: 1.5px solid var(--ink); color: var(--ink); }
+/* menu */
+[data-view="cookbook"] .drawer-head h2 { font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+[data-view="cookbook"] .drawer-sec h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+[data-view="cookbook"] .tool-icon { color: var(--ink); }
+
 /* Sideways phone: cover the app and ask to turn it upright (iPhone can't lock orientation for web apps) */
 .rotate-cover { display: none; }
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
@@ -755,6 +827,13 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
   </div>
   <div class="drawer-body">
     <section class="drawer-sec">
+      <h3>View</h3>
+      <div class="seg" id="viewOptions" role="radiogroup" aria-label="Look of the app">
+        <button type="button" role="radio" data-view="classic">Classic</button>
+        <button type="button" role="radio" data-view="cookbook">Cookbook</button>
+      </div>
+    </section>
+    <section class="drawer-sec">
       <h3>Sort</h3>
       <div class="seg" id="sortOptions" role="radiogroup" aria-label="Sort recipes">
         <button type="button" role="radio" data-sort="az">A–Z</button>
@@ -771,12 +850,12 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
     <section class="drawer-sec">
       <h3>Kitchen tools</h3>
       <button type="button" class="tool-btn" id="openRice">
-        <span class="tool-icon" aria-hidden="true">🍚</span>
+        <span class="tool-icon" aria-hidden="true"><span class="ti-emoji">🍚</span><span class="ti-art" data-art="Rice bowl"></span></span>
         <span class="tool-text"><b>Rice calculator</b><small>Rice and water for any crowd</small></span>
         <span class="tool-arrow" aria-hidden="true">›</span>
       </button>
       <button type="button" class="tool-btn" id="openMeat">
-        <span class="tool-icon" aria-hidden="true">🌡️</span>
+        <span class="tool-icon" aria-hidden="true"><span class="ti-emoji">🌡️</span><span class="ti-art" data-art="Thermometer"></span></span>
         <span class="tool-text"><b>Meat temperatures</b><small>Doneness and pull temps by cut</small></span>
         <span class="tool-arrow" aria-hidden="true">›</span>
       </button>
@@ -1263,6 +1342,71 @@ document.getElementById("tabs").addEventListener("click", e => {
   renderGrid();
 });
 
+/* ---------- Cookbook view: line illustrations, chapters, numerals ---------- */
+const ART = {"Whisk": "<path d=\"M50 92V58\"/><rect x=\"46\" y=\"66\" width=\"8\" height=\"26\" rx=\"3\"/><path d=\"M50 58C30 44 30 14 50 8C70 14 70 44 50 58Z\"/><path d=\"M50 58C38 44 40 16 50 8C60 16 62 44 50 58Z\"/><path d=\"M50 58V8\"/><path d=\"M47 72v16M53 72v16\" stroke-width=\"0.6\"/>", "Wooden spoon": "<ellipse cx=\"50\" cy=\"22\" rx=\"13\" ry=\"17\"/><ellipse cx=\"50\" cy=\"22\" rx=\"8\" ry=\"12\" stroke-width=\"0.7\"/><path d=\"M47 38l-2 54h10l-2-54\"/><path d=\"M48 50v36M52 50v36\" stroke-width=\"0.5\"/>", "Chef's knife": "<path d=\"M20 70L74 22c6-4 10 0 6 6L34 74z\"/><path d=\"M30 68l40-38\" stroke-width=\"0.6\"/><path d=\"M34 74l-14 14c-3 3-8-2-5-5l14-14\"/><circle cx=\"24\" cy=\"80\" r=\"1\"/><circle cx=\"20\" cy=\"84\" r=\"1\"/>", "Fork & knife": "<path d=\"M34 92V50M28 12v22c0 8 12 8 12 0V12M34 12v20\"/><path d=\"M66 92V54c-6-2-8-18-6-30 1-8 4-12 6-12v42\"/><path d=\"M63 30v20\" stroke-width=\"0.5\"/>", "Rolling pin": "<g transform=\"rotate(-30 50 50)\"><rect x=\"22\" y=\"40\" width=\"56\" height=\"20\" rx=\"4\"/><path d=\"M8 50h14M78 50h14\"/><rect x=\"4\" y=\"46\" width=\"8\" height=\"8\" rx=\"3\"/><rect x=\"88\" y=\"46\" width=\"8\" height=\"8\" rx=\"3\"/><path d=\"M28 44v12M36 44v12M44 44v12M52 44v12M60 44v12M68 44v12\" stroke-width=\"0.4\"/></g>", "Dutch oven": "<path d=\"M16 46h68v26c0 10-14 16-34 16S16 82 16 72z\"/><path d=\"M12 46h76\"/><path d=\"M20 40c4-8 56-8 60 0\"/><path d=\"M44 32h12v-4H44z\"/><path d=\"M16 54h-6M84 54h6\"/><path d=\"M24 62v14M32 64v16M40 65v17M48 66v17M56 66v17M64 65v16M72 63v14\" stroke-width=\"0.5\"/>", "Saucepan": "<path d=\"M14 42h50v30c0 8-8 12-25 12S14 80 14 72z\"/><ellipse cx=\"39\" cy=\"42\" rx=\"25\" ry=\"5\"/><path d=\"M64 46l30-6c3 0 3 5 0 6l-30 8\"/><path d=\"M30 30c-3-5 3-8 0-14M40 28c-3-5 3-8 0-14M50 30c-3-5 3-8 0-14\" stroke-width=\"0.9\"/><path d=\"M20 56v18M28 58v20M36 58v21M44 58v21M52 58v20M60 56v16\" stroke-width=\"0.45\"/>", "Skillet": "<ellipse cx=\"40\" cy=\"56\" rx=\"32\" ry=\"12\"/><ellipse cx=\"40\" cy=\"56\" rx=\"26\" ry=\"8\" stroke-width=\"0.7\"/><path d=\"M8 56v5c0 7 14 13 32 13s32-6 32-13v-5\"/><path d=\"M72 52l22-10c2-1 4 2 2 3L74 58\"/><path d=\"M14 64l2 5M22 68l2 5M32 70l1 5M42 71v5M52 70l-1 5M62 68l-2 5\" stroke-width=\"0.5\"/>", "Sheet pan": "<path d=\"M8 60L40 40h52L60 60z\"/><path d=\"M8 60v6h52l32-20v-6\"/><path d=\"M60 66v-6\"/><ellipse cx=\"38\" cy=\"52\" rx=\"6\" ry=\"3\"/><ellipse cx=\"54\" cy=\"47\" rx=\"6\" ry=\"3\"/><ellipse cx=\"66\" cy=\"52\" rx=\"5\" ry=\"2.6\"/><path d=\"M28 48l6-2M72 45l5-2\" stroke-width=\"0.6\"/>", "Slow cooker": "<path d=\"M18 40h64v34c0 8-14 14-32 14S18 82 18 74z\"/><ellipse cx=\"50\" cy=\"40\" rx=\"32\" ry=\"7\"/><path d=\"M26 36c2-10 46-10 48 0\"/><path d=\"M45 26h10\"/><path d=\"M18 48h-6M82 48h6\"/><circle cx=\"50\" cy=\"70\" r=\"5\"/><path d=\"M50 67v3\" stroke-width=\"0.8\"/>", "Measuring cup": "<path d=\"M24 30h44l-4 52c0 4-4 6-8 6H36c-4 0-8-2-8-6z\"/><path d=\"M68 38c14 0 14 26 0 26\"/><path d=\"M24 30l-6-4\"/><path d=\"M34 46h8M34 58h12M34 70h8\" stroke-width=\"0.8\"/>", "Garlic": "<path d=\"M50 14c-2 10-26 22-26 46 0 16 12 26 26 26s26-10 26-26c0-24-24-36-26-46z\"/><path d=\"M50 22c-8 14-14 30-10 62M50 22c8 14 14 30 10 62M50 24v62\" stroke-width=\"0.7\"/><path d=\"M42 88l-4 4M50 88v5M58 88l4 4\" stroke-width=\"0.7\"/>", "Lemon": "<ellipse cx=\"50\" cy=\"52\" rx=\"34\" ry=\"24\" transform=\"rotate(-20 50 52)\"/><path d=\"M80 38l6-4M18 66l-6 4\"/><circle cx=\"36\" cy=\"50\" r=\"1\"/><circle cx=\"48\" cy=\"44\" r=\"1\"/><circle cx=\"60\" cy=\"54\" r=\"1\"/><circle cx=\"44\" cy=\"60\" r=\"1\"/><path d=\"M82 34c4-8 12-8 14-4-6 4-10 4-14 4z\" stroke-width=\"0.9\"/>", "Carrot": "<path d=\"M38 36c10-6 20 0 18 10L30 92c-2 3-5 2-4-2z\"/><path d=\"M36 50l8 2M33 62l7 2M30 74l6 2\" stroke-width=\"0.7\"/><path d=\"M48 34c-4-12 0-22 4-26M50 34c4-10 14-16 22-16M46 36c-10-6-18-6-24-2\" stroke-width=\"0.9\"/><path d=\"M52 8l-4 6M60 14l-6 2M64 18l-4 4M30 32l4 2\" stroke-width=\"0.7\"/>", "Egg": "<path d=\"M50 12c16 0 28 30 28 46 0 16-12 28-28 28S22 74 22 58c0-16 12-46 28-46z\"/><path d=\"M32 64c2 8 8 14 16 16\" stroke-width=\"0.6\"/>", "Onion": "<path d=\"M50 20c-4 10-30 18-30 42 0 16 14 26 30 26s30-10 30-26c0-24-26-32-30-42z\"/><path d=\"M50 22c-10 14-16 36-8 64M50 22c10 14 16 36 8 64\" stroke-width=\"0.7\"/><path d=\"M48 20c-2-6 0-10 2-12M52 20c2-5 6-8 8-8\" stroke-width=\"0.9\"/><path d=\"M42 88l-2 5M50 88v6M58 88l2 5\" stroke-width=\"0.6\"/>", "Herb sprig": "<path d=\"M50 94C48 66 52 40 50 8\"/><path d=\"M50 30c-12-4-18-14-16-22 10 4 16 12 16 22zM50 30c12-4 18-14 16-22-10 4-16 12-16 22zM50 52c-13-4-19-15-17-24 11 4 17 13 17 24zM50 52c13-4 19-15 17-24-11 4-17 13-17 24zM50 74c-13-4-19-15-17-24 11 4 17 13 17 24zM50 74c13-4 19-15 17-24-11 4-17 13-17 24z\"/>", "Wheat": "<path d=\"M50 94V20\"/><path d=\"M50 26c-6-2-8-10-6-14 5 2 7 8 6 14zM50 26c6-2 8-10 6-14-5 2-7 8-6 14zM50 40c-7-2-9-11-7-15 6 2 8 9 7 15zM50 40c7-2 9-11 7-15-6 2-8 9-7 15zM50 54c-7-2-9-11-7-15 6 2 8 9 7 15zM50 54c7-2 9-11 7-15-6 2-8 9-7 15z\"/><path d=\"M50 12V4M44 14l-4-6M56 14l4-6\" stroke-width=\"0.7\"/>", "Rice bowl": "<path d=\"M14 50h72c0 20-16 34-36 34S14 70 14 50z\"/><path d=\"M18 50c4-14 60-14 64 0\"/><path d=\"M40 84h20v6H40z\"/><path d=\"M30 46h2M40 42h2M52 41h2M62 44h2M46 46h2M70 47h2M36 47h2\" stroke-width=\"1.6\"/><path d=\"M60 40L86 10M66 42L90 14\"/>", "Thermometer": "<circle cx=\"34\" cy=\"66\" r=\"18\"/><circle cx=\"34\" cy=\"66\" r=\"13\" stroke-width=\"0.6\"/><path d=\"M34 66l6-8\" /><path d=\"M48 54L88 14\"/><path d=\"M34 51v3M49 66h-3M34 81v-3M19 66h3\" stroke-width=\"0.8\"/>"};
+function artSvg(name, size) {
+  const b = ART[name]; if (!b) return "";
+  return `<svg class="art" width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+}
+const CHAPTERS = {
+  Breakfast: { name: "Morning", art: ["Whisk", "Egg", "Wheat"] },
+  Dinner: { name: "Supper", art: ["Skillet", "Fork & knife"] },
+  Side: { name: "On the Side", art: ["Carrot", "Herb sprig", "Garlic"] },
+  Sauce: { name: "Sauces & Dressings", art: ["Wooden spoon", "Lemon"] },
+  Dessert: { name: "Sweet Things", art: ["Rolling pin", "Wheat"] },
+  Snack: { name: "Snacks", art: ["Measuring cup"] },
+  Drink: { name: "Drinks", art: ["Lemon"] },
+};
+const STEP_ART = [
+  [/slow cooker|crock ?pot/i, "Slow cooker"], [/dutch oven/i, "Dutch oven"], [/sheet pan|baking sheet|roast|oven|bake/i, "Sheet pan"],
+  [/\bboil|simmer|saucepan|\bpot\b|blanch/i, "Saucepan"], [/sear|skillet|saut[eé]|fry|brown the|pan over/i, "Skillet"],
+  [/whisk|beat the/i, "Whisk"], [/roll out|rolling pin|dough/i, "Rolling pin"], [/thermometer|internal temp|°F/i, "Thermometer"],
+  [/\brice\b/i, "Rice bowl"], [/chop|dice|slice|mince|cut /i, "Chef's knife"], [/garlic/i, "Garlic"], [/lemon|lime/i, "Lemon"],
+  [/\begg/i, "Egg"], [/onion|shallot/i, "Onion"], [/flour/i, "Wheat"], [/measure/i, "Measuring cup"], [/stir|toss|mix/i, "Wooden spoon"],
+  [/serve|garnish|plate/i, "Fork & knife"],
+];
+function stepArt(text) { for (const [re, n] of STEP_ART) if (re.test(text)) return n; return "Herb sprig"; }
+function roman(n) {
+  let out = ""; [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].forEach(([v, sym]) => { while (n >= v) { out += sym; n -= v; } });
+  return out;
+}
+let viewMode = store.get("recipeBox.view", "classic") === "cookbook" ? "cookbook" : "classic";
+const isBook = () => viewMode === "cookbook";
+function applyView() {
+  document.documentElement.dataset.view = viewMode;
+  document.querySelectorAll("#viewOptions button").forEach(b => b.setAttribute("aria-checked", b.dataset.view === viewMode));
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim() || tc.content;
+}
+document.getElementById("viewOptions").addEventListener("click", e => {
+  const b = e.target.closest("button[data-view]"); if (!b) return;
+  viewMode = b.dataset.view; store.set("recipeBox.view", viewMode);
+  applyView(); renderGrid();
+});
+document.querySelectorAll(".ti-art").forEach(el => { el.innerHTML = artSvg(el.dataset.art, 34); });
+applyView();
+function cbEntry(r) {
+  const time = totalSeconds(r) ? formatDurationLabel(totalSeconds(r)) : "";
+  const meta = [time, r.whole30 ? "Whole30" : "", ...(r.tags || [])].filter(Boolean).join(" · ");
+  return `<div class="card cb-entry" data-id="${escapeHtml(r.id)}" tabindex="0" role="button">
+    <span class="cb-title">${escapeHtml(r.title)}${likes.has(r.id) ? ` <span class="cb-liked" aria-label="Liked">♥</span>` : ""}</span>
+    <span class="cb-meta">${escapeHtml(meta)}</span></div>`;
+}
+const CB_ORN = `<div class="cb-orn" aria-hidden="true"><span></span><i></i><span></span></div>`;
+function cookbookHtml(list) {
+  if (sortMode !== "az") {
+    return `<section class="cb-chapter"><div class="cb-art">${artSvg("Fork & knife", 64)}</div>
+      <h2 class="cb-name">${escapeHtml(SORT_LABELS[sortMode] || "Recipes")}</h2><div class="cb-count">${list.length} recipe${list.length === 1 ? "" : "s"}</div>
+      <div class="cb-list">${list.map(cbEntry).join("")}</div></section>`;
+  }
+  return MEAL_TYPES.filter(t => list.some(r => r.mealType === t)).map(t => {
+    const items = list.filter(r => r.mealType === t), ch = CHAPTERS[t] || { name: t, art: ["Herb sprig"] };
+    return `<section class="cb-chapter"><div class="cb-art">${ch.art.map(a => artSvg(a, 64)).join("")}</div>
+      <h2 class="cb-name">${escapeHtml(ch.name)}</h2><div class="cb-count">${escapeHtml(t === "Side" ? "Sides" : t)} · ${items.length}</div>
+      <div class="cb-list">${items.map(cbEntry).join("")}</div></section>`;
+  }).join(CB_ORN);
+}
+
 function renderGrid() {
   const grid = document.getElementById("grid");
   const empty = document.getElementById("emptyState");
@@ -1291,6 +1435,8 @@ function renderGrid() {
   link.hidden = !showingRemoved && removed.size === 0;
   link.textContent = showingRemoved ? "← Back to all recipes" : `Removed recipes (${removed.size})`;
 
+  grid.classList.toggle("cb-index", isBook() && !showingRemoved);
+  if (isBook() && !showingRemoved) { grid.innerHTML = cookbookHtml(list); return; }
   grid.innerHTML = list.map(r => `
     <div class="card" data-id="${escapeHtml(r.id)}" tabindex="0" role="button">
       <h2>${escapeHtml(r.title)}</h2>
@@ -1730,6 +1876,7 @@ function openDetail(id) {
   if (scale.id !== id) scale = { id, n: base, f: 1 };
   panel.innerHTML = `
     <button class="close" aria-label="Close">&times;</button>
+    <div class="cb-art cb-only">${(CHAPTERS[r.mealType] || { art: ["Herb sprig"] }).art.map(a => artSvg(a, 56)).join("")}</div>
     <h2>${escapeHtml(r.title)}</h2>
     <div class="meta-row">
       ${tagsHtml(r)}
@@ -2043,13 +2190,14 @@ function renderCookStep() {
   const { r, steps, i } = cook;
   const s = steps[i], next = steps[i + 1];
   const dur = parseDuration(s.text);
-  document.getElementById("cookCount").textContent = `Step ${s.n} of ${steps.length}`;
+  document.getElementById("cookCount").textContent = isBook() ? `Step ${roman(s.n)} of ${roman(steps.length)}` : `Step ${s.n} of ${steps.length}`;
   document.getElementById("cookBar").style.width = `${((i + 1) / steps.length) * 100}%`;
   const body = document.getElementById("cookBody");
   body.innerHTML = `
     <div class="cook-main">
     ${s.section ? `<div class="cook-section">${escapeHtml(s.section)}</div>` : ""}
-    <div class="cook-num" aria-hidden="true">${s.n}</div>
+    ${isBook() ? `<div class="cook-art">${artSvg(stepArt(s.text), 96)}</div>` : ""}
+    <div class="cook-num" aria-hidden="true">${isBook() ? roman(s.n) : s.n}</div>
     <p class="cook-text">${escapeHtml(s.text)}</p>
     ${dur ? `<div class="cook-timer">${timerBtnHtml(`${r.id}:${s.idx}`, dur.seconds, dur.label, `${r.title} · step ${s.n}`)}</div>` : ""}
     </div>
