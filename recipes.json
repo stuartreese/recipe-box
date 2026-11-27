@@ -2583,5 +2583,47 @@
     "prepMinutes": 10,
     "cookMinutes": 25,
     "totalMinutes": 35
+  },
+  {
+    "id": "r24",
+    "mealType": "Dinner",
+    "title": "Slow Cooker Tuscan Chicken",
+    "description": "Creamy, garlicky chicken thighs with sun-dried tomatoes and spinach, made dairy-free with coconut milk.",
+    "serves": "Serves 4–6",
+    "whole30": true,
+    "tags": [
+      "Slow Cooker"
+    ],
+    "ingredients": [
+      "2 lb boneless, skinless chicken thighs",
+      "1 tsp salt",
+      "½ tsp black pepper",
+      "1 tsp Italian seasoning",
+      "1 tbsp avocado oil (for the optional sear)",
+      "1 small yellow onion, diced",
+      "5 garlic cloves, minced",
+      "½ cup sun-dried tomatoes in oil, drained and chopped",
+      "1 cup chicken broth",
+      "1 can (13.5 oz) full-fat coconut milk",
+      "2 tbsp nutritional yeast",
+      "1 tbsp arrowroot starch mixed with 2 tbsp water",
+      "4 cups fresh baby spinach",
+      "2 tbsp fresh basil, chopped, for garnish"
+    ],
+    "steps": [
+      "Pat the chicken dry and season with the salt, pepper, and Italian seasoning.",
+      "Optional but worth it: sear the thighs in the avocado oil over medium-high heat, 2 to 3 minutes per side, until golden.",
+      "Add the onion, garlic, and sun-dried tomatoes to the slow cooker and set the chicken on top.",
+      "Whisk the broth, coconut milk, and nutritional yeast, then pour over the chicken.",
+      "Cover and cook on low 5 to 6 hours (or high about 3 hours), until the chicken is tender.",
+      "Stir in the arrowroot slurry and spinach. Cover and cook on high 10 to 15 minutes, until the sauce thickens and the spinach wilts.",
+      "Taste and adjust salt. Garnish with basil and serve."
+    ],
+    "notes": "Whole30: use a broth with no added sugar and sun-dried tomatoes packed in olive or avocado oil (check the label). Mild as written, so it's kid-friendly. Not Whole30-strict? Swap the coconut milk for 1 cup heavy cream and stir in ½ cup grated Parmesan at the end. Great over roasted potatoes, cauliflower mash, or pasta.",
+    "prepMinutes": 15,
+    "cookMinutes": 345,
+    "totalMinutes": 360,
+    "timeNote": "Uses the middle of the low range (5½ hours) plus about 15 minutes to thicken. About 3¼ hours on high. The optional sear adds about 10 minutes.",
+    "added": "2026-11-27T23:27:02Z"
   }
 ]
