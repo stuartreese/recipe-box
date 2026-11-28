@@ -680,6 +680,15 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
 .meat-src { font-size: 12px; color: var(--ink-soft); margin: 16px 0 0; line-height: 1.45; }
 /* ================= Cookbook view (menu › View) ================= */
 .cb-only { display: none; }
+.bk-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bk-row.one { grid-template-columns: 1fr; }
+.bk-paste::placeholder { font-family: var(--font-body); font-style: italic; }
+.bk-btn { min-height: 44px; border-radius: 8px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: 600 16px var(--font-body); cursor: pointer; }
+.bk-btn:hover { border-color: var(--ink-soft); }
+.bk-restore { width: 100%; margin-top: 8px; background: var(--sage); border-color: var(--sage); color: var(--card); }
+.bk-summary { font-size: 14px; font-style: italic; color: var(--ink-soft); margin: 8px 0 14px; }
+.bk-label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.bk-paste { width: 100%; box-sizing: border-box; font: 16px/1.35 ui-monospace, Menlo, monospace; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px; resize: vertical; }
 .swap-seg { max-width: 280px; margin: 10px auto 6px; }
 :root[data-view="cookbook"] {
   --paper: #EFE7CF; --card: #F6F0DC; --ink: #2A3A17; --ink-soft: #5A6345; --rule: #C9BE9C;
@@ -891,6 +900,18 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
         <span class="tool-text"><b>Meat temperatures</b><small>Doneness and pull temps by cut</small></span>
         <span class="tool-arrow" aria-hidden="true">›</span>
       </button>
+    </section>
+    <section class="drawer-sec" id="backupSec">
+      <h3>Back up &amp; restore</h3>
+      <p class="drawer-hint">Saves your likes, removed recipes, edits, and settings from this phone as a code. Keep it in Notes or Files, then paste it back after reinstalling.</p>
+      <div class="bk-row">
+        <button type="button" class="bk-btn" id="bkCopy">Copy backup</button>
+        <button type="button" class="bk-btn" id="bkShare" hidden>Save or send…</button>
+      </div>
+      <p class="bk-summary" id="bkSummary"></p>
+      <label class="bk-label" for="bkPaste">Restore from a backup</label>
+      <textarea id="bkPaste" class="bk-paste" rows="3" placeholder="Paste your backup code here" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <button type="button" class="bk-btn bk-restore" id="bkRestore">Restore</button>
     </section>
   </div>
   <div class="drawer-foot">
@@ -1727,12 +1748,63 @@ function flipOut(el, done) {
   el._flipT = setTimeout(() => { el.classList.remove("flip-out"); if (el._flipTok === token) done(); }, 340);
 }
 function cancelFlipOut(el) { if (el && el.classList.contains("flip-out")) { el._flipTok = null; el.classList.remove("flip-out"); } }
+/* ---------- Back up & restore (everything this phone saved under recipeBox.*) ---------- */
+const BK_PREFIX = "RECIPEBOX1:";
+function backupKeys() { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("recipeBox.")) out.push(k); } } catch (e) {} return out.sort(); }
+function makeBackup() {
+  const data = {}; backupKeys().forEach(k => { data[k] = localStorage.getItem(k); });
+  const json = JSON.stringify({ app: "recipeBox", v: 1, saved: new Date().toISOString(), data });
+  return BK_PREFIX + btoa(unescape(encodeURIComponent(json)));
+}
+function readBackup(text) {
+  const t = String(text || "").replace(/\s+/g, "");
+  const i = t.indexOf(BK_PREFIX); if (i < 0) return null;
+  try { const o = JSON.parse(decodeURIComponent(escape(atob(t.slice(i + BK_PREFIX.length))))); return o && o.app === "recipeBox" && o.data ? o : null; } catch (e) { return null; }
+}
+function backupSummary() {
+  const parts = [`${likes.size} liked`, `${removed.size} removed`, `${Object.keys(edits).length} edited`];
+  return `This phone has ${parts.join(", ")}, plus your settings.`;
+}
+function refreshBackupUI() {
+  document.getElementById("bkSummary").textContent = backupSummary();
+  document.getElementById("bkShare").hidden = !navigator.share;
+  document.querySelector(".bk-row").classList.toggle("one", !navigator.share);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); return ok;
+}
+document.getElementById("bkCopy").addEventListener("click", async () => {
+  const ok = await copyText(makeBackup());
+  showToast(ok ? "Backup copied. Paste it into Notes to keep it." : "Couldn't copy on this device. Try Save or send.", { ms: 4000 });
+});
+document.getElementById("bkShare").addEventListener("click", async () => {
+  const code = makeBackup(), name = `recipe-box-backup-${new Date().toISOString().slice(0, 10)}.txt`;
+  try {
+    const file = new File([code], name, { type: "text/plain" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: "Recipe Box backup" });
+    else await navigator.share({ title: "Recipe Box backup", text: code });
+  } catch (e) { /* cancelled */ }
+});
+document.getElementById("bkRestore").addEventListener("click", () => {
+  const box = document.getElementById("bkPaste"), b = readBackup(box.value);
+  if (!b) { showToast("That doesn't look like a Recipe Box backup code.", { ms: 4000 }); box.focus(); return; }
+  const when = b.saved ? new Date(b.saved).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "an earlier date";
+  if (!confirm(`Restore the backup from ${when}? It replaces the likes, removed recipes, edits, and settings on this phone.`)) return;
+  try {
+    backupKeys().forEach(k => localStorage.removeItem(k));
+    Object.entries(b.data).forEach(([k, v]) => { if (k.startsWith("recipeBox.") && typeof v === "string") localStorage.setItem(k, v); });
+  } catch (e) { showToast("Couldn't save on this device."); return; }
+  location.reload();
+});
 function focusMenu() {
   const mini = document.getElementById("miniBar").classList.contains("show");
   document.getElementById(mini ? "miniMenuBtn" : "menuBtn").focus({ preventScroll: true });
 }
 function openDrawer() {
   const sheet = pageSheet();
+  refreshBackupUI();
   drawerBackdrop.hidden = false;
   drawer.inert = false; drawer.setAttribute("aria-hidden", "false");
   cancelFlipOut(drawer);
