@@ -2222,32 +2222,31 @@
   {
     "id": "cb-white-chicken-chili",
     "mealType": "Dinner",
-    "title": "White Chicken Chili",
-    "description": "Bean-free slow cooker white chicken chili with coconut milk, cumin, and lime.",
+    "title": "Slow Cooker White Chicken Chili",
+    "description": "Bean-free, dairy-free white chicken chili with coconut milk, cumin, and lime.",
     "serves": "Serves 5",
-    "whole30": false,
+    "whole30": true,
     "ingredients": [
       "1½ lb boneless, skinless chicken breasts or thighs",
       "1 tbsp fat of choice (stovetop and Instant Pot versions only)",
       "1 medium onion, diced",
       "1 medium bell pepper, any color, diced",
-      "1 small jalapeno, seeds and membranes removed and finely diced",
+      "1 small jalapeño, seeds and membranes removed, finely diced (optional; skip for the kids)",
       "6 cloves garlic, minced",
       "2½ tsp ground cumin",
       "1 tsp dried oregano",
-      "1 Tbsp chili powder",
+      "1 tbsp mild chili powder",
       "1 tsp salt, plus more to taste",
       "½ tsp black pepper",
-      "1½–2 cups chicken broth or bone broth",
-      "1 can full-fat coconut milk*, 14 ounce",
+      "1½–2 cups chicken broth or bone broth (no added sugar)",
+      "1 can (14 oz) full-fat coconut milk",
       "Juice of ½ lime",
       "½ cup fresh cilantro, chopped",
-      "Fresh cilantro and lime wedges for garnish, optional",
-      "Optional: 1 (14 oz) can white beans, drained and rinsed (omit for Whole30)"
+      "Fresh cilantro and lime wedges for garnish, optional"
     ],
     "steps": [
       "Slow cooker:",
-      "Add the onion, peppers, garlic, and spices (cumin, oregano, chili powder, salt, and black pepper), and beans, if using, to the bottom of a slow cooker. Arrange the chicken on top of the vegetables in a single layer.",
+      "Add the onion, peppers, garlic, and spices (cumin, oregano, chili powder, salt, and black pepper) to the bottom of a slow cooker. Arrange the chicken on top of the vegetables in a single layer.",
       "Add the broth and place the lid on the slow cooker.",
       "Set heat to LOW and cook 5-6 hours or until the chicken is done and the vegetables are tender.",
       "Remove the chicken from the slow cooker and shred it with two forks. Return the shredded chicken to the slow cooker.",
@@ -2255,7 +2254,7 @@
       "Stir in the lime juice and cilantro. Taste and adjust seasonings as desired. Serve in bowls garnished with chopped cilantro and lime wedges, if desired.",
       "Stovetop (about 45 minutes):",
       "Place a large saucepan with a lid (or Dutch oven) over medium heat. Add 1 Tbsp. fat of choice and heat until it just starts to shimmer. To the hot oil, add the onions and peppers. Saute 5-6 minutes, stirring occasionally, until onion and peppers start to soften.",
-      "Add garlic, cumin, oregano, chili powder, salt, pepper, and beans, if using. Continue to cook an additional 30-60 seconds or until fragrant.",
+      "Add garlic, cumin, oregano, chili powder, salt, pepper. Continue to cook an additional 30-60 seconds or until fragrant.",
       "Lay the chicken in the pan over the onion and pepper mixture. Add 1 cup of broth and bring it just to a boil. Reduce the heat, cover, and simmer for 12-15 minutes or until chicken is cooked through. Shred the chicken in the pan using two forks or transfer it to a cutting board to shred before returning it to the pan.",
       "Add the remaining 1 cup of broth and coconut milk and return to a simmer. Cover the pan and allow the chili to simmer for an additional 10 minutes.",
       "Remove from heat and stir in the lime juice and cilantro. Taste and adjust seasonings as desired. Serve in bowls garnished with chopped parsley and lime wedges, if desired.",
@@ -2263,7 +2262,7 @@
       "Select the ‘Saute’ function on the Instant Pot.",
       "Add your fat of choice. When the oil just starts to shimmer, add onion, bell pepper, and jalapeno.",
       "Saute 5-6 minutes, stirring occasionally, until onion and peppers start to soften.",
-      "Add the garlic, cumin, oregano, chili powder, salt, pepper, and beans, if using, and cook an additional 30 seconds or until fragrant.",
+      "Add the garlic, cumin, oregano, chili powder, salt, pepper and cook an additional 30 seconds or until fragrant.",
       "Press ‘Cancel’. Add the chicken breasts and 1 1/2 cups of broth.",
       "Lock the lid into place. Turn the vent valve to the ‘Sealing’ position.",
       "Select the ‘Manual’ or ‘High Pressure’ setting and set the cooking time to 12 minutes.",
@@ -2271,7 +2270,7 @@
       "Remove the chicken from the Instant Pot and shred it with two forks. Return the shredded chicken to the Instant Pot",
       "Add the coconut milk, additional 1/2 cup of broth if needed, lime juice, and fresh cilantro. Stir to combine. Turn onto the sauté setting to heat through. Once hot, taste and season with additional salt and pepper as desired."
     ],
-    "notes": "*Light coconut milk may also be used which reduces the amount of fat to 10 grams per serving.",
+    "notes": "Whole30 as written: check the broth and chili powder labels for added sugar. Mild without the jalapeño, so it's kid-friendly. Light coconut milk also works. Want beans and cheese? Switch to the Classic version.",
     "totalMinutes": 360,
     "source": "https://therealfooddietitians.com/slow-cooker-white-chicken-chili/",
     "added": "2026-11-09T04:37:01Z",
@@ -2280,7 +2279,11 @@
     ],
     "prepMinutes": 15,
     "cookMinutes": 345,
-    "timeNote": "Slow cooker on low 5–6 hours. The stovetop or Instant Pot versions take about 45 minutes."
+    "timeNote": "Slow cooker on low 5–6 hours. The stovetop or Instant Pot versions take about 45 minutes.",
+    "swap": {
+      "with": "r25",
+      "label": "Whole30"
+    }
   },
   {
     "id": "apple-cider-pulled-pork",
@@ -2625,5 +2628,53 @@
     "totalMinutes": 360,
     "timeNote": "Uses the middle of the low range (5½ hours) plus about 15 minutes to thicken. About 3¼ hours on high. The optional sear adds about 10 minutes.",
     "added": "2026-11-27T23:27:02Z"
+  },
+  {
+    "id": "r25",
+    "mealType": "Dinner",
+    "title": "Slow Cooker White Chicken Chili",
+    "description": "Creamy, mild white chicken chili with white beans and green chiles. No heat, great over rice with chips on the side.",
+    "serves": "Serves 8",
+    "whole30": false,
+    "tags": [
+      "Slow Cooker"
+    ],
+    "ingredients": [
+      "3 lb boneless, skinless chicken thighs",
+      "1 yellow onion, diced",
+      "5 garlic cloves, minced",
+      "3 cans (15 oz) great northern or cannellini beans, drained and rinsed",
+      "2 cans (4 oz) mild diced green chiles",
+      "4 cups chicken broth",
+      "2 tsp ground cumin",
+      "1 tsp dried oregano",
+      "1½ tsp salt",
+      "½ tsp black pepper",
+      "8 oz cream cheese, cubed",
+      "1 cup shredded Monterey Jack",
+      "1 lime, juiced",
+      "¼ cup fresh cilantro, chopped",
+      "Cooked rice and tortilla chips, for serving"
+    ],
+    "steps": [
+      "Add the onion, garlic, beans, green chiles, broth, cumin, oregano, salt, and pepper to the slow cooker and stir.",
+      "Nestle the chicken thighs into the liquid.",
+      "Cover and cook on low 6 hours (or high 3 to 4 hours), until the chicken shreds easily.",
+      "Remove the chicken, shred it with two forks, and return it to the pot.",
+      "Stir in the cream cheese and Monterey Jack. Cover and cook 15 to 20 minutes, then stir until smooth and creamy.",
+      "For a thicker chili, mash a cup of the beans against the side of the pot.",
+      "Stir in the lime juice and cilantro. Taste and adjust salt. Serve over rice with tortilla chips."
+    ],
+    "notes": "Canned mild green chiles add flavor, not heat, so it's kid-friendly. Toppings: avocado, sour cream, extra cheese, cilantro. Doing Whole30? Switch to the Whole30 version.",
+    "prepMinutes": 15,
+    "cookMinutes": 380,
+    "totalMinutes": 395,
+    "timeNote": "Slow cooker on low about 6 hours plus about 20 minutes for the cheese to melt. About 4 hours on high.",
+    "added": "2026-11-28T15:43:46Z",
+    "swap": {
+      "with": "cb-white-chicken-chili",
+      "label": "Classic",
+      "primary": true
+    }
   }
 ]

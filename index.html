@@ -669,6 +669,7 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
 .meat-src { font-size: 12px; color: var(--ink-soft); margin: 16px 0 0; line-height: 1.45; }
 /* ================= Cookbook view (menu › View) ================= */
 .cb-only { display: none; }
+.swap-seg { max-width: 280px; margin: 10px auto 6px; }
 :root[data-view="cookbook"] {
   --paper: #EFE7CF; --card: #F6F0DC; --ink: #2A3A17; --ink-soft: #5A6345; --rule: #C9BE9C;
   --brick: #A4462A; --brick-dark: #7F3219; --sage: #3F5A2A; --sage-soft: #E2DAC0; --gold: #8A5E12;
@@ -1006,6 +1007,12 @@ const edits = store.get("recipeBox.edits", {});
 const originals = {};
 function saveVotes() { store.set("recipeBox.likes", [...likes]); store.set("recipeBox.removed", [...removed]); }
 function activeRecipes() { return recipes.filter(r => !removed.has(r.id)); }
+// Swap pairs (recipe.swap = { with, label, primary }): two versions shown as one entry with a toggle.
+// When both versions are in a list, keep the primary; if only one survives the filters, show that one.
+function dedupeSwaps(list) {
+  const ids = new Set(list.map(r => r.id));
+  return list.filter(r => !(r.swap && !r.swap.primary && ids.has(r.swap.with)));
+}
 
 function escapeHtml(str) {
   const div = document.createElement("div");
@@ -1339,10 +1346,10 @@ function renderTabs() {
     `<button type="button" class="tab${kind === "tag" ? " tab-tag" : ""}${on && !showingRemoved ? " active" : ""}" data-kind="${kind}" data-value="${escapeHtml(value)}" aria-pressed="${on && !showingRemoved}">${
       kind !== "all" && on && !showingRemoved ? `<span class="check" aria-hidden="true">✓</span>` : ""}${escapeHtml(label)} <span class="count">${count}</span></button>`;
   const items = [
-    ...tags.map(t => ({ kind: "tag", value: t, count: pool.filter(r => hasTag(r, t)).length, on: selTags.has(t) })),
-    ...types.map(t => ({ kind: "type", value: t, count: pool.filter(r => r.mealType === t).length, on: selTypes.has(t) })),
+    ...tags.map(t => ({ kind: "tag", value: t, count: dedupeSwaps(pool.filter(r => hasTag(r, t))).length, on: selTags.has(t) })),
+    ...types.map(t => ({ kind: "type", value: t, count: dedupeSwaps(pool.filter(r => r.mealType === t)).length, on: selTypes.has(t) })),
   ].sort((a, b) => a.value.localeCompare(b.value));
-  tabs.innerHTML = `<div class="chip-row">${chip("all", "", "All", pool.length, none)}${
+  tabs.innerHTML = `<div class="chip-row">${chip("all", "", "All", dedupeSwaps(pool).length, none)}${
     items.map(i => chip(i.kind, i.value, i.value, i.count, i.on)).join("")}</div>`;
   renderActiveFilters();
 }
@@ -1445,6 +1452,7 @@ function renderGrid() {
     );
   }
 
+  if (!showingRemoved) list = dedupeSwaps(list);
   list.sort(SORTS[sortMode] || SORTS.az);
 
   grid.hidden = list.length === 0;
@@ -1589,6 +1597,12 @@ gridEl.addEventListener("keydown", e => {
 document.getElementById("detailPanel").addEventListener("click", e => {
   const vote = e.target.closest(".vote");
   if (vote) handleVote(vote);
+  const sw = e.target.closest("button[data-swap]");
+  if (sw && sw.getAttribute("aria-checked") !== "true") {
+    openDetail(sw.dataset.swap);
+    const p = document.getElementById("detailPanel"); p.scrollTop = 0;
+    const b = p.querySelector(`button[data-swap="${CSS.escape(sw.dataset.swap)}"]`); if (b) b.focus({ preventScroll: true });
+  }
 });
 document.getElementById("removedLink").addEventListener("click", () => {
   showingRemoved = !showingRemoved;
@@ -1892,6 +1906,13 @@ function stepsHtml(r) {
   }).join("");
 }
 
+function swapHtml(r) {
+  const o = r.swap && recipes.find(x => x.id === r.swap.with);
+  if (!o || !o.swap) return "";
+  const pair = r.swap.primary ? [r, o] : [o, r];
+  return `<div class="seg swap-seg" role="radiogroup" aria-label="Recipe version">${pair.map(x =>
+    `<button type="button" role="radio" data-swap="${escapeHtml(x.id)}" aria-checked="${x.id === r.id}">${escapeHtml(x.swap.label)}</button>`).join("")}</div>`;
+}
 function openDetail(id) {
   const r = recipes.find(x => x.id === id);
   if (!r) return;
@@ -1902,6 +1923,7 @@ function openDetail(id) {
     <button class="close" aria-label="Close">&times;</button>
     <div class="cb-art cb-only">${(CHAPTERS[r.mealType] || { art: ["Herb sprig"] }).art.map(a => artSvg(a, 56)).join("")}</div>
     <h2>${escapeHtml(r.title)}</h2>
+    ${swapHtml(r)}
     <div class="meta-row">
       ${tagsHtml(r)}
       <span class="when">${escapeHtml(metaLine(r))}</span>

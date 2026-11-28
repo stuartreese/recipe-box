@@ -45,6 +45,7 @@ Stuart's family recipe site. Read this before changing anything. Keep it up to d
 - `id`: next free `rNN` for hand-added recipes (CookBook imports use `cb-<slug>`, the first Whole30 batch used `w1`–`w7`). Never reuse an id: per-device likes, removals, and edits are keyed by it.
 - `added`: current UTC time. Drives the Newest sort.
 - `whole30: true` adds the Whole30 badge and filter. Mark it only if the recipe as written is compliant (or with a noted easy swap).
+- `swap` (optional) pairs two versions of one dish, shown as one entry with a Classic / Whole30 toggle in the recipe view: `"swap": {"with": "<other id>", "label": "Classic", "primary": true}` on the main one and `{"with": "<main id>", "label": "Whole30"}` on the other. Home and chip counts show one entry (`dedupeSwaps`); with the Whole30 filter on, the Whole30 version shows. First pair: White Chicken Chili (`r25` Classic, `cb-white-chicken-chili` Whole30).
 - `tags`: any new tag automatically becomes a badge and a filter chip. Current tags: Slow Cooker, Holiday.
 - A line ending in a colon (`"For the sauce:"`) is a section heading in both ingredients and steps.
 - Write durations in steps as numbers ("20 minutes", "6 to 8 hours", "10 more minutes"). The page turns them into tap-to-start timers.
