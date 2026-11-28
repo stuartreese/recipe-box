@@ -14,7 +14,7 @@ Stuart's family recipe site. Read this before changing anything. Keep it up to d
 |---|---|
 | `index.html` | The whole app: HTML, CSS, and JS in one file. No framework, no libraries. |
 | `recipes.json` | Every recipe. The page fetches it on load. |
-| `icon.svg`, `apple-touch-icon.png`, `favicon-32.png` | Knife-and-fork icon (cream on brick red). |
+| `icon.svg`, `apple-touch-icon-v2.png`, `favicon-32.png` | App icon (Nov 2026): the open restaurant menu drawing in forest ink on cream with a thin inner frame, no diamond (Stuart's call). iPhone never refreshes a Home Screen icon, so a new icon needs a new file name (bump `-v2`) and a delete + re-add (use Back up & restore first). |
 | `scripts/import_cookbook.py` | One-off converter for CookBook app YAML exports into `recipes.json`. |
 | `README.md` | Short human-facing version of the recipe format. |
 
