@@ -150,8 +150,9 @@ header.top { display: flex; align-items: flex-start; justify-content: space-betw
 .flip-in { transform-origin: 100% 50%; animation: pageIn 0.46s cubic-bezier(.22, .75, .25, 1) both; }
 .flip-back { transform-origin: 0 50%; animation: pageBack 0.46s cubic-bezier(.22, .75, .25, 1) both; }
 .flip-out { transform-origin: 0 50%; animation: pageOut 0.34s cubic-bezier(.55, 0, .75, .4) both; pointer-events: none; }
-@keyframes pageIn { from { transform: perspective(1600px) rotateY(80deg); filter: brightness(0.75); } 60% { filter: brightness(1.04); } to { transform: perspective(1600px) rotateY(0); filter: none; } }
-@keyframes pageBack { from { transform: perspective(1600px) rotateY(-80deg); filter: brightness(0.75); } 60% { filter: brightness(1.04); } to { transform: perspective(1600px) rotateY(0); filter: none; } }
+@keyframes pageIn { from { transform: perspective(1600px) rotateY(-80deg); filter: brightness(0.75); } 60% { filter: brightness(1.04); } to { transform: perspective(1600px) rotateY(0); filter: none; } }
+@keyframes pageBack { from { transform: perspective(1600px) rotateY(-88deg); filter: brightness(0.7); } 60% { filter: brightness(1.03); } to { transform: perspective(1600px) rotateY(0); filter: none; } }
+.turn-sheet { position: fixed; z-index: 95; overflow: hidden; pointer-events: none; background: var(--paper); }
 @keyframes pageOut { from { transform: perspective(1600px) rotateY(0); opacity: 1; } to { transform: perspective(1600px) rotateY(-88deg); opacity: 0.6; filter: brightness(0.7); } }
 @media (prefers-reduced-motion: reduce) { .flip-in, .flip-back, .flip-out { animation: none; } }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 8px 20px; }
@@ -1671,6 +1672,53 @@ function flipIn(el, back = false) {
   el.classList.add(back ? "flip-back" : "flip-in");
   clearTimeout(el._flipT); el._flipT = setTimeout(() => el.classList.remove("flip-in", "flip-back"), 520);
 }
+// Forward page turn: snapshot what's on screen as a "sheet" on top, build the new page underneath,
+// then lift the sheet and turn it over to the left (the same motion as closing a page).
+function pageSheet(node) {
+  if (REDUCED) return null;
+  const sheet = document.createElement("div");
+  sheet.className = "turn-sheet"; sheet.setAttribute("aria-hidden", "true");
+  const strip = el => { el.removeAttribute("id"); el.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); return el; };
+  if (node) {
+    const r = node.getBoundingClientRect();
+    Object.assign(sheet.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+    const c = strip(node.cloneNode(true));
+    Object.assign(c.style, { width: "100%", height: "100%", margin: "0" });
+    c.classList.remove("flip-in", "flip-back", "flip-out");
+    sheet.appendChild(c);
+  } else {
+    sheet.style.inset = "0";
+    const layer = [document.getElementById("cook"), document.getElementById("riceOverlay"), document.getElementById("meatOverlay"),
+      document.getElementById("menuDrawer"), document.getElementById("detailOverlay")].find(el =>
+      el && (el.id === "cook" ? !el.hidden : el.id === "menuDrawer" ? el.classList.contains("open") : el.classList.contains("show")));
+    if (layer) {
+      const c = strip(layer.cloneNode(true));
+      sheet.appendChild(c);
+      const sc = layer.querySelector(".drawer-body") || layer;
+      requestAnimationFrame(() => { const t = c.matches(".drawer") ? c.querySelector(".drawer-body") : c; if (t) t.scrollTop = sc.scrollTop; });
+      if (layer.scrollTop) c.scrollTop = layer.scrollTop;
+    } else {
+      const wrap = strip(document.querySelector(".wrap").cloneNode(true));
+      wrap.style.transform = `translateY(${-window.scrollY}px)`;
+      sheet.appendChild(wrap);
+      const mini = document.getElementById("miniBar");
+      if (mini.classList.contains("show")) sheet.appendChild(strip(mini.cloneNode(true)));
+    }
+  }
+  document.body.appendChild(sheet);
+  if (!node && sheet.firstChild && sheet.firstChild.scrollTop !== undefined) {
+    const src = [document.getElementById("detailOverlay"), document.getElementById("riceOverlay"), document.getElementById("meatOverlay")].find(el => el.classList.contains("show"));
+    if (src && sheet.firstChild.classList.contains("overlay")) sheet.firstChild.scrollTop = src.scrollTop;
+  }
+  return sheet;
+}
+function turnSheet(sheet) {
+  if (!sheet) return;
+  requestAnimationFrame(() => {
+    sheet.classList.add("flip-out");
+    setTimeout(() => sheet.remove(), 380);
+  });
+}
 function flipOut(el, done) {
   if (!el || REDUCED) { done(); return; }
   el.classList.remove("flip-in", "flip-back"); el.classList.add("flip-out");
@@ -1684,10 +1732,11 @@ function focusMenu() {
   document.getElementById(mini ? "miniMenuBtn" : "menuBtn").focus({ preventScroll: true });
 }
 function openDrawer() {
+  const sheet = pageSheet();
   drawerBackdrop.hidden = false;
   drawer.inert = false; drawer.setAttribute("aria-hidden", "false");
   cancelFlipOut(drawer);
-  drawer.classList.add("open"); menuBtn.setAttribute("aria-expanded", "true"); flipIn(drawer);
+  drawer.classList.add("open"); menuBtn.setAttribute("aria-expanded", "true"); turnSheet(sheet);
   document.body.style.overflow = "hidden";
   setTimeout(() => document.getElementById("drawerClose").focus(), 50);
 }
@@ -1801,10 +1850,11 @@ function renderRice() {
   store.set("recipeBox.rice", riceState);
 }
 function openRice() {
+  const sheet = pageSheet();
   closeDrawer(false, false);
   renderRice();
   cancelFlipOut(document.querySelector("#riceOverlay .panel"));
-  document.getElementById("riceOverlay").classList.add("show"); flipIn(document.querySelector("#riceOverlay .panel"));
+  document.getElementById("riceOverlay").classList.add("show"); turnSheet(sheet);
   document.body.style.overflow = "hidden";
   requestWake();
   setTimeout(() => document.getElementById("riceClose").focus(), 50);
@@ -1948,6 +1998,7 @@ function swapHtml(r) {
 function openDetail(id) {
   const r = recipes.find(x => x.id === id);
   if (!r) return;
+  const sheet = pageSheet();
   const panel = document.getElementById("detailPanel");
   const base = servesBase(r);
   if (scale.id !== id) scale = { id, n: base, f: 1 };
@@ -2010,7 +2061,7 @@ function openDetail(id) {
   const sc = panel.querySelector("#startCook");
   if (sc) sc.addEventListener("click", () => openCook(r));
   cancelFlipOut(panel);
-  document.getElementById("detailOverlay").classList.add("show"); flipIn(panel);
+  document.getElementById("detailOverlay").classList.add("show"); turnSheet(sheet);
   requestWake();
 }
 
@@ -2236,12 +2287,13 @@ function buildCookSteps(r) {
 function openCook(r) {
   const steps = buildCookSteps(r);
   if (!steps.length) return;
+  const sheet = pageSheet();
   cook = { r, steps, i: Math.min(cookPos[r.id] || 0, steps.length - 1) };
   document.getElementById("cookTitle").textContent = r.title;
   renderCookIngredients();
   setCookIng(false);
   cancelFlipOut(document.getElementById("cook"));
-  document.getElementById("cook").hidden = false; flipIn(document.getElementById("cook"));
+  document.getElementById("cook").hidden = false; turnSheet(sheet);
   document.body.classList.add("cooking");
   renderCookStep();
   updateWake();
@@ -2301,7 +2353,9 @@ function finishCook() {
 function cookGo(d) {
   const j = cook.i + d;
   if (j < 0 || j >= cook.steps.length) return;
-  cook.i = j; renderCookStep(); flipIn(document.getElementById("cookBody"), d < 0);
+  const sheet = d > 0 ? pageSheet(document.getElementById("cookBody")) : null;
+  cook.i = j; renderCookStep();
+  if (d > 0) turnSheet(sheet); else flipIn(document.getElementById("cookBody"), true);
   const flash = document.getElementById(d > 0 ? "cookNext" : "cookPrev");
   flash.classList.remove("flash"); void flash.offsetWidth; flash.classList.add("flash");
   const hint = document.getElementById("cookHint");
@@ -2477,10 +2531,11 @@ function renderMeat() {
   store.set("recipeBox.meat", meatState);
 }
 function openMeat() {
+  const sheet = pageSheet();
   closeDrawer(false, false);
   renderMeat();
   cancelFlipOut(document.querySelector("#meatOverlay .panel"));
-  document.getElementById("meatOverlay").classList.add("show"); flipIn(document.querySelector("#meatOverlay .panel"));
+  document.getElementById("meatOverlay").classList.add("show"); turnSheet(sheet);
   document.body.style.overflow = "hidden";
   setTimeout(() => document.getElementById("meatClose").focus(), 50);
 }
