@@ -144,10 +144,11 @@ header.top { display: flex; align-items: flex-start; justify-content: space-betw
 .drawer.open { visibility: visible; }
 @media (prefers-reduced-motion: reduce) { .drawer-backdrop { animation: none; } }
 
-/* Book-style page turns: pages swing in on a spine at the left edge (or the right, going back) */
+/* Book-style page turns. Forward: the new page lifts toward you and lays down from the right edge, like the leaf you just turned.
+   Back: the mirror image. Exit: the page lifts at the right and turns over to the left (Stuart likes this one as is). */
 .flip-in, .flip-back, .flip-out { backface-visibility: hidden; will-change: transform; }
-.flip-in { transform-origin: 0 50%; animation: pageIn 0.46s cubic-bezier(.22, .75, .25, 1) both; }
-.flip-back { transform-origin: 100% 50%; animation: pageBack 0.46s cubic-bezier(.22, .75, .25, 1) both; }
+.flip-in { transform-origin: 100% 50%; animation: pageIn 0.46s cubic-bezier(.22, .75, .25, 1) both; }
+.flip-back { transform-origin: 0 50%; animation: pageBack 0.46s cubic-bezier(.22, .75, .25, 1) both; }
 .flip-out { transform-origin: 0 50%; animation: pageOut 0.34s cubic-bezier(.55, 0, .75, .4) both; pointer-events: none; }
 @keyframes pageIn { from { transform: perspective(1600px) rotateY(80deg); filter: brightness(0.75); } 60% { filter: brightness(1.04); } to { transform: perspective(1600px) rotateY(0); filter: none; } }
 @keyframes pageBack { from { transform: perspective(1600px) rotateY(-80deg); filter: brightness(0.75); } 60% { filter: brightness(1.04); } to { transform: perspective(1600px) rotateY(0); filter: none; } }
