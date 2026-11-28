@@ -686,6 +686,7 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
 .bk-btn { min-height: 44px; border-radius: 8px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: 600 16px var(--font-body); cursor: pointer; }
 .bk-btn:hover { border-color: var(--ink-soft); }
 .bk-restore { width: 100%; margin-top: 8px; background: var(--sage); border-color: var(--sage); color: var(--card); }
+.bk-file { width: 100%; margin-top: 8px; }
 .bk-summary { font-size: 14px; font-style: italic; color: var(--ink-soft); margin: 8px 0 14px; }
 .bk-label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
 .bk-paste { width: 100%; box-sizing: border-box; font: 16px/1.35 ui-monospace, Menlo, monospace; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px; resize: vertical; }
@@ -912,6 +913,8 @@ body.cooking:has(.timer-dock:not([hidden])) .cook-body { padding-bottom: 90px; }
       <label class="bk-label" for="bkPaste">Restore from a backup</label>
       <textarea id="bkPaste" class="bk-paste" rows="3" placeholder="Paste your backup code here" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
       <button type="button" class="bk-btn bk-restore" id="bkRestore">Restore</button>
+      <button type="button" class="bk-btn bk-file" id="bkFileBtn">Restore from a saved file…</button>
+      <input type="file" id="bkFile" accept=".txt,text/plain" hidden>
     </section>
   </div>
   <div class="drawer-foot">
@@ -1756,10 +1759,20 @@ function makeBackup() {
   const json = JSON.stringify({ app: "recipeBox", v: 1, saved: new Date().toISOString(), data });
   return BK_PREFIX + btoa(unescape(encodeURIComponent(json)));
 }
+// Forgiving on purpose: Notes, Messages, and Mail can add spaces, line breaks, invisible characters,
+// smart punctuation, or drop the prefix. Keep only base64 characters and fix the padding.
 function readBackup(text) {
-  const t = String(text || "").replace(/\s+/g, "");
-  const i = t.indexOf(BK_PREFIX); if (i < 0) return null;
-  try { const o = JSON.parse(decodeURIComponent(escape(atob(t.slice(i + BK_PREFIX.length))))); return o && o.app === "recipeBox" && o.data ? o : null; } catch (e) { return null; }
+  const raw = String(text || "").normalize("NFKC");
+  const ok = o => o && o.app === "recipeBox" && o.data && typeof o.data === "object" ? o : null;
+  const tryJson = str => { try { return ok(JSON.parse(str)); } catch (e) { return null; } };
+  const j = raw.indexOf('{"app":"recipeBox"'); if (j >= 0) { const o = tryJson(raw.slice(j, raw.lastIndexOf("}") + 1)); if (o) return o; }
+  const m = raw.match(/RECIPEBOX\s*1\s*[:：]/i);
+  let body = (m ? raw.slice(m.index + m[0].length) : raw).replace(/-/g, "+").replace(/_/g, "/").replace(/[^A-Za-z0-9+/]/g, "");
+  for (let cut = 0; cut <= 3 && body.length > 8; cut++, body = body.slice(0, -1)) {
+    let b = body; while (b.length % 4) b += "=";
+    try { const o = tryJson(decodeURIComponent(escape(atob(b)))); if (o) return o; } catch (e) {}
+  }
+  return null;
 }
 function backupSummary() {
   const parts = [`${likes.size} liked`, `${removed.size} removed`, `${Object.keys(edits).length} edited`];
@@ -1787,9 +1800,9 @@ document.getElementById("bkShare").addEventListener("click", async () => {
     else await navigator.share({ title: "Recipe Box backup", text: code });
   } catch (e) { /* cancelled */ }
 });
-document.getElementById("bkRestore").addEventListener("click", () => {
-  const box = document.getElementById("bkPaste"), b = readBackup(box.value);
-  if (!b) { showToast("That doesn't look like a Recipe Box backup code.", { ms: 4000 }); box.focus(); return; }
+function restoreFrom(text, fromFile) {
+  const box = document.getElementById("bkPaste"), b = readBackup(text);
+  if (!b) { showToast(fromFile ? "That file isn't a Recipe Box backup." : "Couldn't read that code. Paste the whole thing, or use Restore from a saved file.", { ms: 5000 }); if (!fromFile) box.focus(); return; }
   const when = b.saved ? new Date(b.saved).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "an earlier date";
   if (!confirm(`Restore the backup from ${when}? It replaces the likes, removed recipes, edits, and settings on this phone.`)) return;
   try {
@@ -1797,6 +1810,13 @@ document.getElementById("bkRestore").addEventListener("click", () => {
     Object.entries(b.data).forEach(([k, v]) => { if (k.startsWith("recipeBox.") && typeof v === "string") localStorage.setItem(k, v); });
   } catch (e) { showToast("Couldn't save on this device."); return; }
   location.reload();
+}
+document.getElementById("bkRestore").addEventListener("click", () => restoreFrom(document.getElementById("bkPaste").value, false));
+document.getElementById("bkFileBtn").addEventListener("click", () => document.getElementById("bkFile").click());
+document.getElementById("bkFile").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  f.text().then(t => restoreFrom(t, true)).catch(() => showToast("Couldn't open that file."));
+  e.target.value = "";
 });
 function focusMenu() {
   const mini = document.getElementById("miniBar").classList.contains("show");
