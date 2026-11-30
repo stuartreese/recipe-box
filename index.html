@@ -1972,25 +1972,37 @@ document.getElementById("portionOptions").addEventListener("click", e => {
 document.getElementById("peopleMinus").addEventListener("click", () => { riceState.people = Math.max(1, riceState.people - 1); renderRice(); });
 document.getElementById("peoplePlus").addEventListener("click", () => { riceState.people = Math.min(20, riceState.people + 1); renderRice(); });
 
-let wakeLock = null;
+/* ---------- Keep the screen awake ----------
+   iOS drops the lock whenever the app is hidden (and sometimes on its own), and it may refuse a
+   request that isn't tied to a tap. So: track the lock's own "release" event, re-request when we
+   come back, and retry on the next tap if a request was refused. Needs iOS 18.4+ for Home Screen apps. */
+let wakeLock = null, wakePending = false;
+const wakeActive = () => !!(wakeLock && !wakeLock.released);
+function wakeWanted() {
+  const open = ["detailOverlay", "riceOverlay", "meatOverlay"].some(id => document.getElementById(id).classList.contains("show")) || cookOpen();
+  return open || [...timers.values()].some(t => !t.done);
+}
 async function requestWake() {
+  if (!("wakeLock" in navigator) || wakeActive() || wakePending || document.visibilityState !== "visible") return;
+  wakePending = true;
   try {
-    if ("wakeLock" in navigator) {
-      wakeLock = await navigator.wakeLock.request("screen");
-    }
-  } catch (e) { /* not available in this context; ignore */ }
+    const lock = await navigator.wakeLock.request("screen");
+    wakeLock = lock;
+    lock.addEventListener("release", () => {
+      if (wakeLock === lock) wakeLock = null;
+      if (wakeWanted() && document.visibilityState === "visible") setTimeout(requestWake, 300);
+    });
+  } catch (e) { /* refused (often needs a tap); the next tap retries */ }
+  wakePending = false;
 }
 async function releaseWake() {
-  try {
-    if (wakeLock) { await wakeLock.release(); wakeLock = null; }
-  } catch (e) { /* ignore */ }
+  const lock = wakeLock; wakeLock = null;
+  try { if (lock && !lock.released) await lock.release(); } catch (e) { /* ignore */ }
 }
-function updateWake() {
-  const open = document.getElementById("detailOverlay").classList.contains("show") ||
-    document.getElementById("riceOverlay").classList.contains("show") || cookOpen();
-  const running = [...timers.values()].some(t => !t.done);
-  if (open || running) { if (!wakeLock) requestWake(); } else releaseWake();
-}
+function updateWake() { if (wakeWanted()) requestWake(); else releaseWake(); }
+["pointerdown", "touchend", "click"].forEach(ev => document.addEventListener(ev, () => { if (wakeWanted() && !wakeActive()) requestWake(); }, { capture: true, passive: true }));
+window.addEventListener("pageshow", () => updateWake());
+window.addEventListener("focus", () => updateWake());
 
 /* ---------- Serving scaler ---------- */
 const QP = "\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:\\.\\d+)?\\s?[½⅓⅔¼¾⅛⅜⅝⅞]|\\d+(?:\\.\\d+)?|[½⅓⅔¼¾⅛⅜⅝⅞]";
@@ -2628,12 +2640,14 @@ function openMeat() {
   renderMeat();
   cancelFlipOut(document.querySelector("#meatOverlay .panel"));
   document.getElementById("meatOverlay").classList.add("show"); turnSheet(sheet);
+  updateWake();
   document.body.style.overflow = "hidden";
   setTimeout(() => document.getElementById("meatClose").focus(), 50);
 }
 function closeMeat(animate = true) {
   if (animate) { flipOut(document.querySelector("#meatOverlay .panel"), () => closeMeat(false)); return; }
   document.getElementById("meatOverlay").classList.remove("show");
+  updateWake();
   document.body.style.overflow = "";
   focusMenu();
 }
