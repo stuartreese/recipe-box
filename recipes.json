@@ -2719,5 +2719,40 @@
     "totalMinutes": 310,
     "timeNote": "Uses the middle of the low range (4½ hours) plus 15 minutes to thicken. About 2¾ hours on high.",
     "added": "2026-11-29T21:05:46Z"
+  },
+  {
+    "id": "r27",
+    "mealType": "Dessert",
+    "title": "Chocolate Chip Cookies",
+    "description": "Thick, chunky chocolate chip cookies made with less butter than most, so they don't bake out flat.",
+    "serves": "Makes about 40 cookies",
+    "whole30": false,
+    "tags": [],
+    "ingredients": [
+      "2½ cups all-purpose flour",
+      "1 heaping tsp baking soda",
+      "½ tsp sea salt",
+      "8 tbsp (1 stick) unsalted butter, at room temperature",
+      "2 cups packed light brown sugar",
+      "2 large eggs",
+      "1½ tsp pure vanilla extract",
+      "1½ cups semisweet chocolate chips"
+    ],
+    "steps": [
+      "Heat the oven to 350°F with a rack in the center. Line a baking sheet with parchment paper.",
+      "Whisk the flour, baking soda, and salt in a medium bowl. Set aside.",
+      "In a stand mixer with the paddle (or a large bowl with a hand mixer), beat the butter and brown sugar on medium-high until light and fluffy, 2 to 3 minutes. Beat in the eggs, then the vanilla.",
+      "Turn the mixer off and add the flour mixture. Mix on medium just until the flour disappears, then turn it to high for a few seconds to pull the dough together. It will look chunky.",
+      "Add the chocolate chips and beat on high just long enough to mix them in.",
+      "Drop large spoonfuls onto the lined baking sheet; don't flatten them. Bake until lightly browned on top, 10 to 11 minutes.",
+      "Cool on the pan for 1 minute, then move the cookies to a rack to cool completely. Repeat with the rest of the dough."
+    ],
+    "notes": "Add up to ½ cup more or less chocolate depending on your mood. Store in a tightly covered container at room temperature for up to 3 days. Easy job for the kids: scooping the dough.",
+    "prepMinutes": 15,
+    "cookMinutes": 35,
+    "totalMinutes": 50,
+    "timeNote": "Bakes in about 3 batches of 10–11 minutes. The book adds an hour to cool completely; count that if you're storing them, not if you're eating them warm.",
+    "sourceName": "Magnolia Table (Joanna Gaines)",
+    "added": "2026-12-04T23:40:17Z"
   }
 ]
