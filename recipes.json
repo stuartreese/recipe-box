@@ -2754,5 +2754,209 @@
     "timeNote": "Bakes in about 3 batches of 10–11 minutes. The book adds an hour to cool completely; count that if you're storing them, not if you're eating them warm.",
     "sourceName": "Magnolia Table (Joanna Gaines)",
     "added": "2026-12-04T23:40:17Z"
+  },
+  {
+    "id": "r28",
+    "mealType": "Dinner",
+    "title": "Cilantro-Lime Chicken Thigh Tacos (Fajita-Style)",
+    "description": "Boneless chicken thighs marinated in lime, cilantro, and garlic, seared and served with charred peppers and onions.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "2 lb boneless skinless chicken thighs",
+      "½ cup fresh cilantro, chopped, plus more for serving",
+      "3 limes, juiced (about ⅓ cup), plus wedges for serving",
+      "3 tbsp avocado oil, divided",
+      "4 garlic cloves, minced",
+      "1½ tsp ground cumin",
+      "1 tsp mild chili powder",
+      "½ tsp smoked paprika",
+      "1¼ tsp fine sea salt",
+      "¼ tsp black pepper",
+      "1 red bell pepper, sliced",
+      "1 yellow bell pepper, sliced",
+      "1 green bell pepper, sliced",
+      "1 yellow onion, sliced",
+      "8–12 tortillas, warmed",
+      "1 avocado, sliced",
+      "Sour cream and salsa, for serving"
+    ],
+    "steps": [
+      "Whisk cilantro, lime juice, 2 tbsp avocado oil, garlic, cumin, chili powder, smoked paprika, 1 tsp salt, and pepper. Toss with the chicken and marinate 30 minutes (or up to 8 hours in the fridge).",
+      "Heat a large cast iron skillet over medium-high. Sear the chicken 5 to 6 minutes per side, until charred in spots and 175°F inside. Rest 5 minutes, then slice into strips.",
+      "Add the remaining 1 tbsp oil to the same skillet. Cook peppers and onion with ¼ tsp salt, stirring occasionally, until charred and just tender, 6 to 8 minutes.",
+      "Serve chicken and peppers in warm tortillas with avocado, cilantro, lime wedges, sour cream, and salsa."
+    ],
+    "notes": "Thighs stay juicy at higher temps, so take them to 175°F. Don't marinate more than 8 hours; the lime starts to toughen the meat. Whole30: serve in lettuce cups or over cauliflower rice and skip the sour cream. Mild as written (mild chili powder), so it works for the kids; put hot salsa on the side.",
+    "whole30": false,
+    "added": "2026-12-05T16:49:45Z",
+    "prepMinutes": 40,
+    "cookMinutes": 25,
+    "totalMinutes": 65,
+    "timeNote": "Prep includes the 30-minute marinade. Cooking covers searing, a 5-minute rest, and the peppers.",
+    "tags": []
+  },
+  {
+    "id": "r29",
+    "mealType": "Dinner",
+    "title": "Slow Cooker Chicken and Sausage Jambalaya",
+    "description": "Hands-off Cajun jambalaya with chicken thighs, andouille, and the trinity, with rice stirred in at the end.",
+    "serves": "Serves 6",
+    "ingredients": [
+      "1½ lb boneless skinless chicken thighs, cut into 1-inch pieces",
+      "12–14 oz andouille sausage, sliced into coins",
+      "1 yellow onion, diced",
+      "1 green bell pepper, diced",
+      "3 celery stalks, diced",
+      "4 garlic cloves, minced",
+      "14.5 oz can diced tomatoes",
+      "2 tbsp tomato paste",
+      "1½ cups chicken broth",
+      "1 tbsp Cajun seasoning",
+      "1 tsp smoked paprika",
+      "½ tsp dried thyme or 3 fresh thyme sprigs",
+      "2 bay leaves",
+      "½ tsp fine sea salt",
+      "1½ cups long-grain white rice",
+      "2½ cups water",
+      "3 green onions, sliced"
+    ],
+    "steps": [
+      "Brown the andouille in a skillet over medium-high, 4 to 5 minutes, to render some fat and build flavor.",
+      "Add chicken, sausage, onion, bell pepper, celery, garlic, diced tomatoes, tomato paste, broth, Cajun seasoning, smoked paprika, thyme, bay leaves, and salt to the slow cooker. Stir to combine.",
+      "Cover and cook on low 6 hours or high 3 to 4 hours.",
+      "About 45 minutes before serving, cook the rice in the water on the stove.",
+      "Remove bay leaves and thyme stems. Stir the cooked rice into the slow cooker, cover, and let sit 10 minutes to absorb the juices.",
+      "Taste, adjust salt and Cajun seasoning, and top with green onions."
+    ],
+    "notes": "Cooking the rice separately keeps it from going mushy in the slow cooker. Cajun seasoning brands vary a lot in salt and heat, so taste before adding more. Whole30: use compliant sausage and serve over cauliflower rice. For the kids: andouille and some Cajun blends run hot, so use a mild smoked sausage and a low-heat seasoning, and pass hot sauce at the table.",
+    "whole30": false,
+    "added": "2026-12-05T16:49:46Z",
+    "tags": [
+      "Slow Cooker"
+    ],
+    "prepMinutes": 20,
+    "cookMinutes": 370,
+    "totalMinutes": 390,
+    "timeNote": "Uses 6 hours on low plus 10 minutes for the rice to soak up the juices. About 4 hours on high."
+  },
+  {
+    "id": "r30",
+    "mealType": "Dinner",
+    "title": "Herb-Crusted Pork Tenderloin",
+    "description": "Dijon and fresh herb crusted pork tenderloin, seared and finished in the oven.",
+    "serves": "Serves 4–6",
+    "ingredients": [
+      "2 pork tenderloins (about 1 lb each), silver skin trimmed",
+      "1½ tsp fine sea salt",
+      "½ tsp black pepper",
+      "2 tbsp avocado oil",
+      "2 tbsp Dijon mustard",
+      "3 garlic cloves, minced",
+      "1 tbsp fresh rosemary, finely chopped",
+      "1 tbsp fresh thyme leaves",
+      "2 tbsp fresh parsley, chopped",
+      "1 tbsp olive oil"
+    ],
+    "steps": [
+      "Preheat oven to 400°F. Pat the pork dry and season all over with salt and pepper.",
+      "Heat avocado oil in a large oven-safe skillet over medium-high. Sear the tenderloins on all sides until browned, 6 to 8 minutes total. Remove from heat.",
+      "Stir together Dijon, garlic, rosemary, thyme, parsley, and olive oil. Brush the paste over the top and sides of the seared pork.",
+      "Transfer the skillet to the oven and roast 12 to 15 minutes, until the pork reaches 145°F.",
+      "Rest 10 minutes, then slice into medallions and spoon any pan juices over the top."
+    ],
+    "notes": "Searing before adding the herb paste keeps the herbs from burning. Pull at 145°F; a little pink in the center is right. Whole30: many Dijons contain white wine or sugar, so check the label.",
+    "whole30": true,
+    "added": "2026-12-05T16:49:47Z",
+    "prepMinutes": 10,
+    "cookMinutes": 35,
+    "totalMinutes": 45,
+    "timeNote": "Searing, about 13 minutes roasting, and a 10-minute rest.",
+    "tags": []
+  },
+  {
+    "id": "r31",
+    "mealType": "Side",
+    "title": "Lemon Garlic Green Beans",
+    "description": "Quick-blanched green beans tossed in garlic, olive oil, and lemon.",
+    "serves": "Serves 6",
+    "ingredients": [
+      "1½ lb green beans, trimmed",
+      "2 tbsp olive oil",
+      "3 garlic cloves, thinly sliced",
+      "1 lemon, zested and juiced",
+      "¾ tsp fine sea salt",
+      "¼ tsp black pepper"
+    ],
+    "steps": [
+      "Boil green beans in salted water 3 to 4 minutes, until bright green and crisp-tender. Drain.",
+      "Warm olive oil and garlic in a large skillet over medium heat until the garlic is fragrant and just golden, about 2 minutes.",
+      "Add the green beans, toss to coat, and cook 2 minutes.",
+      "Remove from heat and toss with lemon zest, lemon juice, salt, and pepper."
+    ],
+    "notes": "Blanch the beans ahead and refrigerate; finish in the skillet right before dinner. For the sautéed version, skip the lemon.",
+    "whole30": true,
+    "added": "2026-12-05T16:49:48Z",
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "totalMinutes": 15,
+    "tags": []
+  },
+  {
+    "id": "r32",
+    "mealType": "Side",
+    "title": "Seasoned Black Beans",
+    "description": "Canned black beans simmered with onion, garlic, cumin, and lime for a quick taco-night side.",
+    "serves": "Serves 4–6",
+    "ingredients": [
+      "2 cans (15 oz) black beans, undrained",
+      "1 tbsp olive oil",
+      "½ yellow onion, finely diced",
+      "2 garlic cloves, minced",
+      "1 tsp ground cumin",
+      "½ tsp chili powder",
+      "¼ tsp fine sea salt",
+      "½ lime, juiced",
+      "2 tbsp fresh cilantro, chopped"
+    ],
+    "steps": [
+      "Cook onion in olive oil over medium heat until soft, about 4 minutes. Add garlic, cumin, and chili powder and cook 30 seconds.",
+      "Add the beans with their liquid. Simmer 8 to 10 minutes, mashing a few beans against the pan, until thickened.",
+      "Stir in lime juice, salt to taste, and cilantro."
+    ],
+    "notes": "Canned bean liquid is already salty, so taste before adding more salt.",
+    "whole30": false,
+    "added": "2026-12-05T16:49:49Z",
+    "prepMinutes": 5,
+    "cookMinutes": 15,
+    "totalMinutes": 20,
+    "tags": []
+  },
+  {
+    "id": "r33",
+    "mealType": "Side",
+    "title": "Roasted Zucchini and Yellow Squash",
+    "description": "Simple high-heat roasted zucchini and yellow squash with garlic and Italian herbs.",
+    "serves": "Serves 4",
+    "ingredients": [
+      "2 zucchini, cut into half moons",
+      "2 yellow squash, cut into half moons",
+      "2 tbsp avocado oil",
+      "1 tsp garlic powder",
+      "1 tsp dried Italian herbs",
+      "¾ tsp fine sea salt",
+      "¼ tsp black pepper"
+    ],
+    "steps": [
+      "Preheat oven to 425°F.",
+      "Toss zucchini and squash with oil, garlic powder, herbs, salt, and pepper.",
+      "Spread in a single layer on a sheet pan and roast 18 to 22 minutes, flipping once, until browned at the edges."
+    ],
+    "notes": "Don't crowd the pan or the squash steams instead of browning; use two pans if needed.",
+    "whole30": true,
+    "added": "2026-12-05T16:49:50Z",
+    "prepMinutes": 5,
+    "cookMinutes": 20,
+    "totalMinutes": 25,
+    "tags": []
   }
 ]
