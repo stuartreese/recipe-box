@@ -2958,5 +2958,67 @@
     "cookMinutes": 20,
     "totalMinutes": 25,
     "tags": []
+  },
+  {
+    "id": "r34",
+    "mealType": "Sauce",
+    "title": "Miso Yum Yum Sauce",
+    "description": "Hibachi-style pink sauce with a spoonful of white miso for extra savory depth.",
+    "serves": "Makes about 1½ cups",
+    "whole30": false,
+    "tags": [],
+    "ingredients": [
+      "1 cup Kewpie mayo (or regular mayo plus ½ tsp extra sugar)",
+      "1 tbsp white or yellow miso",
+      "2 tbsp butter, melted and cooled slightly",
+      "1 tbsp tomato paste",
+      "1 tbsp rice vinegar",
+      "1–2 tsp sugar, to taste",
+      "½ tsp garlic powder",
+      "½ tsp smoked paprika",
+      "2–3 tbsp water, to thin",
+      "Sriracha, for serving on the side (optional)"
+    ],
+    "steps": [
+      "Whisk the miso, melted butter, and rice vinegar until smooth, with no lumps of miso left.",
+      "Whisk in the mayo, tomato paste, sugar, garlic powder, and paprika. Add water a tablespoon at a time until it drizzles but still clings to a spoon.",
+      "Cover and chill at least 2 hours so the flavors come together.",
+      "Taste after chilling: add sugar if it's sharp, a pinch of salt if it's flat. Serve in a squeeze bottle if you have one."
+    ],
+    "notes": "White or yellow miso only; red miso takes over. Tomato paste gives better color and less sweetness than ketchup. Keep sriracha on the side so it stays mild for the kids. Keeps about a week in the fridge.",
+    "prepMinutes": 5,
+    "cookMinutes": 120,
+    "totalMinutes": 125,
+    "timeNote": "About 5 minutes to make, plus 2 hours chilling (that's what makes it great).",
+    "added": "2026-12-05T20:38:23Z"
+  },
+  {
+    "id": "r35",
+    "mealType": "Side",
+    "title": "Cucumber Sunomono Salad",
+    "description": "Cold, crunchy Japanese cucumber salad in a sweet rice vinegar dressing. A bright side for hibachi night.",
+    "serves": "Serves 4–6",
+    "whole30": false,
+    "tags": [],
+    "ingredients": [
+      "2 English cucumbers (or 5–6 Persian cucumbers)",
+      "½ tsp salt",
+      "¼ cup rice vinegar",
+      "1 tbsp sugar",
+      "½ tsp soy sauce",
+      "1 tsp toasted sesame seeds"
+    ],
+    "steps": [
+      "Slice the cucumbers as thin as you can (a mandoline helps). Toss with the salt and let sit 10 minutes.",
+      "Squeeze the cucumbers by the handful to get rid of as much water as possible.",
+      "Stir the rice vinegar, sugar, and soy sauce until the sugar dissolves.",
+      "Toss the cucumbers with the dressing and sesame seeds. Chill until serving."
+    ],
+    "notes": "Salting and squeezing keeps it crunchy instead of watery. Best within a few hours. Optional: a few slices of red onion or a pinch of red pepper flakes for the adults.",
+    "prepMinutes": 10,
+    "cookMinutes": 10,
+    "totalMinutes": 20,
+    "timeNote": "Includes 10 minutes for the salted cucumbers to release their water.",
+    "added": "2026-12-05T20:38:24Z"
   }
 ]
