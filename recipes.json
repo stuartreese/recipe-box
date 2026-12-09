@@ -3020,5 +3020,40 @@
     "totalMinutes": 20,
     "timeNote": "Includes 10 minutes for the salted cucumbers to release their water.",
     "added": "2026-12-05T20:38:24Z"
+  },
+  {
+    "id": "r36",
+    "mealType": "Side",
+    "title": "Garlic-Glazed Sautéed Green Beans",
+    "description": "Blistered green beans finished with butter, garlic, and a sticky soy-honey glaze. Restaurant-style and kid-friendly.",
+    "serves": "Serves 4",
+    "whole30": false,
+    "tags": [],
+    "ingredients": [
+      "Glaze:",
+      "1½ tbsp soy sauce (or coconut aminos)",
+      "1 tbsp honey or brown sugar",
+      "1 tsp rice vinegar",
+      "½ tsp toasted sesame oil",
+      "Beans:",
+      "1 lb green beans, trimmed and patted dry",
+      "1 tbsp avocado or olive oil",
+      "1 tbsp butter",
+      "3 garlic cloves, minced",
+      "Sesame seeds and flaky salt, for finishing"
+    ],
+    "steps": [
+      "Whisk the soy sauce, honey, rice vinegar, and sesame oil in a small bowl.",
+      "Heat a large skillet over medium-high. Add the oil, then the beans in a single layer. Leave them alone for 2 minutes so they blister.",
+      "Toss and keep cooking until spotty brown and crisp-tender, 4 to 5 minutes. Cook in two batches if they don't fit in one layer.",
+      "Turn the heat to medium. Add the butter and garlic and stir for 30 seconds, until fragrant.",
+      "Pour in the glaze and toss for about 1 minute, until it bubbles down and coats the beans.",
+      "Sprinkle with sesame seeds and a pinch of flaky salt and serve right away."
+    ],
+    "notes": "Dry beans and a hot, uncrowded pan are what give you browning instead of steaming. Garlic goes in late so it doesn't burn; the glaze goes in last so it turns sticky without scorching. Variations: 2 tbsp balsamic plus 1 tsp honey instead of the soy glaze; brown butter with lemon zest and juice; or crisp 3 slices of chopped bacon first and cook the beans in the fat. Whole30: use coconut aminos and skip the honey and butter (use ghee).",
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "totalMinutes": 15,
+    "added": "2026-12-09T23:15:10Z"
   }
 ]
