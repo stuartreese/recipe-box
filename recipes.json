@@ -3055,5 +3055,42 @@
     "cookMinutes": 10,
     "totalMinutes": 15,
     "added": "2026-12-09T23:15:10Z"
+  },
+  {
+    "id": "r37",
+    "mealType": "Dinner",
+    "title": "Creamy Tuscan Chicken Skillet",
+    "description": "Seared chicken thighs in a garlicky coconut cream sauce with sun-dried tomatoes and spinach. The weeknight stovetop version of the slow cooker Tuscan chicken.",
+    "serves": "Serves 4–6",
+    "whole30": true,
+    "tags": [],
+    "ingredients": [
+      "2 lb boneless, skinless chicken thighs",
+      "1 tsp salt",
+      "½ tsp black pepper",
+      "1½ tsp Italian seasoning",
+      "2 tbsp avocado oil",
+      "1 small yellow onion, diced",
+      "5 garlic cloves, minced",
+      "½ cup sun-dried tomatoes in oil, drained and chopped",
+      "¾ cup chicken broth",
+      "1 can (13.5 oz) full-fat coconut milk",
+      "1 tsp arrowroot starch mixed with 1 tbsp water (optional, to thicken)",
+      "4 cups fresh baby spinach",
+      "2 tbsp fresh basil, chopped, for garnish"
+    ],
+    "steps": [
+      "Pat the chicken dry and season with the salt, pepper, and 1 tsp of the Italian seasoning.",
+      "Heat the avocado oil in a large skillet over medium-high. Sear the thighs until golden and cooked through to 175°F, 5 to 6 minutes per side. Move to a plate.",
+      "Lower the heat to medium. Cook the onion in the drippings until soft, about 4 minutes, then add the garlic, sun-dried tomatoes, and remaining Italian seasoning for 1 minute.",
+      "Pour in the broth and scrape up the browned bits. Stir in the coconut milk and simmer until slightly thickened, 5 to 7 minutes. Add the arrowroot slurry if you want it thicker.",
+      "Stir in the spinach until wilted, about 1 minute. Taste and adjust salt.",
+      "Return the chicken and any juices to the pan, spoon the sauce over, and simmer 2 minutes. Garnish with basil."
+    ],
+    "notes": "Whole30: use a broth with no added sugar and sun-dried tomatoes packed in olive or avocado oil. Not Whole30-strict? Swap the coconut milk for 1 cup heavy cream and stir in ½ cup grated Parmesan at the end. Mild, so it's kid-friendly. Good with roasted fingerling potatoes or over cauliflower rice.",
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "totalMinutes": 35,
+    "added": "2026-12-12T19:35:00Z"
   }
 ]
