@@ -3092,5 +3092,40 @@
     "cookMinutes": 25,
     "totalMinutes": 35,
     "added": "2026-12-12T19:35:00Z"
+  },
+  {
+    "id": "r38",
+    "mealType": "Dinner",
+    "title": "Garlic Butter Shrimp & Broccoli",
+    "description": "Seared shrimp and broccoli in garlic butter with lemon, over cauliflower rice. Freezer-friendly, so it's easy to skip.",
+    "serves": "Serves 4",
+    "whole30": true,
+    "tags": [],
+    "ingredients": [
+      "1½ lb frozen raw shrimp, peeled and deveined, thawed and patted dry",
+      "12 oz frozen broccoli florets",
+      "2 bags (12 oz each) frozen riced cauliflower",
+      "3 tbsp ghee (or butter if not doing Whole30), divided",
+      "5 garlic cloves, minced",
+      "1 lemon",
+      "½ tsp salt",
+      "½ tsp paprika",
+      "Pinch of red pepper flakes (optional)",
+      "2 tbsp fresh parsley, chopped"
+    ],
+    "steps": [
+      "Season the shrimp with the salt and paprika.",
+      "Heat 1 tbsp ghee in a large skillet over medium-high. Sear the shrimp 1 to 2 minutes per side until pink, then move to a plate.",
+      "Add the broccoli and a splash of water to the pan, cover, and steam until tender, about 4 minutes.",
+      "Add the remaining 2 tbsp ghee, the garlic, and the pepper flakes and cook 1 minute, until fragrant.",
+      "Return the shrimp, squeeze in the lemon, and toss to coat. Top with parsley.",
+      "Meanwhile, sauté the riced cauliflower in a separate pan until tender and dry, about 6 minutes, and serve the shrimp over it."
+    ],
+    "notes": "Everything except the garlic, lemon, and parsley keeps in the freezer or pantry, so it holds if plans change. Thaw shrimp quickly in a colander under cold running water, about 10 minutes. Whole30 with ghee; skip the pepper flakes for the kids.",
+    "prepMinutes": 5,
+    "cookMinutes": 15,
+    "totalMinutes": 20,
+    "timeNote": "Assumes the shrimp are already thawed. Starting from frozen, add about 10 minutes under cold running water.",
+    "added": "2026-12-12T19:36:00Z"
   }
 ]
