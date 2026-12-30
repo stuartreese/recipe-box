@@ -3127,5 +3127,39 @@
     "totalMinutes": 20,
     "timeNote": "Assumes the shrimp are already thawed. Starting from frozen, add about 10 minutes under cold running water.",
     "added": "2026-12-12T19:36:00Z"
+  },
+  {
+    "id": "r39",
+    "mealType": "Dessert",
+    "title": "Layered S'mores Dip",
+    "description": "No-bake layered dip with a graham crumb base, fluffy marshmallow cream cheese, chocolate mousse, and mini marshmallows, served with graham crackers.",
+    "serves": "Serves 12–15",
+    "whole30": false,
+    "tags": [],
+    "ingredients": [
+      "1½ cups graham cracker crumbs (about 10 sheets), plus remaining graham crackers for dipping (2 boxes total)",
+      "4 tbsp unsalted butter, melted",
+      "8 oz cream cheese, softened",
+      "½ cup powdered sugar",
+      "1 tsp vanilla extract",
+      "7 oz jar marshmallow fluff",
+      "8 oz tub Cool Whip, thawed, divided",
+      "1 cup chocolate chips, plus 2 tbsp for topping",
+      "2 cups mini marshmallows"
+    ],
+    "steps": [
+      "Mix the graham cracker crumbs with the melted butter and press into the bottom of a 9-inch pie dish or 8x8 dish. Chill while you make the layers.",
+      "Beat the cream cheese, powdered sugar, and vanilla until smooth. Beat in the marshmallow fluff, then fold in half the Cool Whip. Spread over the crust.",
+      "Melt 1 cup of the chocolate chips in the microwave in 30-second bursts, stirring between, until smooth. Let cool 5 minutes so it's warm, not hot.",
+      "Fold the melted chocolate into the remaining Cool Whip until no streaks remain. Spread over the marshmallow layer.",
+      "Top with the mini marshmallows, the remaining chocolate chips, and a sprinkle of crushed graham crackers.",
+      "Chill at least 1 hour to set. Serve cold with graham crackers for dipping."
+    ],
+    "notes": "The powdered sugar sweetens and smooths the cream cheese layer. Make it up to a day ahead and keep covered in the fridge. For a toasted look, torch the mini marshmallows right before serving; don't broil, since the Cool Whip layers will melt. Easy one for the kids to help layer.",
+    "prepMinutes": 20,
+    "cookMinutes": 60,
+    "totalMinutes": 80,
+    "timeNote": "No baking: the 1 hour is chilling time to set.",
+    "added": "2026-12-30T22:57:55Z"
   }
 ]
