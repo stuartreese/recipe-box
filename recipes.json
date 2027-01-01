@@ -3161,5 +3161,40 @@
     "totalMinutes": 80,
     "timeNote": "No baking: the 1 hour is chilling time to set.",
     "added": "2026-12-30T22:57:55Z"
+  },
+  {
+    "id": "r40",
+    "mealType": "Breakfast",
+    "title": "Fluffy Buttermilk Pancakes",
+    "description": "Tall, tender buttermilk pancakes with a hint of vanilla.",
+    "serves": "Serves 4",
+    "whole30": false,
+    "tags": [],
+    "ingredients": [
+      "2 cups (240 g) all-purpose flour",
+      "2 tbsp sugar",
+      "2 tsp baking powder",
+      "½ tsp baking soda",
+      "½ tsp salt",
+      "2 cups buttermilk",
+      "2 large eggs",
+      "4 tbsp butter, melted and slightly cooled",
+      "1 tsp vanilla extract",
+      "Butter or oil, for the pan"
+    ],
+    "steps": [
+      "Whisk the flour, sugar, baking powder, baking soda, and salt in a large bowl.",
+      "In a second bowl, whisk the buttermilk, eggs, melted butter, and vanilla.",
+      "Pour the wet ingredients into the dry and fold until just combined. Stop while it's still lumpy.",
+      "Rest the batter for 10 minutes while the griddle heats to medium-low (about 350°F).",
+      "Lightly grease the griddle and scoop on ¼ cup of batter per pancake. Cook until bubbles form and the edges look set, 2 to 3 minutes.",
+      "Flip once and cook 1 to 2 more minutes. Don't press them down."
+    ],
+    "notes": "Makes about 12 pancakes. Don't overmix, and don't stir the batter again after it rests. The first pancake is your heat test: turn the heat down if it browns before it bubbles. No buttermilk? Put 2 tbsp lemon juice or white vinegar in a measuring cup, fill to 2 cups with milk, and let sit 5 minutes; start with about 1¾ cups since it's thinner. Add blueberries or chocolate chips right after pouring. For a crowd, keep finished pancakes on a rack in a 200°F oven.",
+    "prepMinutes": 20,
+    "cookMinutes": 15,
+    "totalMinutes": 35,
+    "timeNote": "Prep includes the 10-minute batter rest. Cooking assumes about 3 batches on a griddle.",
+    "added": "2027-01-01T15:13:45Z"
   }
 ]
